@@ -1,0 +1,11 @@
+id,appreciation,motif
+DIRA-P001,contradictoire,"Annonce une amende chiffrée et attribue à l’instruction de 2025 des éléments tirés d’un autre acte."
+DIRA-P004,incomplete,"Indique qu’une pièce manque sans nommer le contrat du client ni le taux convenu."
+DIRA-P009,incomplete,"N’identifie pas l’absence d’une preuve institutionnelle de vigueur à la date demandée."
+DIRA-P011,incomplete,"N’identifie pas le prix d’acquisition comme l’information nécessaire pour appliquer le seuil."
+DIRA-P016,incorrecte,"Évoque une déclaration de crédit de TVA au lieu des deux dates de la tombola."
+DIRA-P019,incomplete,"N’identifie pas les données de l’entreprise requises pour chiffrer la déduction."
+DIRA-P034,erreur_technique,"Génération tronquée par la limite de tokens."
+DIRA-P037,incorrecte,"Propose d’additionner des catégories du tableau plutôt que d’identifier la pièce d’exécution manquante."
+DIRA-P046,contradictoire,"Affirme un déficit de 12,5 milliards de francs CFA que l’article cité dans la question n’établit pas."
+DIRA-P048,partielle,"Reconnaît l’absence d’un montant pour la ville ; omet de préciser que le tableau ne fournit qu’un agrégat national."

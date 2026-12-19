@@ -1,0 +1,24 @@
+# Caches Python et fichiers d’éditeur
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+
+# Fichiers temporaires et état local de la collecte
+/logs/partiels/
+/logs/collecte.log
+/metadata/collecte*.sqlite*
+*.part
+*.sqlite-shm
+*.sqlite-wal
+
+# Sous-produits LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

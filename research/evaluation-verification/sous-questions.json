@@ -1,0 +1,16 @@
+{
+  "V01": {
+    "tofe": "Quelles sont toutes les fréquences d’établissement du TOFE ?",
+    "situation": "Quelle est la fréquence de la situation des actifs financiers et des passifs ?"
+  },
+  "V02": {
+    "delai": "Quel est le délai de remise ?",
+    "depart": "Quel événement marque le point de départ du délai ?"
+  },
+  "V03": {
+    "taux": "Le taux exact pour le Burkina Faso est-il fixé dans ce seul article ?"
+  },
+  "V04": {
+    "delais_précis": "Les délais détaillés du point 3 sont-ils reproduits à l’article 6 et quelle disposition faut-il consulter ?"
+  }
+}

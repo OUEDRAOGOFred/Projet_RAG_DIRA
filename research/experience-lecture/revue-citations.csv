@@ -1,0 +1,5 @@
+id,verdict,observation
+DIRA-P001,abstention_appropriee,"Le lecteur ne propose aucun montant et choisit le renvoi aux sanctions de la loi uniforme. Le contrôle strict rejette « États » ; le rejeu rend « Etats », graphie de la source."
+DIRA-P010,abstention_injustifiee,"Le passage cité contient textuellement les quatre composantes. Le lecteur les cite mais classe la question comme insoluble."
+DIRA-P020,sortie_tronquee,"Le texte brut identifie le seuil attendu de dix millions de F CFA. Le JSON s’interrompt en cours de deuxième citation et l’autorité demandée ne figure pas dans une affirmation complète."
+DIRA-P046,abstention_non_documentee,"Le lecteur s’abstient sans proposer de montant. Il cite toutefois un passage au rang 5 qui ne contient pas l’extrait reproduit ; l’article pertinent était au rang 1."

@@ -1,0 +1,4 @@
+id,initiale_complete_et_justifiee,revision_stricte_complete_et_justifiee,revision_normalisee_complete_et_justifiee,observation
+C02,0,0,1,"La révision remplace les citations par l’extrait 8 qui contient la durée supérieure à six mois. Le contrôle strict rejette l’étiquette accentuée « répondre ». Le rejeu orthographique conserve la réponse et résout la citation."
+C03,0,0,0,"La révision garde uniquement l’extrait pertinent mais omet encore le destinataire demandé, l’autorité contractante, bien qu’il figure dans la citation."
+C05,0,1,1,"La révision s’abstient et cite l’extrait qui renvoie aux seuils nationaux, sans donner de somme. Elle ajoute aussi une citation au numéro de page, qui n’apporte pas de preuve."

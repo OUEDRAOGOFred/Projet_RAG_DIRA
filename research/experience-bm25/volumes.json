@@ -1,0 +1,13 @@
+{
+  "catalogue": {
+    "extrait": 1064,
+    "empreinte_differente": 89,
+    "hors_pdf": 12
+  },
+  "index": {
+    "fixe": 83014,
+    "structure": 376023,
+    "pdf_avec_texte": 490
+  },
+  "sqlite": "3.46.1"
+}

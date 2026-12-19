@@ -1,0 +1,34 @@
+{
+  "questions": 6,
+  "sorties_tronquees": 0,
+  "sorties_rejetees": 0,
+  "passage_de_reference_dans_les_cinq": 6,
+  "rangs_de_reference": {
+    "C01": [
+      1
+    ],
+    "C02": [
+      3
+    ],
+    "C03": [
+      1,
+      2,
+      3
+    ],
+    "C04": [
+      3
+    ],
+    "C05": [
+      1
+    ],
+    "C06": [
+      1,
+      4
+    ]
+  },
+  "exacte": 6,
+  "complete": 4,
+  "citations_justificatives": 4,
+  "trois_criteres": 3,
+  "trois_criteres_questions_solubles": 2
+}

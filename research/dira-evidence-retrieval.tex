@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Retrieving the Right Provision: Evidence Selection for a French-Language Financial and Legal Assistant in Burkina Faso},
+  pdfauthor={BAKOUAN Eben-Ezer, OUEDRAOGO Freddy, and OUEDRAOGO Sayouba},
+  pdfsubject={Critical literature review and evaluation protocol for the Dira collection}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{14pt}
+\renewcommand{\abstractname}{Abstract}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Retrieving the Right Provision}
+\fancyhead[R]{\small Dira Financial and Legal Database}
+\fancyfoot[C]{\thepage}
+\setlength{\extrarowheight}{2pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.12}
+
+\newcommand{\work}[3]{\par\noindent\hypertarget{#1}{}\textbf{#2}\enspace #3\par}
+\newcommand{\src}[2]{\hyperlink{#1}{[#2]}}
+
+\begin{document}
+
+\begin{center}
+{\small\textsc{Literature Review and Exploratory Evaluation}}\par
+\vspace{5pt}
+{\LARGE\bfseries Retrieving the Right Provision\par}
+\vspace{3pt}
+{\Large Evidence Selection for a French-Language Financial and Legal Assistant in Burkina Faso\par}
+\vspace{10pt}
+{\large BAKOUAN Eben-Ezer \quad OUEDRAOGO Freddy \quad and \quad OUEDRAOGO Sayouba\par}
+{\small Université Cadi Ayyad\par}
+{\small 19 December 2026}
+\end{center}
+
+\begin{abstract}
+This study examines how a French-language financial and legal assistant can retrieve and cite evidence from an archive of 1,165 documents assembled for research on Burkina Faso. We review twelve studies on retrieval granularity, rank fusion and context, then evaluate lexical search and local answer generation on Dira. On the 40 answerable questions in the development pilot, complete evidence appeared among the first five results for 19 questions with fixed windows and 18 with layout-based segments. Fusion recovered complete evidence for 24 questions. Adding explicit instrument and article lookup raised the count to 25. A local reader using excerpt identifiers eliminated truncation in a six-case diagnostic replay and improved the number of accurate, complete and supported outputs from one to five. On six further questions with the reader frozen, all six reference passages were retrieved and three outputs satisfied all three answer criteria. The results establish a reproducible local passage search and identify limitations in citation selection, coverage of compound questions and justification of abstentions. The reader experiments are descriptive.
+\end{abstract}
+
+\textbf{Keywords.} Retrieval-augmented generation, legal information retrieval, financial documents, passage segmentation, French, Burkina Faso.
+
+\section{Introduction}
+A reader who asks what an acronym means needs the passage that defines it. A reader who asks when an exception applies needs both the ordinary rule and its qualification. A reader looking up an amount may need only one cell, but the column heading determines the year and the table caption may supply the currency. All three requests could lead to a topically relevant page. Each imposes a different standard of evidence.
+
+We examine whether a system can retrieve identifiable passages and provide enough evidence for a complete, verifiable answer. The intended user asks in French and can inspect the French original. We evaluate segmentation and ranking at a fixed five-passage cutoff, then examine evidence use in local generation. A separate protocol specifies how a larger study could compare additional retrieval and reader configurations.
+
+\section{What previous retrieval studies establish}
+\subsection{Review scope}
+This is a targeted narrative review. Primary works were selected for an explicit choice about segmentation, retrieval, evidence representation or evaluation that could be tested on Dira. Searches combined terms such as \emph{statutory article retrieval in French}, \emph{legal chunking}, \emph{retrieval granularity}, \emph{financial table evidence} and \emph{contextual chunk embeddings}. Publisher records, institutional repositories and author manuscripts supplied the sources. The selection includes task benchmarks and preprints alongside peer-reviewed system papers. It supports comparison of design decisions. The studies use different languages, corpora, supervision and outcomes, which preclude pooling their scores.
+
+\subsection{Which unit should a system retrieve?}
+\textbf{Fixed passages.} Karpukhin and colleagues divided English Wikipedia into disjoint passages of about 100 words and trained separate question and passage encoders. This made a large collection searchable with compact representations and provides a reproducible baseline. Lewis and colleagues coupled dense passage retrieval to a generator and showed that conditioning generation on retrieved Wikipedia passages could improve knowledge-intensive tasks. Neither experiment establishes where a legal provision should be split. Their distinction between retrieving evidence and generating an answer is particularly valuable here: an error at the first stage constrains what the second can substantiate. \src{dpr}{1} \src{rag}{2}
+
+\textbf{Articles and source spans.} Louis and Spanakis paired over 1,100 French legal questions with expert-selected articles from more than 22,600 Belgian statutory articles. Fine-tuned dense models performed well on that task. The study supplies a close linguistic precedent and an annotation unit that a jurist can recognise. Its Belgian instruments and supervised training leave open how well the same approach transfers to West African material. Pipitone and Houir Alami's LegalBench-RAG goes one level deeper by tracing answers to small spans within legal documents. Together these designs suggest scoring two outcomes independently: finding the instrument's relevant article and locating the precise words a reader needs. \src{bsard}{3} \src{legalbench}{4}
+
+\textbf{Semantic boundaries and atomic facts.} Ferraris and colleagues tested simple, recursive and semantic splitting on the GDPR using seventeen questions. No approach consistently yielded highly relevant individual chunks by their similarity measure. Tong Chen and colleagues found that indexing self-contained propositions could improve retrieval and downstream open-domain question answering. With their Contriever encoder, mean recall at five across five question sets rose from 43.0\% for passages to 52.7\% for propositions. A proposition makes implicit context explicit. In a statute, that same rewriting operation could omit the party, time limit or exception governing a claim. Proposition-based search is therefore a plausible experimental variant, with the original wording retained for citation. \src{ferraris}{5} \src{densex}{6}
+
+\subsection{Where should the surrounding context enter?}
+\textbf{During encoding.} In late chunking, Günther and colleagues first encode a longer stretch of text and then pool token representations within each chosen passage. An isolated expression can thereby acquire information from its neighbours while retaining its own boundaries. Conti and colleagues built ConTEB to test retrieval where document context is needed to identify the correct passage. Their results show that contextual representations benefit from explicit evaluation and model training. Dira offers a concrete test case in expressions such as \emph{les établissements précités}, whose referent may occur earlier. Encoding the context could help retrieve that sentence. The reader would still need the antecedent in the cited evidence. \src{late}{7} \src{context}{8}
+
+\textbf{During retrieval and reading.} Jiang and colleagues grouped related Wikipedia documents into units of roughly 4,000 tokens for LongRAG and passed a small number of these units to a long-context reader. This makes connections across passages available at reading time. Liu and colleagues found, in controlled multi-document question answering and key-value retrieval, that moving relevant content towards the middle of a long input could reduce model performance. These findings motivate a direct comparison between returning a whole article and adding only the clauses needed to interpret a hit. Both the evidence budget and the order of passages must be recorded. \src{longrag}{9} \src{middle}{10}
+
+\textbf{When search signals disagree.} Cormack, Clarke and Büttcher combined rankings by assigning each item a contribution based on its rank in each list. Reciprocal rank fusion offers a way to combine an exact-reference search with a meaning-based search without equating their raw scores. In Dira, an evaluator can test whether fusion preserves an exact instruction number while recovering paraphrases that use a different vocabulary. The original fusion experiments concerned general information retrieval. Its usefulness for this specific mixture of identifiers and French prose requires measurement. \src{rrf}{11}
+
+\textbf{When the evidence includes a number.} In FinQA, Zhiyu Chen and colleagues retrieved supporting sentences and table rows from financial reports. They represented rows as text and evaluated answers to questions requiring numerical reasoning. This supplies a reason to preserve the relationship between a value and its labels during indexing. Dira adds budget laws, annexes and scanned pages. A row representation is usable only when a reviewer can trace the value, column, unit and any applicable note to the same source table. FinQA's evidence model transfers more readily than its scores. \src{finqa}{12}
+
+\subsection{Synthesis}
+The studies address distinct operations. Article boundaries determine what can be cited. Contextual encoding changes how a passage is found. Expansion changes what the answer writer can see. Rank fusion changes which candidates survive. Combining them is technically coherent because each operates on an identifiable stage. Their effects could still cancel out: a fused ranking may find the right clause, then broad expansion may bury its exception. That possibility determines the experimental design below.
+
+\section{The Dira collection and a worked example}
+The catalogue covers eleven domains, including public finance, taxation, banking, insurance, accounting and financial compliance. It records national and regional sources, including the BCEAO, CIMA, OHADA and UEMOA. It distinguishes the institution hosting a file from the institution that issued the instrument. These fields have different evidentiary roles. The host helps recover the file. The issuer helps identify the instrument being cited.
+
+\begin{table}[htbp]
+\centering
+\caption{Observations from the local copy of the 8 December 2026 collection snapshot.}
+\small
+\begin{tabularx}{\linewidth}{@{}p{36mm}p{29mm}Y@{}}\toprule
+Observation & Count & Consequence for evaluation\\\midrule
+Catalogued originals & 1,165 (1,153 PDF) & Group different scans and editions of an instrument before assigning development and test questions.\\
+PDF pages flagged without usable text & 10,413 of 46,284 & A failed search can originate in extraction. Also, 282 of 1,165 linked text files are empty. These counts use different units.\\
+Original-file hashes & 89 mismatches & All originals have the recorded size. Resolve differing bytes against provenance before admitting affected files as reference evidence.\\
+Legal status & 1,133 unverified & A passage can establish what an archived text says while its legal force on a given date remains unresolved.\\
+Recorded relationships & 19 of 467 verified & An unverified cross-reference can suggest a search destination. A claim of amendment requires its own evidence.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{One instruction, two distinct evidence requirements}
+Consider the French query \emph{« Que désigne un OEEC dans cette instruction ? »} The opening page of BCEAO Instruction 003-07-2019 contains the acronym and begins Article 1. The definition itself appears under item (l) on PDF page 3. For this question a hit on page 1 is topically relevant, an article-level match is correct, and a citation to page 1 alone is inadequate. The catalogue hash of the example PDF matches the local original. \src{bceao}{D1}
+
+Now ask \emph{« Le délai de trois ans mentionné au point 4.1 peut-il être réduit ? »} The relevant paragraph on page 4 describes the period for which an assessment methodology must have been established, then specifies the request and exceptional circumstances under which the period may be reduced. A complete answer must recover both the referent of the time period and the qualification. Article 4 begins on page 3. Returning only its opening passage would leave the central question unanswered. These examples describe the archived instruction and do not establish its present legal force. \src{bceao}{D1}
+
+\section{Proposed retrieval and citation design}
+\subsection{Preserve the smallest independently checkable source}
+For a numbered instrument, retain the document, title, article, paragraph and list-item boundaries together with the original PDF page span. Index a short article as one passage. For a long article, index its paragraphs or list items and keep a pointer to the article and its introductory sentence. Carry provisions across page breaks. For an unnumbered report, use headings and paragraphs, with bounded word windows as a fallback. Preserve a table row with its column headings, scale, unit, period and applicable notes. A table with uncertain alignment remains eligible for manual reading from the page image.
+
+Each indexed passage carries an original-file identifier, an edition identifier when established, and offsets in a versioned extraction. It also retains the issuer, jurisdiction, article label and page where available. A compilation may contain several instruments with an Article 1. The combination of instrument, location and source file distinguishes them. The searchable representation may include a heading or expanded abbreviation. The citable span always points back to words or cells in the original.
+
+\subsection{Retrieve candidates and assemble evidence}
+A lexical search over French text and normalised identifiers can recognise equivalent punctuation in instruction numbers. A multilingual dense encoder can rank passages for questions expressed in everyday French. Apply both to the same units, merge their ranked lists using reciprocal rank fusion, and retain the component ranks for diagnosis. The protocol keeps inferred jurisdiction and missing status visible. A missing issuer or date does not by itself justify dropping a candidate.
+
+After retrieval, include a parent lead-in for a dependent list item, the antecedent for an unresolved reference, or a note for a labelled table row. Follow an explicit cross-reference only when its target can be identified and cited separately. Deduplicate overlapping spans and label each with its own page. If a second passage is needed but cannot be located, the answer should identify the missing element. Questions about current applicability additionally require dated evidence of status. This policy still permits descriptive answers about a named historical text.
+
+\subsection{Falsifiable hypotheses}
+\textbf{H1.} With the ranker fixed, structure-based segmentation will improve recovery of all required spans for questions involving enumerations, qualifications and tables. Fixed windows may perform as well on short standalone definitions.
+
+\textbf{H2.} With segments fixed, fusion will improve recovery on paraphrased questions relative to lexical retrieval alone. Comparison with dense retrieval alone will show whether exact references benefit from the lexical component.
+
+\textbf{H3.} With ranked hits fixed, bounded expansion will increase the share of fully supported answers on context-dependent questions. It may add cost or distract the reader on simple lookups. Both effects are measurable.
+
+\section{Evaluation protocol}
+\subsection{Questions, evidence and adjudication}
+The French development pilot contains 50 questions drawn from 18 source documents across seven catalogue domains. Ten questions address each of five tasks: identifying a reference or definition, retrieving a passage from an everyday paraphrase, interpreting a rule with an exception or cross-reference, reading a financial table, and identifying information that the specified evidence cannot establish. Forty questions have reference answers linked to source passages. The remaining ten specify the information needed to reach a conclusion. This balanced design gives each task equal weight in the aggregate score.
+
+For the planned held-out evaluation, two Francophone reviewers with relevant legal or financial expertise would independently mark the minimum sufficient evidence in original pages before inspecting system outputs. Record the edition, page, article or cell, mandatory qualifiers and sets of equally acceptable evidence. For unanswerable cases record what is missing and how the collection was checked. A third review resolves disagreements. Report initial agreement on answerability and span overlap before adjudication. Keep the pilot for development. Build a fresh held-out set, separated by instrument family and paraphrase group, after estimating required sample size from paired pilot differences and a declared minimum useful gain.
+
+\begin{table}[htbp]
+\centering
+\caption{Planned paired comparisons. All systems receive the same test questions.}
+\small
+\begin{tabularx}{\linewidth}{@{}p{27mm}Y Y@{}}\toprule
+Factor & Conditions & Controls and purpose\\\midrule
+Boundaries & Disjoint 100-word windows vs.\ articles, paragraphs and labelled rows & Same originals, metadata and ranker. Add length-matched windows to isolate boundary effects from segment length.\\
+Ranking & BM25 lexical, dense, or reciprocal rank fusion & Cross each with both segmentation settings. Keep candidate depth and encoder fixed where applicable. Compare changes within question families.\\
+Reader context & Ranked hits alone vs.\ hits with bounded expansion & Reuse saved hits. Hold reader, prompt, decoding, evidence budget and ordering policy fixed. Record displaced hits and delivered tokens.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Freeze model versions, tokeniser, prompts, seeds, corpus manifest and development choices before opening held-out results. Preselect one evidence budget on development data. Cap both reader conditions at that budget and also report realised length. Run a length-matched sensitivity check so that any gain from coherent boundaries can be distinguished from the effect of giving the reader more text. Contextual embedding and proposition indexing are secondary experiments after the primary comparisons.
+
+\section*{First lexical retrieval experiment}
+We ran both segmentations on the same archived PDFs using SQLite FTS5 BM25. Of 1,064 checksum-matched PDFs processed with Poppler, 490 yielded non-whitespace text, including all 18 pilot sources. The remaining 574 supplied no searchable passages through direct extraction. Twelve non-PDF files and 89 files with differing checksums were excluded. No additional OCR was performed.
+
+The first index contains 83,014 disjoint 100-word windows. The second contains 376,023 passages obtained from page-local paragraph breaks, headings and numeric table rows with inferred headers. This first implementation does not reconstruct articles across page breaks. Each index uses the same title, instrument reference and source institution. Questions were issued in French with common words removed. A complete retrieval requires the top five hits together to cover every annotated span of at least one accepted evidence set at its original location.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete evidence recovered among the first five passages.}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Question family & Fixed windows & Layout-based & Fusion\\\midrule
+References and definitions & 6/10 & 4/10 & 7/10\\
+Everyday paraphrases & 4/10 & 5/10 & 5/10\\
+Rules, exceptions and cross-references & 6/10 & 3/10 & 6/10\\
+Financial tables & 3/10 & 6/10 & 6/10\\\midrule
+All answerable questions & 19/40 & 18/40 & 24/40\\\bottomrule
+\end{tabularx}
+\end{table}
+
+At least one correct document appeared in the top five for 36 questions with fixed windows and 38 with layout-based passages. Yet the two rankings supplied complete evidence for the same question in only eight cases. Eleven questions succeeded exclusively with fixed windows and ten exclusively with layout-based passages. Both missed the remaining eleven. We fused the two saved top-five lists by reciprocal rank, weighting support from the other list by the intersection over union of source character spans (rank constant 60). We suppressed near-duplicates at 80 percent overlap. Fusion gained complete evidence on seven questions and lost two relative to fixed windows. All 24 successes were also achieved by at least one component alone. Across answerable questions, the five selected passages averaged 2,979 source characters, compared with 4,215 for fixed windows and 1,620 for layout-based passages.
+
+The ten insufficient-information questions were queried but excluded from evidence-recovery rates. These descriptive results concern the development set. The runs equalised the number of passages, while passage lengths and index sizes differed. Retrieval after additional OCR remains to be evaluated.
+
+\section*{Local answer generation and abstention}
+
+We passed the five saved fusion results for each of the 50 questions to a local Qwen2.5 0.5B model in Ollama 0.40.21. Each passage carried a title, page range and verbatim PDF extraction. We used a fresh conversation for each question, temperature zero, seed 17, and a 320-token generation limit. The French instruction requested either an answer or a statement of what was missing, with citation indices. Its sole JSON example showed an abstention with an empty citation list. The answer key was excluded from the model inputs.
+
+\begin{table}[htbp]
+\centering
+\caption{Reader outcomes on the development pilot.}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+Outcome & Count\\\midrule
+Usable outputs & 47/50\\
+Answerable questions with complete evidence in the supplied passages & 24/40\\
+Answerable questions for which the reader chose to answer & 0/40\\
+Answerable questions with complete evidence in the cited passages & 0/40\\
+Insufficient-information questions marked for abstention & 9/10\\
+Insufficient-information questions with a complete explanation of the gap & 0/10\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The reader marked 38 answerable questions for abstention. Two other outputs failed the format or completion checks. The decision field overstated abstention quality. In one case the text asserted a fine for a provision that did not specify its amount. In another it correctly identified the four components of a financial statement, omitted citations and treated a page footer as content from the annexes. We counted an abstention as complete only when the text identified the missing evidence and withheld the unsupported conclusion. These outcomes apply to the tested model and prompt. In an exploratory test on four selected questions, removing the sole abstention example produced four JSON objects that omitted the required fields. One contained all four requested financial statement components without a citation. The full run and this prompt check are archived under \path{research/experience-lecture}.
+
+\section*{Explicit reference and article lookup}
+
+We added two lexical retrieval rules for queries that explicitly name an instrument. The first identifies the instrument by type and numerical reference using catalogue metadata and filenames. It gives priority to passages from matching PDFs, ranked by the same BM25 indexes, and uses the original fusion ranking for any remaining slots. Eighteen of fifty questions triggered the rule. Among the 40 answerable questions, complete evidence remained at 24. One query gained sufficient evidence and another lost the clause specifying an exception, even though the document was correct. Queries without a detected reference retained their previous results.
+
+The second rule gives first position to a uniquely located article of up to 2,000 characters when a query specifies one article and one matching document. This rule triggered for three questions. It recovered the three categories of finance laws for one answerable question, raising complete evidence recovery to 25 of 40. For the other two queries it retrieved the article that establishes the limits of the requested source. One article refers sanctions to a separate law. The other defines categories of finance laws and contains no realised deficit figure for Burkina Faso in 2022.
+
+When given these two articles in first position, the same local reader marked both queries as insufficient and still supplied unsupported amounts without citations. These paired cases separate three outcomes that require different measurements. The system can identify the intended instrument, retrieve the requested provision and still misstate what the provision supports.
+
+We replayed the archived outputs through a display rule requiring a completed answer and at least one valid passage index. An abstention or invalid output replaces the generated prose with a fixed message and preserves access to the retrieved PDF excerpts. The rule withheld generated prose for all 50 original queries and both article-first replays. The original five excerpts still contained complete evidence for 24 of the 40 answerable questions. In both article-first replays the requested article remained visible while the generated amount was withheld. This trade-off gives readers access to the evidence at the cost of producing no direct answers in this run. Validating citation indices only establishes that the cited passages exist. Checking whether those passages support each claim remains a separate task. A local command-line search interface now exposes the ranked passages for arbitrary French questions, with PDF pages and source identifiers. Its rankings reproduced all 50 archived article-priority rankings on the development set.
+
+\section*{Verbatim citation check with a larger reader}
+
+A follow-up used a local Qwen2.5 7B instruction model on four selected cases with five passages from the reference-and-article ranking. It requested a source quotation for each assertion, with empty assertions for abstentions. The check matched quotations to the specified passage after normalising whitespace. In a post hoc replay, it also accepted a unique match after accent and apostrophe normalisation and returned the original source wording. This check validates quotation provenance. Semantic support for the assertion requires a separate comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Four selected cases with verbatim quotation checks.}
+\begin{tabularx}{\linewidth}{@{}p{42mm}Y@{}}\toprule
+Question & Outcome\\\midrule
+Fine specified by an instruction & The model abstained and selected the relevant cross-reference. The replay restored the spelling of one word from the PDF.\\
+Components of financial statements & The quotation gave all four components. The model marked the question as insufficient.\\
+Reporting threshold and authority & The output included the correct threshold but reached the 240-token limit before completing its JSON.\\
+Realised fiscal deficit & The model abstained without giving an amount. The quotation did not occur in the passage it named.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The two previously unsupported monetary conclusions were absent in this run. The reader gave neither answerable question a complete response. Model size, prompting and generation settings changed together. These four observations describe the failure modes of one configuration and cannot identify the effect of an individual change. The outputs and replay are archived in \path{research/experience-lecture}.
+
+\section*{Evaluation on six new questions}
+
+We froze six French questions and their reference evidence before running the reader. Each question used a distinct PDF outside the set that supplied the development annotations. Five asked for an answer and one asked whether an article alone established a fee. We used the article-priority search, followed by the local Qwen2.5 7B reader with a prompt requesting concise literal citations. The reader received five passages per question. Generation used temperature zero, a fixed seed of 17, and a limit of 256 new tokens.
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive outcomes on the six-question evaluation set.}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+Criterion & Passed\\\midrule
+Reference evidence present in the five retrieved passages & 6/6\\
+Accurate delivered output & 2/6\\
+Complete delivered output & 1/6\\
+Citations supporting the delivered output & 2/6\\
+All three answer criteria & 1/6\\
+All three criteria among answerable questions & 0/5\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The fee question was the sole full success. The reader withheld the amount and cited the article that delegates its determination to another instruction. A second answer correctly gave a seven-day period with a supporting citation but omitted when the period begins. Another draft correctly described two reserve periods but misattributed its second quotation to the wrong retrieved passage. Three outputs were truncated before their JSON was complete. We counted blocked drafts as failures of the delivered answer even when their raw text included correct information.
+
+These six cases give descriptive outcomes for the tested configuration. They show how reference evidence can reach the reader and still fail to support a complete delivered answer owing to omission, quotation attribution or incomplete generation. The frozen questions, evidence, generations and annotations are archived in \path{research/evaluation-hors-pilote}.
+
+\section*{Answering with identifiers for source excerpts}
+
+In a diagnostic replay of the six questions, we kept the five retrieved passages, model checkpoint, decoding seed and 256-token limit. We split passages into shorter units, removed exact duplicate text within a PDF, and prompted the reader to supply a concise answer and excerpt identifiers. The application then rendered the corresponding original text and page information. Identifier validation checks the citation target. Each delivered answer was assessed against the same reference and citation rubric as before.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired outcomes on the six observed cases.}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Criterion & Copied quotations & Excerpt identifiers\\\midrule
+Truncated outputs & 3/6 & 0/6\\
+Accurate delivered output & 2/6 & 5/6\\
+Complete delivered output & 1/6 & 6/6\\
+Citations supporting the delivered output & 2/6 & 5/6\\
+All three answer criteria & 1/6 & 5/6\\
+All three criteria among answerable questions & 0/5 & 4/5\\
+Median generated tokens & 243 & 75\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The remaining failure concerns attribution in the generated prose. The response correctly described the non-cumulation rule and selected relevant excerpts, yet attributed it to Article 3 instead of Article 1. The two formats used the same passages, while the prompt, context units and output representation changed together. Because the changes were designed after reviewing these six cases, the replay diagnoses their failure modes and provides no estimate of performance on an unseen set.
+
+\section*{Evaluation of the frozen reader on a fresh set}
+
+We fixed the excerpt-identifier reader and tested six further questions. Their reference PDFs were absent from both the 50-question pilot and the six-case diagnostic replay. We froze the questions and references before generation. Four questions were answerable from their specified source. Two asked for figures that the named article delegates to another text.
+
+The five retrieved passages contained the reference evidence for every question. All six outputs completed within the token limit and passed format and identifier checks. Three met the accuracy, completeness and citation criteria together, including two of the four answerable questions and one of the two abstention cases. The other abstention gave no amount and supplied no citation for the relevant cross-reference.
+
+Each remaining failure affected a different part of the answer. The reader correctly stated a minimum duration while citing passages that omitted that condition. On a procurement question, it stated that an undertaking had to be included in the bid and omitted its recipient, although the cited excerpt named it. These cases show how the application can locate the exact source for an identifier without ensuring that the reader has selected a sufficient excerpt or covered every part of the question.
+
+The diagnostic replay and this fresh evaluation use different questions. The outcome of three successes out of six on the latter is descriptive and depends on the small selected set. The questions, source evidence and scoring records are available in \path{research/evaluation-confirmation}.
+
+In a post hoc check, we revised the three failed outputs with the same reader, the same excerpts and the first response as additional input. One revision passed the strict check by citing the national-threshold cross-reference. A second selected the correct duration excerpt but used the accented decision label. Normalising that label in a separate replay yielded a second complete result. The third revision still omitted the recipient of the declaration. The targeted replay measures repair on selected failures. The first-pass score remains three of six.
+
+A further targeted test split two compound questions into two manually specified parts and required one answer with supporting excerpt identifiers per part. On the procurement case the reader supplied the recipient it had previously omitted. On a previously successful case it preserved both the budget approval period and the effect of its expiry. Both outputs used the key 	exttt{response} where the parser expected 	exttt{reponse}. The strict parser blocked both. A post hoc replay accepted that alias and preserved the original texts and citations, yielding two complete, supported outputs. This test concerns manually specified parts in two known cases. It does not evaluate automatic decomposition.
+
+\section*{Paired check of a stricter answer gate}
+
+We compared the excerpt-identifier baseline with a stricter reader on four additional questions tied to distinct PDFs. Two were answerable and two asked whether a specified article established a figure. We froze the questions, reference evidence and manually defined parts before generation. Both readers received the same ranked excerpts and used the same local model and generation limit. The stricter reader required a supported response or a cited limitation for each part. Its lexical gate checked the presence of digits and article numbers in the cited source text. We evaluated semantic support by reading the output and citations.
+
+Complete reference evidence was present for two questions. For the other two, the retrieved context omitted the paragraph specifying a deadline or the requested cross-reference. Each reader achieved one fully correct, complete and supported answer in the four-question comparison. The stricter configuration suspended three outputs, while the baseline suspended none. The baseline asserted an unsupported 60-day deadline using a page number and an article heading as citations. The new reader did not deliver a deadline in that case. In a separate check, applying the lexical gate to the baseline output also rejected its unsupported number.
+
+The stricter reader suppressed an unsupported assertion in this small test. It also suppressed an abstention whose relevant quotation was available because the explanation field was empty. The gate therefore improved a specific control over what could be delivered while leaving the complete-answer count unchanged. This comparison concerns a selected four-question set with a jointly changed prompt and structure. The materials are archived under \path{research/evaluation-verification}.
+
+We traced the two retrieval failures to article detection. One heading followed a PDF page separator, and one query named both the requested article and a referenced article. Recognising the page boundary and the explicit restriction to the requested article moved both passages to rank one. The 50 pilot rankings were identical after rebuilding. With the reader fixed, one replay produced a supported answer covering both the deadline and its starting event. The other still lacked a citation for its abstention despite receiving the requested article. These two diagnostic replays separate an article-location correction from a remaining reader failure.
+
+\section{Discussion and conclusion}
+
+\subsection{What the experiments establish}
+
+The development pilot shows that fixed windows and layout-based segments exposed different evidence. Fusion and explicit lookup improved complete evidence recovery from 19 to 25 out of 40 questions at a fixed five-passage cutoff, an increase of six questions or 15 percentage points relative to fixed windows. The two segmentation methods produced passages of different lengths. The observed gain therefore applies to the passage cutoff used here. On Dira, literal references also helped readers reach the intended instrument even when a lexical ranking missed the requested provision.
+
+The reader results locate a different problem. All six questions in the final set had their reference evidence among the retrieved passages. Every response completed, yet only two of the four answerable questions and one of the two abstention cases met the joint criterion. Excerpt identifiers made the response shorter and allowed the application to reconstruct quotations directly from the source. A valid identifier can still point to a passage that fails to support an assertion. The response can also omit a requested condition that appears in its own citation.
+
+\subsection{Scope and interpretation}
+
+The literature review draws heavily on English-language benchmarks, encyclopaedic prose, Belgian statutes and corporate financial reports. Dira's collection reflects the materials that its collection process could access. The lexical experiments indexed directly extracted text from checksum-matched PDFs. Of the 1,064 PDFs processed, 574 yielded no searchable text on direct extraction. This limits which regulatory materials the current search can expose. The reader experiments use small selected samples. The diagnostic replay was designed after inspecting its cases, and the six-question fresh set remains too small for an estimate of corpus-wide reliability.
+
+A larger evaluation could match the amount of supplied text across segmentations, examine questions derived from scanned pages separately, and compare search and generation variants on instrument families reserved for testing. Evidence coverage and supported-answer rates should remain separate outcomes. When a question requires a rule and its exception, both pieces belong in the evidence criterion. For document-limited questions, a supported abstention identifies the missing piece and cites the source of the limitation.
+
+\subsection{Conclusion}
+
+Dira provides a local workflow for locating French-language financial and legal passages and verifying them against archived PDFs. The implemented search combines fixed and layout-based passages, with priority for an explicitly named instrument and article. The experimental reader can recover and cite useful evidence, while the observed omissions and citation errors still call for source inspection before relying on a generated answer.
+
+\section*{References and source material}
+{\small
+\work{dpr}{[1]}{Karpukhin, V., et al. (2020). \href{https://aclanthology.org/2020.emnlp-main.550/}{Dense Passage Retrieval for Open-Domain Question Answering}. EMNLP.}
+\work{rag}{[2]}{Lewis, P., et al. (2020). \href{https://arxiv.org/abs/2005.11401}{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. NeurIPS.}
+\work{bsard}{[3]}{Louis, A., and Spanakis, G. (2022). \href{https://aclanthology.org/2022.acl-long.468/}{A Statutory Article Retrieval Dataset in French}. ACL.}
+\work{legalbench}{[4]}{Pipitone, N., and Houir Alami, G. (2024). \href{https://arxiv.org/abs/2408.10343}{LegalBench-RAG: A Benchmark for Retrieval-Augmented Generation in the Legal Domain}. arXiv:2408.10343.}
+\work{ferraris}{[5]}{Ferraris, A. F., Audrito, D., Siragusa, G., and Piovano, A. (2024). \href{https://doi.org/10.3233/FAIA241255}{Legal Chunking: Evaluating Methods for Effective Legal Text Retrieval}. JURIX, 275--281.}
+\work{densex}{[6]}{Chen, T., et al. (2024). \href{https://aclanthology.org/2024.emnlp-main.845/}{Dense X Retrieval: What Retrieval Granularity Should We Use?} EMNLP.}
+\work{late}{[7]}{Günther, M., Mohr, I., Williams, D. J., Wang, B., and Xiao, H. (2024). \href{https://arxiv.org/abs/2409.04701}{Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models}. arXiv:2409.04701.}
+\work{context}{[8]}{Conti, M., et al. (2025). \href{https://arxiv.org/abs/2505.24782}{Context is Gold to find the Gold Passage: Evaluating and Training Contextual Document Embeddings}. arXiv:2505.24782.}
+\work{longrag}{[9]}{Jiang, Z., Ma, X., and Chen, W. (2024). \href{https://arxiv.org/abs/2406.15319}{LongRAG: Enhancing Retrieval-Augmented Generation with Long-context LLMs}. arXiv:2406.15319.}
+\work{middle}{[10]}{Liu, N. F., et al. (2024). \href{https://aclanthology.org/2024.tacl-1.9/}{Lost in the Middle: How Language Models Use Long Contexts}. Transactions of the Association for Computational Linguistics, 12, 157--173.}
+\work{rrf}{[11]}{Cormack, G. V., Clarke, C. L. A., and Büttcher, S. (2009). \href{https://research.google/pubs/reciprocal-rank-fusion-outperforms-condorcet-and-individual-rank-learning-methods/}{Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods}. SIGIR, 758--759.}
+\work{finqa}{[12]}{Chen, Z., et al. (2021). \href{https://aclanthology.org/2021.emnlp-main.300/}{FinQA: A Dataset of Numerical Reasoning over Financial Data}. EMNLP.}
+\work{bceao}{[D1]}{Banque Centrale des États de l'Afrique de l'Ouest (2019). \href{https://www.bceao.int/fr/reglementations/instruction-ndeg-003-07-2019-relative-la-reconnaissance-des-organismes-externes}{Instruction n° 003-07-2019 relative à la reconnaissance des organismes externes d'évaluation du crédit à des fins prudentielles}. Worked example: Article 1(l), p.~3, and Article 4.1, p.~4.}
+}
+\subsection{Data and study status}
+Table 1 draws on three files in the Dira archive. The collection report is stored in \path{logs/rapport_collecte.md}. The catalogue and relationship records are stored in \path{metadata/documents.jsonl} and \path{metadata/relations.jsonl}. Counts of empty extracts and file-hash discrepancies come from direct checks against the catalogue. The development questions, reference answers and source locations are archived in the project. Per-question rankings and extraction counts for the lexical pilot are archived under \path{research/experience-bm25}. The two worked questions belong to the development material. Reader outputs, frozen questions and scoring records are archived under \path{research/experience-lecture}, \path{research/evaluation-hors-pilote} and \path{research/evaluation-confirmation}.
+\end{document}

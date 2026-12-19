@@ -1,0 +1,366 @@
+[
+  {
+    "question": "Selon l’article 6 de la directive UEMOA 10/2009, à quelles fréquences le TOFE UEMOA est-il établi et à quelle fréquence la situation des actifs financiers et des passifs est-elle élaborée ?",
+    "mode": "extraits",
+    "article_prioritaire": true,
+    "references_reconnues": [
+      {
+        "type": "directive",
+        "numero": "10-2009"
+      }
+    ],
+    "documents_cibles": [
+      "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74"
+    ],
+    "passages": [
+      {
+        "original": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_10_2009_CM_UEMOA_DIRECTIVE_PORTANT_TABLEAU_DES_OPERATIONS_FINANCIERES_DE_L_ETAT_TOFE_AU_SEIN_DE_L_UEMOA.pdf",
+        "titre": "Directive portant Tableau des opérations financières de l’État (TOFE) au sein de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "Article 6\n\nLe TOFE UEMOA est établi sur une base mensuelle, trimestrielle et annuelle. La\nsituation des actifs financiers et des passifs est élaborée sur la base trimestrielle."
+          }
+        ],
+        "rang": 1,
+        "empreinte_sha256": "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74",
+        "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_10_2009_CM_UEMOA.pdf",
+        "document_cible": true
+      },
+      {
+        "original": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_10_2009_CM_UEMOA_DIRECTIVE_PORTANT_TABLEAU_DES_OPERATIONS_FINANCIERES_DE_L_ETAT_TOFE_AU_SEIN_DE_L_UEMOA.pdf",
+        "titre": "Directive portant Tableau des opérations financières de l’État (TOFE) au sein de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "Le TOFE UEMOA est établi sur une base mensuelle, trimestrielle et annuelle. La\nsituation des actifs financiers et des passifs est élaborée sur la base trimestrielle."
+          }
+        ],
+        "rang": 2,
+        "empreinte_sha256": "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74",
+        "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_10_2009_CM_UEMOA.pdf",
+        "document_cible": true
+      },
+      {
+        "original": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_10_2009_CM_UEMOA_DIRECTIVE_PORTANT_TABLEAU_DES_OPERATIONS_FINANCIERES_DE_L_ETAT_TOFE_AU_SEIN_DE_L_UEMOA.pdf",
+        "titre": "Directive portant Tableau des opérations financières de l’État (TOFE) au sein de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": ", résultant des changements de volume ou de valeur\ndes actifs et passifs.\n\nArticle 4\n\nLe TOFE UEMOA retrace pour une période donnée, les flux des transactions en\nrecettes, charges, acquisitions et cessions d’actifs non financiers et financiers,\naugmentation et diminution de passifs aux fins d’analyse des opérations des\nadministrations publiques.\n\nArticle 5\n\nLes agrégats du TOFE UEMOA sont les suivants :\n   -   les recettes ;\n   -   les charges ;\n   -   l’acquisition nette d’actifs non financiers ;\n   -   l’acquisition nette d’actifs financiers ;\n   -   l’accumulation nette de passifs.\n\nArticle 6\n\nLe TOFE UEMOA est établi sur une base mensuelle, trimestrielle"
+          }
+        ],
+        "rang": 3,
+        "empreinte_sha256": "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74",
+        "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_10_2009_CM_UEMOA.pdf",
+        "document_cible": true
+      },
+      {
+        "original": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_10_2009_CM_UEMOA_DIRECTIVE_PORTANT_TABLEAU_DES_OPERATIONS_FINANCIERES_DE_L_ETAT_TOFE_AU_SEIN_DE_L_UEMOA.pdf",
+        "titre": "Directive portant Tableau des opérations financières de l’État (TOFE) au sein de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 4,
+            "texte": "et annuelle. La\nsituation des actifs financiers et des passifs est élaborée sur la base trimestrielle.\n\nArticle 7\n\nLes principales sources des données de base pour l’établissement du TOFE UEMOA et\nplus généralement des statistiques de finances publiques sont les situations issues de la\ncomptabilité publique, c'est-à-dire les balances du Trésor, les comptes d’exploitation des\nautres unités d’administration publique complétées, le cas échéant, par des\ncomptabilités auxiliaires.\n\n\n\n\n                                                                                          3\n\f             CHAPITRE II : DU CHAMP COUVERT PAR LE TOFE UEMOA\n\nArticle 8\n\nL’unité statistique du système de statistique des finances publiques est l’unité\ninstitutionnelle.\nUne unité institutionnelle est une entité économique résidente,"
+          }
+        ],
+        "rang": 4,
+        "empreinte_sha256": "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74",
+        "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_10_2009_CM_UEMOA.pdf",
+        "document_cible": true
+      },
+      {
+        "original": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_10_2009_CM_UEMOA_DIRECTIVE_PORTANT_TABLEAU_DES_OPERATIONS_FINANCIERES_DE_L_ETAT_TOFE_AU_SEIN_DE_L_UEMOA.pdf",
+        "titre": "Directive portant Tableau des opérations financières de l’État (TOFE) au sein de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 22,
+            "page_fin": 22,
+            "texte": "du secteur des administrations publiques au cours d’une\n       période. C’est le TOFE UEMOA établi sur la base des droits constatés ;\n\n   •   la situation des autres flux économiques présentant les modifications des\n       encours d’actifs, de passifs et de la valeur nette résultant de facteurs autres\n       que les transactions (changements de volume).\n\n   •   la situation des actifs et des passifs qui enregistre les encours d’actifs et de\n       passifs ainsi que la valeur nette du secteur des administrations publiques à la\n       fin de chaque période comptable (compte de patrimoine). Cette situation est\n       complétée par celle de la dette.\n\n   •   la situation des"
+          }
+        ],
+        "rang": 5,
+        "empreinte_sha256": "1a84999cb3f424c7aaee1afab7712995c884ee53daf4f4a7ba336ac6e9935d74",
+        "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_10_2009_CM_UEMOA.pdf",
+        "document_cible": true
+      }
+    ]
+  },
+  {
+    "question": "Selon l’article 2 de l’instruction 26/2001, dans quel délai les documents de fin d’exercice doivent-ils parvenir au Conseil régional, et à partir de quel événement ce délai court-il ?",
+    "mode": "extraits",
+    "article_prioritaire": false,
+    "references_reconnues": [
+      {
+        "type": "instruction",
+        "numero": "26-2001"
+      }
+    ],
+    "documents_cibles": [
+      "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e"
+    ],
+    "passages": [
+      {
+        "original": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_26_2001_RELATIVE_AUX_DOCUMENTS_DE_FIN_D_EXERCICE_QUE_LA_BOURSE_REGIONALE_DES_VALEURS_MOBILIERES_ET_LE_DEPOSITAIRE.pdf",
+        "titre": "Instruction n° 26/2001 relative aux documents de fin d’exercice que la Bourse Régionale des Valeurs Mobilières et le Dépositaire Central / Banque de Règlement doivent transmettre au Conseil Régional",
+        "fragments": [
+          {
+            "page_debut": 1,
+            "page_fin": 1,
+            "texte": "UNION MONETAIRE OUEST AFRICAINE\n\n\nCONSEIL REGIONAL DE L’EPARGNE PUBLIQUE\n     ET DES MARCHES FINANCIERS\n\n\n\n\n               INSTRUCTION N° 26/2001 RELATIVE AUX DOCUMENTS DE FIN D’EXERCICE\n         QUE LA BOURSE REGIONALE DES VALEURS MOBILIERES ET LE DEPOSITAIRE CENTRAL /\n                        BANQUE DE REGLEMENT DOIVENT TRANSMETTRE\n                                      AU CONSEIL REGIONAL\n                                              _________________________\n\n\n        Vu               la Convention du 3 juillet 1996 portant création du Conseil Régional de l’Epargne\n                         Publique et des Marchés Financiers, ci-après le Conseil Régional,\n\n        Vu               l’article 25 de l’Annexe à ladite Convention, portant Composition, Organisation,\n                         Fonctionnement et Attributions du Conseil Régional,\n\n        Vu               le Règlement Général relatif à l’Organisation, au Fonctionnement et au Contrôle du\n                         Marché Financier régional de"
+          }
+        ],
+        "rang": 1,
+        "empreinte_sha256": "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e",
+        "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+        "document_cible": true
+      },
+      {
+        "original": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_26_2001_RELATIVE_AUX_DOCUMENTS_DE_FIN_D_EXERCICE_QUE_LA_BOURSE_REGIONALE_DES_VALEURS_MOBILIERES_ET_LE_DEPOSITAIRE.pdf",
+        "titre": "Instruction n° 26/2001 relative aux documents de fin d’exercice que la Bourse Régionale des Valeurs Mobilières et le Dépositaire Central / Banque de Règlement doivent transmettre au Conseil Régional",
+        "fragments": [
+          {
+            "page_debut": 1,
+            "page_fin": 1,
+            "texte": "               INSTRUCTION N° 26/2001 RELATIVE AUX DOCUMENTS DE FIN D’EXERCICE\n         QUE LA BOURSE REGIONALE DES VALEURS MOBILIERES ET LE DEPOSITAIRE CENTRAL /\n                        BANQUE DE REGLEMENT DOIVENT TRANSMETTRE\n                                      AU CONSEIL REGIONAL\n                                              _________________________"
+          }
+        ],
+        "rang": 2,
+        "empreinte_sha256": "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e",
+        "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+        "document_cible": true
+      },
+      {
+        "original": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_26_2001_RELATIVE_AUX_DOCUMENTS_DE_FIN_D_EXERCICE_QUE_LA_BOURSE_REGIONALE_DES_VALEURS_MOBILIERES_ET_LE_DEPOSITAIRE.pdf",
+        "titre": "Instruction n° 26/2001 relative aux documents de fin d’exercice que la Bourse Régionale des Valeurs Mobilières et le Dépositaire Central / Banque de Règlement doivent transmettre au Conseil Régional",
+        "fragments": [
+          {
+            "page_debut": 2,
+            "page_fin": 2,
+            "texte": "Banque de Règlement appelées à approuver les comptes de leur exercice.\n\n\nArticle 3\n\n              La présente instruction fera l’objet de publication.\n\n\n                                                          Fait à Abidjan, le 27 mars 2001\n\n\n                                                             Pour le Conseil Régional\n\n                                                             Le Président\n\n\n\n\n                                                             Lassana M. SACKO\n\n\n\n\n                                                                                            2"
+          }
+        ],
+        "rang": 3,
+        "empreinte_sha256": "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e",
+        "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+        "document_cible": true
+      },
+      {
+        "original": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_26_2001_RELATIVE_AUX_DOCUMENTS_DE_FIN_D_EXERCICE_QUE_LA_BOURSE_REGIONALE_DES_VALEURS_MOBILIERES_ET_LE_DEPOSITAIRE.pdf",
+        "titre": "Instruction n° 26/2001 relative aux documents de fin d’exercice que la Bourse Régionale des Valeurs Mobilières et le Dépositaire Central / Banque de Règlement doivent transmettre au Conseil Régional",
+        "fragments": [
+          {
+            "page_debut": 2,
+            "page_fin": 2,
+            "texte": "                                                                                            2"
+          }
+        ],
+        "rang": 4,
+        "empreinte_sha256": "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e",
+        "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+        "document_cible": true
+      },
+      {
+        "original": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_26_2001_RELATIVE_AUX_DOCUMENTS_DE_FIN_D_EXERCICE_QUE_LA_BOURSE_REGIONALE_DES_VALEURS_MOBILIERES_ET_LE_DEPOSITAIRE.pdf",
+        "titre": "Instruction n° 26/2001 relative aux documents de fin d’exercice que la Bourse Régionale des Valeurs Mobilières et le Dépositaire Central / Banque de Règlement doivent transmettre au Conseil Régional",
+        "fragments": [
+          {
+            "page_debut": 2,
+            "page_fin": 2,
+            "texte": "Article 2 :"
+          }
+        ],
+        "rang": 5,
+        "empreinte_sha256": "d7e5a1eb125e03466d43f7f8ca34ae75af48411de531dcd4b03ef11501f53d9e",
+        "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+        "document_cible": true
+      }
+    ]
+  },
+  {
+    "question": "Le seul article 4 de la directive UEMOA 02/2010 permet-il de donner le taux exact applicable au Burkina Faso pour les dividendes des sociétés cotées ?",
+    "mode": "extraits",
+    "article_prioritaire": true,
+    "references_reconnues": [
+      {
+        "type": "directive",
+        "numero": "02-2010"
+      }
+    ],
+    "documents_cibles": [
+      "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f"
+    ],
+    "passages": [
+      {
+        "original": "02_Fiscalite/UEMOA/UEMOA_2010_DIRECTIVE_02_2010_CM_UEMOA_DIRECTIVE_PORTANT_HARMONISATION_DE_LA_FISCALITE_APPLICABLE_AUX_VALEURS_MOBILIERES_DANS_LES_ETATS_MEMBRES_.pdf",
+        "titre": "Directive portant harmonisation de la fiscalité applicable aux valeurs mobilières dans les États membres de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "Article 4\n\nLes Etats membres appliquent un taux d’imposition compris entre 2% et 7% aux\ndividendes distribués par les sociétés cotées sur une bourse des valeurs agréées par\nle CREPMF au sein de l’UEMOA."
+          }
+        ],
+        "rang": 1,
+        "empreinte_sha256": "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f",
+        "url_source": "https://www.dge.gouv.ci/page-de-base/textes-legaux-uemoa",
+        "document_cible": true
+      },
+      {
+        "original": "02_Fiscalite/UEMOA/UEMOA_2010_DIRECTIVE_02_2010_CM_UEMOA_DIRECTIVE_PORTANT_HARMONISATION_DE_LA_FISCALITE_APPLICABLE_AUX_VALEURS_MOBILIERES_DANS_LES_ETATS_MEMBRES_.pdf",
+        "titre": "Directive portant harmonisation de la fiscalité applicable aux valeurs mobilières dans les États membres de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "ces titres.\n\n\nTITRE II REGIME FISCAL DES REVENUS DES ACTIONS ET PARTS\nD’INTERETS\n\nArticle 3\n\nLes Etats membres appliquent aux distributions de dividendes un taux d’imposition\ncompris entre 10% et 15%.\nIls peuvent décider que le prélèvement ainsi effectué est libératoire de la perception\nde tout autre impôt direct.\n\nArticle 4\n\nLes Etats membres appliquent un taux d’imposition compris entre 2% et 7% aux\ndividendes distribués par les sociétés cotées sur une bourse des valeurs agréées par\nle CREPMF au sein de l’UEMOA.\n\nArticle 5\n\nLes Etats membres appliquent un taux d’imposition aux plus-values de cession des\nactions qui ne"
+          }
+        ],
+        "rang": 2,
+        "empreinte_sha256": "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f",
+        "url_source": "https://www.dge.gouv.ci/page-de-base/textes-legaux-uemoa",
+        "document_cible": true
+      },
+      {
+        "original": "02_Fiscalite/UEMOA/UEMOA_2010_DIRECTIVE_02_2010_CM_UEMOA_DIRECTIVE_PORTANT_HARMONISATION_DE_LA_FISCALITE_APPLICABLE_AUX_VALEURS_MOBILIERES_DANS_LES_ETATS_MEMBRES_.pdf",
+        "titre": "Directive portant harmonisation de la fiscalité applicable aux valeurs mobilières dans les États membres de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "Les Etats membres appliquent un taux d’imposition compris entre 2% et 7% aux\ndividendes distribués par les sociétés cotées sur une bourse des valeurs agréées par\nle CREPMF au sein de l’UEMOA."
+          }
+        ],
+        "rang": 3,
+        "empreinte_sha256": "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f",
+        "url_source": "https://www.dge.gouv.ci/page-de-base/textes-legaux-uemoa",
+        "document_cible": true
+      },
+      {
+        "original": "02_Fiscalite/UEMOA/UEMOA_2010_DIRECTIVE_02_2010_CM_UEMOA_DIRECTIVE_PORTANT_HARMONISATION_DE_LA_FISCALITE_APPLICABLE_AUX_VALEURS_MOBILIERES_DANS_LES_ETATS_MEMBRES_.pdf",
+        "titre": "Directive portant harmonisation de la fiscalité applicable aux valeurs mobilières dans les États membres de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 3,
+            "page_fin": 3,
+            "texte": "Article 4"
+          }
+        ],
+        "rang": 4,
+        "empreinte_sha256": "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f",
+        "url_source": "https://www.dge.gouv.ci/page-de-base/textes-legaux-uemoa",
+        "document_cible": true
+      },
+      {
+        "original": "02_Fiscalite/UEMOA/UEMOA_2010_DIRECTIVE_02_2010_CM_UEMOA_DIRECTIVE_PORTANT_HARMONISATION_DE_LA_FISCALITE_APPLICABLE_AUX_VALEURS_MOBILIERES_DANS_LES_ETATS_MEMBRES_.pdf",
+        "titre": "Directive portant harmonisation de la fiscalité applicable aux valeurs mobilières dans les États membres de l’UEMOA",
+        "fragments": [
+          {
+            "page_debut": 2,
+            "page_fin": 2,
+            "texte": "à dynamiser le marché financier\n                   régional et à offrir des moyens alternatifs de financement de\n                   l’économie ;\n\n\nSoucieux           d’accroître le rendement de l’impôt en vue de permettre aux\n                   Etats d’atteindre un taux de pression fiscale compatible avec les\n                   objectifs fixés pour la convergence des économies de l’Union ;\n\nSur                proposition de la Commission de l’UEMOA ;\n\n\nAprès avis du Comité des Experts statutaire, en date du 19 mars 2010 ;\n\n                  EDICTE LA DIRECTIVE DONT LA TENEUR SUIT :\n\n\nTITRE I DISPOSITIONS GENERALES\n\nArticle premier\nLa présente Directive a pour objet d’harmoniser le régime fiscal applicable aux\nvaleurs mobilières dans les"
+          }
+        ],
+        "rang": 5,
+        "empreinte_sha256": "eecb2e6f5a58399ff74779388fb913b8c35a0be504cb802172d0e4deb270a11f",
+        "url_source": "https://www.dge.gouv.ci/page-de-base/textes-legaux-uemoa",
+        "document_cible": true
+      }
+    ]
+  },
+  {
+    "question": "À la seule lecture de l’article 6 de l’instruction 007-09-2017, peut-on donner les délais détaillés de mise à jour du profil des clients visés au point 3 de l’article 5, au-delà du plafond général ?",
+    "mode": "extraits",
+    "article_prioritaire": false,
+    "references_reconnues": [
+      {
+        "type": "instruction",
+        "numero": "007-09-2017"
+      }
+    ],
+    "documents_cibles": [
+      "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e"
+    ],
+    "passages": [
+      {
+        "original": "10_Conformite_Financiere/BCEAO/BCEAO_INSTRUCTION_INSTRUCTION_1_BCEAO_POUR_LES_IF.pdf",
+        "titre": "Instruction_n°007-09-2017 portant_modalites_d_application_par_les_if_de_la_loi_uniforme_relative_a_la_lbc_ft_f",
+        "fragments": [
+          {
+            "page_debut": 5,
+            "page_fin": 5,
+            "texte": "                                                                                                    5"
+          }
+        ],
+        "rang": 1,
+        "empreinte_sha256": "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e",
+        "url_source": "https://www.centif.bf/textes-regionaux",
+        "document_cible": true
+      },
+      {
+        "original": "10_Conformite_Financiere/BCEAO/BCEAO_INSTRUCTION_INSTRUCTION_1_BCEAO_POUR_LES_IF.pdf",
+        "titre": "Instruction_n°007-09-2017 portant_modalites_d_application_par_les_if_de_la_loi_uniforme_relative_a_la_lbc_ft_f",
+        "fragments": [
+          {
+            "page_debut": 4,
+            "page_fin": 5,
+            "texte": "prises\n       par les autorités compétentes ;\n    10. de conservation de l'ensemble des pièces et documents relatifs à l'identité des clients ;\n    11. de constitution et de conservation de bases de données, relatives aux opérations des\n        clients, recueillies dans le cadre des obligations de vigilance ;\n    12. d'approbation préalable de tous nouveaux produits, services ou applications\n        informatiques par rapport aux risques de blanchiment de capitaux et de financement\n        du terrorisme ;\n\f                                                                                                    5\n\n\n   13. de suivi des opérations exécutées par Internet et autres supports électroniques ;\n   14. de formalisation de la surveillance des opérations effectuées par le personnel pour le\n       compte de"
+          }
+        ],
+        "rang": 2,
+        "empreinte_sha256": "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e",
+        "url_source": "https://www.centif.bf/textes-regionaux",
+        "document_cible": true
+      },
+      {
+        "original": "10_Conformite_Financiere/BCEAO/BCEAO_INSTRUCTION_INSTRUCTION_1_BCEAO_POUR_LES_IF.pdf",
+        "titre": "Instruction_n°007-09-2017 portant_modalites_d_application_par_les_if_de_la_loi_uniforme_relative_a_la_lbc_ft_f",
+        "fragments": [
+          {
+            "page_debut": 5,
+            "page_fin": 5,
+            "texte": ":\n   1. le profilage des clients et des comptes ouverts dans leurs livres ;\n   2. le filtrage en temps réel des clients et des transactions ;\n   3. le suivi des mouvements sur les comptes et la génération des alertes ;\n   4. la détermination du solde global de l’ensemble des comptes détenus par un même\n      client ;\n   5. le recensement des opérations effectuées par un même client, qu’il soit occasionnel ou\n      habituel ;\n   6. l’identification des transactions à caractère suspect ou inhabituel.\nLes institutions financières prennent en compte toute information de nature à modifier le profil\ndu client, dans les délais"
+          }
+        ],
+        "rang": 3,
+        "empreinte_sha256": "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e",
+        "url_source": "https://www.centif.bf/textes-regionaux",
+        "document_cible": true
+      },
+      {
+        "original": "10_Conformite_Financiere/BCEAO/BCEAO_INSTRUCTION_INSTRUCTION_1_BCEAO_POUR_LES_IF.pdf",
+        "titre": "Instruction_n°007-09-2017 portant_modalites_d_application_par_les_if_de_la_loi_uniforme_relative_a_la_lbc_ft_f",
+        "fragments": [
+          {
+            "page_debut": 6,
+            "page_fin": 6,
+            "texte": "                                                                                              6"
+          }
+        ],
+        "rang": 4,
+        "empreinte_sha256": "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e",
+        "url_source": "https://www.centif.bf/textes-regionaux",
+        "document_cible": true
+      },
+      {
+        "original": "10_Conformite_Financiere/BCEAO/BCEAO_INSTRUCTION_INSTRUCTION_1_BCEAO_POUR_LES_IF.pdf",
+        "titre": "Instruction_n°007-09-2017 portant_modalites_d_application_par_les_if_de_la_loi_uniforme_relative_a_la_lbc_ft_f",
+        "fragments": [
+          {
+            "page_debut": 4,
+            "page_fin": 4,
+            "texte": "prescrivent les diligences à accomplir et les\nrègles à respecter en matière :\n    1. d’identification et de connaissance de la clientèle ;\n    2. de constitution et d’actualisation des dossiers de la clientèle ;\n    3. de fixation de délais pour la vérification de l’identité des clients et la mise à jour des\n       informations y afférentes ;\n    4. d'identification et de suivi des opérations concernant des personnes politiquement\n       exposées aux risques de blanchiment de capitaux et de financement du terrorisme ;\n    5. d'élaboration d'une cartographie et d'évaluation des risques de blanchiment de\n       capitaux et de financement du terrorisme auxquels l'institution financière est"
+          }
+        ],
+        "rang": 5,
+        "empreinte_sha256": "ce0338af07bc4b040fc9252eb131a0c1483a7e92db6d49b5af67460b25170c6e",
+        "url_source": "https://www.centif.bf/textes-regionaux",
+        "document_cible": true
+      }
+    ]
+  }
+]

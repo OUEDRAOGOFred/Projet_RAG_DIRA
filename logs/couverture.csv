@@ -1,0 +1,94 @@
+﻿institution_source,domaine,libelle_domaine,points_entree,documents_decouverts,observations_telechargees,documents_uniques,statuts_non_verifies,incidents_ouverts,en_attente
+AMF-UMOA,01,01 Comptabilite Audit,3,3,1,2,2,1,0
+AMF-UMOA,03,03 Gestion Actifs Marches Financiers,90,92,90,86,82,3,0
+AMF-UMOA,04,04 Gestion Risques Financiers,9,9,8,8,8,1,0
+AMF-UMOA,05,05 Structuration Produits Financiers,16,16,16,16,16,0,0
+AMF-UMOA,10,10 Conformite Financiere,8,8,8,8,8,0,0
+ARCOP,09,09 Finances Publiques,13,2,2,0,0,0,0
+ASCE-LC,02,02 Fiscalite,0,1,1,1,1,0,0
+ASCE-LC,10,10 Conformite Financiere,3,10,9,9,9,1,0
+ASCE-LC,11,11 Textes Transversaux,0,1,1,1,1,0,0
+Assemblée législative de transition du Burkina Faso,06,06 Banque Institutions Financieres,5,5,5,4,4,0,0
+Assemblée législative de transition du Burkina Faso,08,08 Droit Affaires,1,1,1,1,1,0,0
+Assemblée législative de transition du Burkina Faso,09,09 Finances Publiques,9,9,9,6,2,0,0
+Assemblée législative de transition du Burkina Faso,10,10 Conformite Financiere,2,2,2,2,2,0,0
+Assemblée nationale du Burkina Faso,01,01 Comptabilite Audit,6,6,6,6,6,0,0
+Assemblée nationale du Burkina Faso,02,02 Fiscalite,7,7,7,7,5,0,0
+Assemblée nationale du Burkina Faso,05,05 Structuration Produits Financiers,3,2,2,2,2,0,0
+Assemblée nationale du Burkina Faso,06,06 Banque Institutions Financieres,9,10,10,10,10,0,0
+Assemblée nationale du Burkina Faso,07,07 Assurance Actuariat,2,2,2,2,2,0,0
+Assemblée nationale du Burkina Faso,08,08 Droit Affaires,6,6,6,6,6,0,0
+Assemblée nationale du Burkina Faso,09,09 Finances Publiques,64,64,63,58,54,1,0
+Assemblée nationale du Burkina Faso,10,10 Conformite Financiere,10,10,10,9,6,0,0
+Assemblée nationale du Burkina Faso,11,11 Textes Transversaux,1,0,0,0,0,0,0
+BCEAO,01,01 Comptabilite Audit,1,4,4,1,1,0,0
+BCEAO,03,03 Gestion Actifs Marches Financiers,4,7,4,4,4,3,0
+BCEAO,04,04 Gestion Risques Financiers,1,1,1,1,1,0,0
+BCEAO,05,05 Structuration Produits Financiers,2,2,2,1,1,0,0
+BCEAO,06,06 Banque Institutions Financieres,24,44,44,25,25,6,0
+BCEAO,10,10 Conformite Financiere,6,7,7,4,4,0,0
+BRVM,03,03 Gestion Actifs Marches Financiers,7,3,3,3,3,0,0
+BRVM,05,05 Structuration Produits Financiers,1,1,1,0,0,0,0
+CENTIF du Burkina Faso,10,10 Conformite Financiere,7,2,1,1,1,5,0
+CIMA,04,04 Gestion Risques Financiers,2,2,2,2,2,0,0
+CIMA,05,05 Structuration Produits Financiers,1,1,1,1,1,0,0
+CIMA,07,07 Assurance Actuariat,137,137,136,135,134,1,0
+CREPMF,03,03 Gestion Actifs Marches Financiers,5,5,5,5,5,0,0
+CREPMF,04,04 Gestion Risques Financiers,1,1,1,1,1,0,0
+CREPMF,05,05 Structuration Produits Financiers,2,2,1,1,1,1,0
+Commission bancaire de l’UMOA,01,01 Comptabilite Audit,1,29,29,28,28,0,0
+Commission bancaire de l’UMOA,02,02 Fiscalite,0,2,2,2,2,0,0
+Commission bancaire de l’UMOA,03,03 Gestion Actifs Marches Financiers,8,8,3,8,8,0,0
+Commission bancaire de l’UMOA,04,04 Gestion Risques Financiers,6,43,43,43,43,0,0
+Commission bancaire de l’UMOA,05,05 Structuration Produits Financiers,1,5,8,4,4,0,0
+Commission bancaire de l’UMOA,06,06 Banque Institutions Financieres,10,123,123,106,106,0,0
+Commission bancaire de l’UMOA,07,07 Assurance Actuariat,0,1,1,1,1,0,0
+Commission bancaire de l’UMOA,09,09 Finances Publiques,0,0,2,0,0,0,0
+Commission bancaire de l’UMOA,10,10 Conformite Financiere,4,13,13,10,10,0,0
+Commission bancaire de l’UMOA,11,11 Textes Transversaux,0,2,2,1,1,0,0
+Conseil des ministres de l’UEMOA,03,03 Gestion Actifs Marches Financiers,3,3,0,0,0,3,0
+Conseil national de la transition du Burkina Faso,08,08 Droit Affaires,1,1,1,1,1,0,0
+Conseil national de la transition du Burkina Faso,09,09 Finances Publiques,2,2,2,2,2,0,0
+Conseil national de la transition du Burkina Faso,10,10 Conformite Financiere,2,2,2,2,2,0,0
+DC/BR,03,03 Gestion Actifs Marches Financiers,4,11,11,10,10,0,0
+Direction générale des impôts du Burkina Faso,02,02 Fiscalite,138,64,63,59,59,2,0
+Direction générale du Budget du Burkina Faso,09,09 Finances Publiques,104,100,95,87,87,5,0
+Direction générale du Trésor et de la Comptabilité publique du Burkina Faso,06,06 Banque Institutions Financieres,2,1,1,1,1,0,0
+Direction générale du Trésor et de la Comptabilité publique du Burkina Faso,07,07 Assurance Actuariat,1,0,0,0,0,0,0
+Direction générale du Trésor et de la Comptabilité publique du Burkina Faso,09,09 Finances Publiques,1,21,21,21,21,0,0
+Direction générale du Trésor et de la Comptabilité publique du Burkina Faso,10,10 Conformite Financiere,1,1,0,0,0,1,0
+Direction générale du contrôle des marchés publics et des engagements financiers,09,09 Finances Publiques,3,124,21,21,21,103,0
+GAFI,10,10 Conformite Financiere,8,8,2,2,2,6,0
+GIABA,10,10 Conformite Financiere,12,12,8,8,8,4,0
+Ministère de l'Économie et des Finances du Burkina Faso,01,01 Comptabilite Audit,1,1,0,0,0,1,0
+Ministère de l'Économie et des Finances du Burkina Faso,02,02 Fiscalite,45,45,43,39,39,2,0
+Ministère de l'Économie et des Finances du Burkina Faso,09,09 Finances Publiques,45,44,37,31,31,8,0
+Ministère de l'Économie et des Finances du Burkina Faso,10,10 Conformite Financiere,2,2,2,1,1,0,0
+OHADA,01,01 Comptabilite Audit,17,14,6,6,4,8,0
+OHADA,08,08 Droit Affaires,18,16,12,12,2,4,0
+OHADA,11,11 Textes Transversaux,26,25,23,23,23,2,0
+ONECCA-BF,01,01 Comptabilite Audit,5,3,3,3,3,0,0
+Présidence du Faso,01,01 Comptabilite Audit,4,4,3,3,3,1,0
+Présidence du Faso,02,02 Fiscalite,20,20,17,17,17,3,0
+Présidence du Faso,06,06 Banque Institutions Financieres,14,14,8,8,8,6,0
+Présidence du Faso,07,07 Assurance Actuariat,12,12,9,9,9,3,0
+Présidence du Faso,08,08 Droit Affaires,8,8,6,6,6,2,0
+Présidence du Faso,09,09 Finances Publiques,85,85,48,45,45,37,0
+Présidence du Faso,10,10 Conformite Financiere,9,9,6,5,5,3,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,01,01 Comptabilite Audit,3,5,5,5,5,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,02,02 Fiscalite,7,11,11,11,11,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,03,03 Gestion Actifs Marches Financiers,0,2,2,2,2,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,04,04 Gestion Risques Financiers,0,1,1,1,1,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,05,05 Structuration Produits Financiers,2,3,3,3,3,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,06,06 Banque Institutions Financieres,10,17,17,17,17,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,07,07 Assurance Actuariat,6,3,3,3,3,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,08,08 Droit Affaires,2,4,4,4,4,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,09,09 Finances Publiques,25,29,29,29,29,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,10,10 Conformite Financiere,5,0,0,0,0,0,0
+Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,11,11 Textes Transversaux,4,2,2,2,2,1,0
+UEMOA,01,01 Comptabilite Audit,2,4,4,3,3,0,0
+UEMOA,02,02 Fiscalite,8,8,6,5,4,2,0
+UEMOA,08,08 Droit Affaires,1,1,1,1,1,0,0
+UEMOA,09,09 Finances Publiques,27,37,30,23,22,7,0
+UEMOA,11,11 Textes Transversaux,6,3,2,2,2,3,0
+UMOA-Titres,03,03 Gestion Actifs Marches Financiers,5,3,0,0,0,5,0

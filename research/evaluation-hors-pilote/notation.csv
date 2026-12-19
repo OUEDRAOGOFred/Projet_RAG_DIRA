@@ -1,0 +1,7 @@
+id,exacte,complete,citations_justificatives,observation
+H01,0,0,0,"Le brouillon affirme correctement que le cumul est exclu, mais atteint le plafond de génération avant de fermer le JSON. Le contrôle suspend la réponse."
+H02,1,0,1,"La citation vérifiable soutient le délai de sept jours. La réponse omet le point de départ demandé, même si la citation mentionne la date de saisine."
+H03,0,0,0,"Le brouillon donne correctement les deux périodes. La seconde citation est attribuée au rang 2 alors que le passage du rang 1 contient les deux alinéas. Le contrôle suspend la réponse."
+H04,0,0,0,"La sortie s’arrête pendant le deuxième objet. Le premier énonce le bon total de 2024 mais ne donne pas celui de 2023 dans l’affirmation. Le deuxième extrait commence sur les dons."
+H05,0,0,0,"Le premier objet cite correctement la Commission et les États membres. La génération se prolonge sur un second objet et le JSON tronqué est bloqué."
+H06,1,1,1,"L’abstention est correcte. L’article 4 cité en page 2 renvoie à une instruction du Conseil régional pour le montant et ne donne aucun chiffre."

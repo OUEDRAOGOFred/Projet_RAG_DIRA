@@ -1,0 +1,200 @@
+{
+  "bceao-oeec": {
+    "intitule": "Reconnaissance prudentielle des OEEC · instruction 003-07-2019",
+    "groupe_documentaire": "bceao-oeec",
+    "chemin_local": "06_Banque_Institutions_Financieres/BCEAO/BCEAO_INSTRUCTION_N_003_07_2019_RELATIVE_A_LA_RECONNAISSANCE_DES_ORGANISMES_EXTERNES_D_EVALUATION_DU_CREDIT_A_D.pdf",
+    "empreinte_sha256": "fc32d8470278eaf8bf9218fdffd4862532409c51f3192255a877c2c9cdd57468",
+    "institution_source": "BCEAO",
+    "domaine_principal": "06",
+    "url_source": "https://downloads.bceao.int/fr/reglementations/instruction-ndeg-003-07-2019-relative-la-reconnaissance-des-organismes-externes",
+    "nombre_pages": 10,
+    "statut_juridique": "non_verifie"
+  },
+  "bceao-sfd": {
+    "intitule": "États financiers des SFD · instruction 001-02-2018",
+    "groupe_documentaire": "bceao-sfd",
+    "chemin_local": "01_Comptabilite_Audit/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_001_02_2018_RELATIVE_A_L_ETABLISSEMENT_DES_ETATS_FINANCIERS_ET_AUX_MODALITES_DE_.pdf",
+    "empreinte_sha256": "3acb48fe62a881b3fc8fc554abc5484b442b539edcdea5f25a0b7dcf2fa0bcec",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "domaine_principal": "01",
+    "url_source": "https://cb-umoa.org/fr/sfd",
+    "nombre_pages": 3,
+    "statut_juridique": "non_verifie"
+  },
+  "uemoa-comptabilite": {
+    "intitule": "Comptabilité publique · directive 07/2009/CM/UEMOA",
+    "groupe_documentaire": "uemoa-comptabilite",
+    "chemin_local": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_07_2009_CM_UEMOA_DIRECTIVE_PORTANT_REGLEMENT_GENERAL_SUR_LA_COMPTABILITE_PUBLIQUE_AU_SEIN_DE_L_UEMOA.pdf",
+    "empreinte_sha256": "e5e1233fa2ab6d9b83c817189618e65932f4654839ba3d7a15772d9a5c0c6b51",
+    "institution_source": "UEMOA",
+    "domaine_principal": "09",
+    "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_07_2009_CM_UEMOA.pdf",
+    "nombre_pages": 28,
+    "statut_juridique": "non_verifie"
+  },
+  "uemoa-lois-finances": {
+    "intitule": "Lois de finances · directive 06/2009/CM/UEMOA",
+    "groupe_documentaire": "uemoa-lois-finances",
+    "chemin_local": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_06_2009_CM_UEMOA_DIRECTIVE_PORTANT_LOIS_DE_FINANCES_AU_SEIN_DE_L_UEMOA.pdf",
+    "empreinte_sha256": "82a242bc4a30668076c3579a0d53e9ec2e398c52386ec5daebed592f84640d5e",
+    "institution_source": "UEMOA",
+    "domaine_principal": "09",
+    "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_06_2009_CM_UEMOA.pdf",
+    "nombre_pages": 30,
+    "statut_juridique": "non_verifie"
+  },
+  "crepmf-mandat": {
+    "intitule": "Mandat de gestion de titres cotés · instruction 19/99",
+    "groupe_documentaire": "crepmf-mandat",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_19_99_RELATIVE_AU_CONTRAT_DE_MANDAT_DE_GESTION_DE_TITRES_COTES.pdf",
+    "empreinte_sha256": "0b62de69cca8e5c7b8347a7a636f1d08adfd190eeca70c2de0d59f5cea402218",
+    "institution_source": "AMF-UMOA",
+    "domaine_principal": "03",
+    "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "uemoa-nomenclature": {
+    "intitule": "Nomenclature budgétaire · directive 08/2009/CM/UEMOA",
+    "groupe_documentaire": "uemoa-nomenclature",
+    "chemin_local": "09_Finances_Publiques/UEMOA/UEMOA_2009_DIRECTIVE_08_2009_CM_UEMOA_DIRECTIVE_PORTANT_NOMENCLATURE_BUDGETAIRE_DE_L_ETAT_AU_SEIN_DE_L_UEMOA.pdf",
+    "empreinte_sha256": "1e2ca0d07ca48c0400ee900f63bde4b490297cadfae1443651565120635af7c7",
+    "institution_source": "UEMOA",
+    "domaine_principal": "09",
+    "url_source": "https://www.dgcmef.gov.bf/sites/default/files/2022-04/directive_08_2009_CM_UEMOA.pdf",
+    "nombre_pages": 13,
+    "statut_juridique": "non_verifie"
+  },
+  "bceao-transport": {
+    "intitule": "Transport physique intracommunautaire · instruction 002-03-2025",
+    "groupe_documentaire": "bceao-transport",
+    "chemin_local": "10_Conformite_Financiere/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_13_08_2025_INSTRUCTION_N_002_03_2025_DU_18_MARS_2025_FIXANT_LE_SEUIL_POUR_LA_DECLARATION_DES_TRANSPORTS_P.pdf",
+    "empreinte_sha256": "0de75c50807b4ed2ab4274c3f7485e7c673955e4b0f571e67fdc07b817e7a76a",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "domaine_principal": "10",
+    "url_source": "https://cb-umoa.org/fr/lbc-ft",
+    "nombre_pages": 1,
+    "statut_juridique": "non_verifie"
+  },
+  "cima-capital": {
+    "intitule": "Règlement d’application du règlement 007/CIMA/PCMA/CE/2016 sur le capital des assureurs",
+    "groupe_documentaire": "cima-capital",
+    "chemin_local": "07_Assurance_Actuariat/CIMA/CIMA_REGLEMENT_REGLEMENT_D_APPLICATION_N_01_PORTANT_INFORMATION_DANS_LE_CADRE_DE_LA_MISE_EN_UVRE_DU_REGLEMENT_N_007_DU_0.pdf",
+    "empreinte_sha256": "e80cff8ede98ba3f5569cc8ae4c6086d24ff2255b482c6143c5a029b874064f2",
+    "institution_source": "CIMA",
+    "domaine_principal": "07",
+    "url_source": "https://cima-afrique.org/document/reglement-dapplication-n01-portant-information-dans-le-cadre-de-la-mise-en-oeuvre-du-reglement-n007-du-08-avril-2016-modifiant-et-completant-les-articles-329-3-et-330-2-du-code-des-assu/",
+    "nombre_pages": 3,
+    "statut_juridique": "non_verifie"
+  },
+  "crepmf-compte": {
+    "intitule": "Convention de compte-titres · instruction 20/99",
+    "groupe_documentaire": "crepmf-compte",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_20_99_RELATIVE_A_LA_CONVENTION_D_OUVERTURE_DE_COMPTE_TITRE.pdf",
+    "empreinte_sha256": "394ffa41aaee7922d358e2ed77f6addb446851d511e17bf32eada6e9c622464f",
+    "institution_source": "AMF-UMOA",
+    "domaine_principal": "03",
+    "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "bceao-reserve": {
+    "intitule": "Réserve spéciale des bureaux d’information sur le crédit · instruction 006-06-2016",
+    "groupe_documentaire": "bceao-reserve",
+    "chemin_local": "02_Fiscalite/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_006_06_2016_FIXANT_LE_MONTANT_DU_PRELEVEMENT_ANNUEL_SUR_LES_BENEFICES_NETS_DES_B.pdf",
+    "empreinte_sha256": "96cf32acd83ca8b627bcb83c853417b4f2ab4b6edc95e5632fa66d0b0e3867a1",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "domaine_principal": "02",
+    "url_source": "https://cb-umoa.org/fr/partage_d_information",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "tresor-tombolas": {
+    "intitule": "Fiche technique des demandes d’autorisation d’organiser des loteries ou tombolas",
+    "groupe_documentaire": "tresor-tombolas",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_TRESOR_ET_DE_LA_COMPTABILITE_PUBLIQUE_DU_BURKINA/DIRECTION_GENERALE_DU_TRESOR_ET_DE__APERCU_DE_ORGANISER_UNE_LOTERIE_OU_UNE_TOMBOLA_FICHE_TECHNIQUE_PDF.pdf",
+    "empreinte_sha256": "e455af8ccabeb74ae2552a961ed2cac4c55a322fa47efa3b8c9ac888a71b1e7b",
+    "institution_source": "Direction générale du Trésor et de la Comptabilité publique du Burkina Faso",
+    "domaine_principal": "09",
+    "url_source": "https://tresor.gov.bf/bibliotheque/documents-a-telecharger/",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "dgi-rebut": {
+    "intitule": "Instruction administrative sur la preuve de mise au rebut",
+    "groupe_documentaire": "dgi-rebut",
+    "chemin_local": "02_Fiscalite/DIRECTION_GENERALE_DES_IMPOTS_DU_BURKINA_FASO/DIRECTION_GENERALE_DES_IMPOTS_DU_BU_INSTRUCTION_ADMINISTRATIVE_PORTANT_SUR_LA_PREUVE_DE_LA_MISE_AU_REBUT_D_UNE_IMMOBILISATION.pdf",
+    "empreinte_sha256": "0bc47738984fa747c973018b4bc3807ea3c9c2e55c95e666366b8bd0090a9464",
+    "institution_source": "Direction générale des impôts du Burkina Faso",
+    "domaine_principal": "02",
+    "url_source": "https://dgi.bf/actes_reglementaires/",
+    "nombre_pages": 1,
+    "statut_juridique": "non_verifie"
+  },
+  "crepmf-sanctions": {
+    "intitule": "Procédure de sanction du Conseil régional · instruction 49/2016",
+    "groupe_documentaire": "crepmf-sanctions",
+    "chemin_local": "10_Conformite_Financiere/AMF_UMOA/AMF_UMOA_INSTRUCTION_49_2016_RELATIVE_A_LA_PROCEDURE_DE_PRISE_DE_SANCTION_PAR_LE_CONSEIL_REGIONAL_SUR_LE_MARCHE_FINANCIER_REGIONAL_DE_.pdf",
+    "empreinte_sha256": "7708c430d29009b7cb9c139e7940892549231b4812c8b8fdcf1501f1fc0259be",
+    "institution_source": "AMF-UMOA",
+    "domaine_principal": "10",
+    "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+    "nombre_pages": 5,
+    "statut_juridique": "non_verifie"
+  },
+  "dgi-dons": {
+    "intitule": "Instruction administrative sur la déductibilité des libéralités, dons et subventions",
+    "groupe_documentaire": "dgi-dons",
+    "chemin_local": "02_Fiscalite/DIRECTION_GENERALE_DES_IMPOTS_DU_BURKINA_FASO/DIRECTION_GENERALE_DES_IMPOTS_DU_BU_INSTRUCTION_ADMINISTRATIVE_PORTANT_SUR_LA_DEDUCTIBILITE_DES_LIBERALITES_DONS_ET_SUBVENTIONS.pdf",
+    "empreinte_sha256": "13701821cd92c3354d00498f1f212c17e69c000b1ef88e6ffb09f0f52d00d079",
+    "institution_source": "Direction générale des impôts du Burkina Faso",
+    "domaine_principal": "02",
+    "url_source": "https://dgi.bf/actes_reglementaires/",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "dgb-recap-2017": {
+    "intitule": "Tableau récapitulatif du budget de l’État 2017–2019",
+    "groupe_documentaire": "dgb-recap-pluriannuel",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_TABLEAU_RECAPITULATIF_DU_BUDGET_DE_L_ETAT_EXERCICE_2017.pdf",
+    "empreinte_sha256": "ad453629edaf93d5cef326dc614b4ba4bc719aec740eed7f3b0dece60d796027",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "domaine_principal": "09",
+    "url_source": "https://dgb.gov.bf/programmation-budgetaire/#26-331-2017-lois-de-finances-de-initiales",
+    "nombre_pages": 1,
+    "statut_juridique": "non_verifie"
+  },
+  "dgb-recap-2019": {
+    "intitule": "Tableau récapitulatif du budget de l’État 2019–2021",
+    "groupe_documentaire": "dgb-recap-pluriannuel",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_TABLEAU_RECAP_GENERAL_2019_2021.pdf",
+    "empreinte_sha256": "4356c19c282dc4ea143ec982c8cf06fc3a1c3ef8c4f2f854a8087a933f29e34f",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "domaine_principal": "09",
+    "url_source": "https://dgb.gov.bf/programmation-budgetaire/#26-56-2019",
+    "nombre_pages": 1,
+    "statut_juridique": "non_verifie"
+  },
+  "dgb-investissements": {
+    "intitule": "Tableau général des investissements par section et par source de financement",
+    "groupe_documentaire": "dgb-investissements",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_7_3_TABLEAU_GENERAL_DES_INVESTISSEMENTS_PAR_SECTION_ET_PAR_SOURCE_DE_FINANCEMENT.pdf",
+    "empreinte_sha256": "78da37e01694ab6024d79deb2fc14562945a1e76183de64482093634f223bf95",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "domaine_principal": "09",
+    "url_source": "https://dgb.gov.bf/programmation-budgetaire/#26-71-tableaux-recapitulatifs",
+    "nombre_pages": 2,
+    "statut_juridique": "non_verifie"
+  },
+  "dgb-execution-2022": {
+    "intitule": "Annexe 1 · Situation d’exécution du budget de l’État, exercice 2022",
+    "groupe_documentaire": "dgb-execution-2022",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_ANNEXE_1_LR_SITUATION_D_EXECUTION_DU_BUDGET_2022.pdf",
+    "empreinte_sha256": "7dc054ee649dfb9c5586ceb9f9d0170e6248b70a4007e9b93b1b514d3f655403",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "domaine_principal": "09",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-410-2022-lois-de-reglement-2",
+    "nombre_pages": 75,
+    "statut_juridique": "non_verifie"
+  }
+}
