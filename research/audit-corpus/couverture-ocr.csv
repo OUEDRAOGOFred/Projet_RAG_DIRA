@@ -1,0 +1,50 @@
+axe,categorie,total,pdf_total,hors_pdf,corrompus_sha256,pdf_valides,pdf_avec_texte,pdf_sans_texte,taux_texte_pct,pages_catalogue,pages_sans_texte_catalogue,chars_non_blancs
+domaine,01,57,57,0,0,57,33,24,57.9,3762,364,1978889
+domaine,02,141,140,1,0,140,67,73,47.9,5029,688,8559332
+domaine,03,118,118,0,0,118,46,72,39.0,1186,574,806035
+domaine,04,56,55,1,0,55,19,36,34.5,986,455,797529
+domaine,05,28,28,0,0,28,8,20,28.6,212,127,113546
+domaine,06,171,171,0,0,171,86,85,50.3,3966,1038,5073652
+domaine,07,150,147,3,0,147,20,127,13.6,3668,2162,1838148
+domaine,08,31,31,0,0,31,18,13,58.1,1271,162,1763125
+domaine,09,323,318,5,0,318,188,130,59.1,21005,3551,24220575
+domaine,10,61,61,0,0,61,34,27,55.7,2674,401,4892114
+domaine,11,29,27,2,0,27,12,15,44.4,2525,891,2175023
+institution_source,AMF-UMOA,120,120,0,0,120,39,81,32.5,887,670,189695
+institution_source,ASCE-LC,11,11,0,0,11,6,5,54.5,1104,24,2336766
+institution_source,Assemblée législative de transition du Burkina Faso,13,13,0,0,13,4,9,30.8,726,497,321128
+institution_source,Assemblée nationale du Burkina Faso,100,100,0,0,100,50,50,50.0,6235,1560,5665888
+institution_source,BCEAO,36,36,0,0,36,32,4,88.9,2723,129,4469591
+institution_source,BRVM,3,3,0,0,3,3,0,100.0,145,0,225847
+institution_source,CENTIF du Burkina Faso,1,1,0,0,1,1,0,100.0,8,0,13556
+institution_source,CIMA,138,134,4,0,134,18,116,13.4,3568,2081,1831371
+institution_source,CREPMF,7,7,0,0,7,2,5,28.6,267,163,95103
+institution_source,Commission bancaire de l’UMOA,203,203,0,0,203,111,92,54.7,2651,610,3199422
+institution_source,Conseil national de la transition du Burkina Faso,5,5,0,0,5,5,0,100.0,203,0,253878
+institution_source,DC/BR,10,10,0,0,10,0,10,0.0,16,6,0
+institution_source,Direction générale des impôts du Burkina Faso,59,58,1,0,58,41,17,70.7,3294,170,6246361
+institution_source,Direction générale du Budget du Burkina Faso,87,87,0,0,87,80,7,92.0,10885,389,14644923
+institution_source,Direction générale du Trésor et de la Comptabilité publique du Burkina Faso,22,17,5,0,17,17,0,100.0,79,7,83083
+institution_source,Direction générale du contrôle des marchés publics et des engagements financiers,21,21,0,0,21,13,8,61.9,976,6,2291003
+institution_source,GAFI,2,2,0,0,2,2,0,100.0,195,0,427028
+institution_source,GIABA,8,8,0,0,8,8,0,100.0,548,2,1401150
+institution_source,Ministère de l'Économie et des Finances du Burkina Faso,71,71,0,0,71,36,35,50.7,912,256,1065190
+institution_source,OHADA,41,39,2,0,39,25,14,64.1,5073,998,3088483
+institution_source,ONECCA-BF,3,3,0,0,3,1,2,33.3,33,12,22754
+institution_source,Présidence du Faso,93,93,0,0,93,3,90,3.2,1551,1449,16669
+institution_source,Secrétariat général du Gouvernement et du Conseil des ministres du Burkina Faso,77,77,0,0,77,4,73,5.2,1294,1145,60688
+institution_source,UEMOA,34,34,0,0,34,30,4,88.2,2911,239,4268391
+institution_emettrice,AMF-UMOA,94,94,0,0,94,31,63,33.0,754,597,127543
+institution_emettrice,Assemblée législative de transition du Burkina Faso,17,17,0,0,17,6,11,35.3,790,512,342382
+institution_emettrice,Assemblée nationale du Burkina Faso,101,101,0,0,101,47,54,46.5,4175,1911,3330117
+institution_emettrice,BCEAO,3,3,0,0,3,2,1,66.7,37,15,33469
+institution_emettrice,CIMA,22,20,2,0,20,4,16,20.0,154,106,35510
+institution_emettrice,CREPMF,16,16,0,0,16,10,6,62.5,344,163,198878
+institution_emettrice,Commission régionale de contrôle des assurances (CIMA),79,79,0,0,79,5,74,6.3,82,2,8766
+institution_emettrice,Conseil des ministres de l’UEMOA,24,24,0,0,24,17,7,70.8,574,151,767325
+institution_emettrice,Conseil des ministres de l’UMOA,10,10,0,0,10,1,9,10.0,78,50,34410
+institution_emettrice,Conseil des ministres des assurances (CIMA),5,5,0,0,5,0,5,0.0,10,5,0
+institution_emettrice,Conseil national de la transition du Burkina Faso,7,7,0,0,7,7,0,100.0,286,0,422128
+institution_emettrice,Non renseignée,609,599,10,0,599,365,234,60.9,32094,4186,43862484
+institution_emettrice,OHADA,36,36,0,0,36,22,14,61.1,4972,997,2926334
+institution_emettrice,Présidence du Faso,142,142,0,0,142,14,128,9.9,1934,1718,128622

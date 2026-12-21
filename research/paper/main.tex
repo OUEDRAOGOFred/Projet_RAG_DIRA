@@ -1,0 +1,333 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[top=20mm,bottom=22mm,left=17mm,right=17mm,columnsep=6.5mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{balance}
+\usepackage{enumitem}
+\usepackage[unicode,colorlinks,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+% ============================================================================
+% Configurable benchmark name & transparent post-freeze placeholder macro
+% ============================================================================
+\newcommand{\benchname}{Dira}
+\newcommand{\TBD}[1]{\textcolor{orange!75!black}{\textbf{[TBD: #1]}}}
+
+\setlist[itemize]{leftmargin=*,nosep,topsep=2pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+
+\hypersetup{
+  pdftitle={Retrieving the Right Provision: A French-Language Financial and Legal Evidence Benchmark for Burkina Faso and West Africa},
+  pdfauthor={Eben-Ezer Bakouan, Freddy Ouedraogo, Sayouba Ouedraogo}
+}
+
+\title{\vspace{-8mm}\textbf{Retrieving the Right Provision: A French-Language Financial and Legal Evidence Benchmark for Burkina Faso and West Africa}}
+
+\author{
+  \textbf{Eben-Ezer Bakouan} \qquad
+  \textbf{Freddy Ouedraogo} \qquad
+  \textbf{Sayouba Ouedraogo} \\
+  Universit\'e Cadi Ayyad \\
+  \texttt{\{ebenezer.bakouan, freddy.ouedraogo, sayouba.ouedraogo\}@uca.ac.ma}\thanks{Placeholder institutional contact format; update prior to camera-ready or strip for double-blind review.}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Financial and legal practitioners in Francophone West Africa navigate a dense multi-level regulatory landscape spanning national statutes, fiscal circulars, public budgets, and supranational regional frameworks (UEMOA, BCEAO, AMF-UMOA, CIMA, OHADA). We introduce \textbf{\benchname{}}, an audited French-language regulatory corpus of 1,165 official originals (1,153 SHA-256-verified PDFs across 11 domains) paired with a character-exact, evidence-grounded question answering benchmark (50 development questions, 100 disjoint native-text test questions, and a 25-question scanned-PDF OCR slice). Our corpus audit exposes a stark \emph{institutional digitization bias}: 53.9\% of valid PDFs lack a native text layer, reaching 96.8\% for the Pr\'esidence du Faso, 94.8\% for the SGG-CM, and 86.6\% for CIMA versus 0--11\% for the Treasury, Budget, and BCEAO. We conduct controlled retrieval, OCR, and multi-LLM reader experiments. On the 40 answerable development questions, length-matched layout segmentation outperforms fixed word windows (45.0\% vs.\ 20.0\% Complete Evidence Recall@5, exact McNemar $p=0.0309$), while dense encoders alone (\texttt{BGE-M3}, \texttt{multilingual-e5-large}) collapse to 1/10 on financial tables; hybrid IoU-RRF fusion with cross-encoder reranking (\texttt{bge-reranker-v2-m3}) reaches 85.0\%@5 and 95.0\%@10 ($p=0.0129$). On 18 scanned PDFs (115 pages), \texttt{PaddleOCR-VL-1.8} reduces symbol noise by 86.8\% and repairs two-column legal journals relative to Tesseract 5.5.0, while exhibiting greedy repetition loops on stamped signature pages (2/115 pages). Finally, across 400 controlled generations with \texttt{Mistral-Nemo-12B} and \texttt{Qwen2.5-7B} at a 512-token cap (zero truncations), excerpt-identifier grounding raises verified provenance from 56--72\% to 96--100\% ($p \le 0.0018$ across all four conditions) while cutting output tokens by 43--48\%. Held-out \texttt{test-v1} and \texttt{test-ocr-v1} scores and inter-annotator agreement will be populated upon cryptographic benchmark freeze \TBD{post-Phase 3 freeze}.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Practitioners advising businesses, financial institutions, and public entities in Burkina Faso operate across overlapping national and supranational legal orders. A single compliance question may involve a Burkinab\`e tax circular, a national budget law annex, a BCEAO prudential instruction, an AMF-UMOA market directive, a CIMA insurance regulation, or an OHADA uniform act. In this setting, topical relevance is not enough: a useful assistant must locate the \emph{exact verifiable provision} in an archived official document, quote or point to its page and clause, and abstain transparently when the specified text delegates a threshold to another instrument or omits case-specific facts.
+
+Consider two French queries against the same ten-page source, BCEAO Instruction n\textsuperscript{o}~003-07-2019 on external credit assessment institutions (OEEC). Asking \emph{``Que d\'esigne un OEEC dans cette instruction~?''} mentions an acronym that already appears on PDF page~1, yet its statutory definition lies in Article~1(l) on page~3; citing page~1 is topically relevant but evidentially inadequate. Asking \emph{``Le d\'elai de trois ans mentionn\'e au point 4.1 peut-il \^etre r\'eduit~?''} requires both the three-year methodological track-record rule and the exceptional reduction clause on page~4, whereas Article~4 starts on page~3. Financial budget tables impose yet another constraint: a numerical cell is unverifiable without its row label, column year, currency scale, and explanatory footnotes.
+
+Existing legal and financial NLP benchmarks rarely capture this combination of (i)~French civil-law multi-level West African regulation, (ii)~mixed prose, nested exceptions, and multi-year public budget tables, (iii)~high prevalence of scanned archival PDFs, and (iv)~strict separation between retrieval coverage, automated citation provenance, semantic support, and targeted abstention.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 7mm,
+  box/.style={draw=blue!45!black, rounded corners=3pt, fill=blue!4, minimum height=14mm, text width=27mm, align=center, font=\scriptsize},
+  warn/.style={draw=orange!70!black, rounded corners=3pt, fill=orange!8, minimum height=14mm, text width=27mm, align=center, font=\scriptsize},
+  dark/.style={draw=teal!60!black, rounded corners=3pt, fill=teal!8, minimum height=14mm, text width=28mm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70}
+]
+  \node[box] (corpus) {\textbf{1. Audited Corpus}\\1,165 originals (1,153 PDF)\\11 domains $\cdot$ SHA-256\\531 native / 622 scanned};
+  \node[warn, right=of corpus] (extract) {\textbf{2. Extraction \& OCR}\\Poppler native text\\OCR slice (18 PDF, 115p):\\Tesseract vs.\ VLM-OCR};
+  \node[box, right=of extract] (index) {\textbf{3. Multi-Index}\\BM25 Fixed (38w / 100w)\\BM25 Layout (para+tab)\\Dense (BGE-M3 / E5-L)};
+  \node[dark, right=of index] (fuse) {\textbf{4. Fusion \& Rerank}\\IoU-Weighted RRF\\+ Hybrid Lexical/Dense\\+ Cross-Encoder (top-5)};
+  \node[dark, right=of fuse] (read) {\textbf{5. Grounded Readers}\\Oracle vs.\ Top-5 context\\Copied vs.\ \texttt{[id]} spans\\Mistral-12B \& Qwen-7B};
+  \node[box, right=of read] (eval) {\textbf{6. Separate Metrics}\\Complete Recall@$k$\\Verified Provenance\\Abstention F1 \& Grading};
+
+  \draw[arr] (corpus) -- (extract);
+  \draw[arr] (extract) -- (index);
+  \draw[arr] (index) -- (fuse);
+  \draw[arr] (fuse) -- (read);
+  \draw[arr] (read) -- (eval);
+\end{tikzpicture}%
+}
+\caption{End-to-end architecture of the \benchname{} benchmark and controlled evaluation pipeline, isolating corpus integrity, OCR parsing, segmentation boundaries, hybrid neural ranking, citation grounding format, and abstention behavior.}
+\label{fig:pipeline}
+\end{figure*}
+
+In this paper, we present \textbf{\benchname{}} (Figure~\ref{fig:pipeline}) and make four contributions:
+\begin{enumerate}
+  \item \textbf{An audited West African financial and legal corpus:} We audit 1,165 catalogued official documents across 11 domains, repair 89 corrupted multi-megabyte PDFs to exact SHA-256 integrity, separate host institutions from issuing bodies, keep legal force explicitly marked (\texttt{non\_verifie}), and quantify an acute institutional digitization bias (53.9\% scanned PDFs overall, up to 96.8\% at executive bodies).
+  \item \textbf{A character-exact, anti-bias evidence benchmark:} Alongside the 50-question development pilot (\texttt{pilote-fr-v1}), we construct a 100\% document- and version-disjoint test suite covering all 11 domains: \texttt{test-v1} (100 native-text questions across 50 PDFs, 203 exact character-offset anchors) and \texttt{test-ocr-v1} (25 questions across 16 scanned PDFs, 40 anchors), enforcing explicit anti-bias caps on statutory reference triggers and double-blind human annotation prior to cryptographic freeze.
+  \item \textbf{Controlled lexical, neural, and OCR retrieval studies:} We isolate boundary effects from passage length via a length-matched control (testing \textbf{H1}), evaluate two multilingual dense encoders (\texttt{BGE-M3} and \texttt{multilingual-e5-large}) with hybrid IoU-RRF and cross-encoder reranking (\textbf{H2}), reveal a negative interaction between deterministic article-routing heuristics and strong cross-encoders, and benchmark classical CPU OCR (\texttt{Tesseract 5.5.0}) against specialized 0.9B VLM OCR (\texttt{PaddleOCR-VL-1.8}) and 7B VLM OCR (\texttt{Qwen2.5-VL-7B}) with visual failure-mode verification.
+  \item \textbf{Controlled multi-LLM grounding and abstention analysis:} At a comfortable 512-token budget (zero truncations across 400 generations), we demonstrate across both \texttt{Mistral-Nemo-12B} and \texttt{Qwen2.5-7B} in Oracle and Top-5 settings that excerpt-identifier grounding (\texttt{ids}) dramatically improves verified provenance over verbatim quote copying (\texttt{copie}, $p \le 0.0018$) while nearly halving output length, and uncover a sharp precision--recall divergence on unanswerable queries.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================================
+
+\paragraph{Legal and financial QA benchmarks.}
+Statutory retrieval in French was pioneered by BSARD \citep{louis2022bsard}, which maps over 1,100 questions to 22,600 Belgian statutory articles. In other jurisdictions, GerDaLIR \citep{wrzalik2021gerdalir} evaluates German case-law retrieval, COLIEE \citep{goebel2023coliee} pairs Japanese statutory IR with entailment, LexGLUE \citep{chalkidis2022lexglue} standardizes English legal NLU, MAUD \citep{wang2023maud} targets expert reading comprehension of M\&A contracts, and LegalBench-RAG \citep{pipitone2024legalbenchrag} evaluates span-level retrieval within English legal corpora. In finance, FinQA \citep{chen2021finqa}, TAT-QA \citep{zhu2021tatqa}, and long-context DocFinQA \citep{reddy2024docfinqa} combine prose and financial tables for numerical reasoning. \benchname{} bridges these traditions in an underrepresented Francophone West African jurisdiction, combining statutory provisions, fiscal circulars, multi-year public budgets, and real archival scans under a unified character-offset grounding schema.
+
+\paragraph{Retrieval granularity, context, and fusion.}
+Open-domain RAG pipelines typically segment text into disjoint 100-word windows \citep{karpukhin2020dpr,lewis2020rag} and rely on lexical BM25 \citep{robertson2009bm25} or dense bi-encoders. In law, \citet{ferraris2024legalchunking} show that naive chunking strategies struggle on structured statutes like the GDPR, while proposition indexing \citep{chen2024densex} improves open-domain recall at the risk of rewriting away statutory qualifiers. Context-aware approaches address cross-passage dependencies via late chunking \citep{gunther2024latechunking}, contextual document embeddings \citep{conti2025conteb}, or large 4k-token units \citep{jiang2024longrag}, though long inputs suffer from position sensitivity \citep{liu2024lostinthemiddle}. Reciprocal Rank Fusion \citep[RRF;][]{cormack2009rrf} combines heterogeneous rankers without score calibration; we extend RRF with character-span IoU weighting to merge fixed and layout-based segmentations cleanly.
+
+\paragraph{Multilingual dense retrieval and reranking.}
+Modern multilingual encoders such as \texttt{BGE-M3} \citep{chen2024bgem3} and \texttt{multilingual-e5-large} \citep{wang2024multilinguale5} enable strong cross-lingual and French semantic matching without jurisdiction-specific fine-tuning. Our experiments evaluate both encoders over the full 104k-chunk corpus alongside cross-encoder reranking (\texttt{bge-reranker-v2-m3}), specifically testing whether dense retrieval alone preserves numerical table evidence.
+
+\paragraph{Grounded citations and selective abstention.}
+Trustworthy legal RAG demands verifiable attribution \citep[AIS;][]{rashkin2023ais}. Benchmarks such as ALCE \citep{gao2023alce}, generative search verifiability audits \citep{liu2023verifiability}, and AttributionBench \citep{li2024attributionbench} show that LLMs frequently emit fluent answers paired with unsupported or misattributed citations. Simultaneously, unanswerable QA---introduced in SQuAD 2.0 \citep{rajpurkar2018squad2} and recently stressed by AbstentionBench \citep{kirichenko2025abstentionbench}---reveals that even strong models fail to abstain reliably. Rather than conflating truncation, citation copying, retrieval misses, and abstention, \benchname{} disentangles them experimentally through Oracle vs.\ Top-5 and \texttt{copie} vs.\ \texttt{ids} controls.
+
+\paragraph{Document OCR and vision-language parsing.}
+Classical OCR engines like Tesseract \citep{smith2007tesseract} remain fast on CPU but degrade on multi-column legal gazettes and dense tables. Recent vision-language document parsers, including the ultra-compact 0.9B \texttt{PaddleOCR-VL} \citep{cui2025paddleocrvl} and general multimodal models such as \texttt{Qwen2.5-VL} \citep{bai2025qwen25vl}, promise layout-aware parsing. We empirically compare both paradigms on real West African regulatory scans and document concrete failure modes rarely reported on clean academic benchmarks.
+
+% ============================================================================
+\section{The \benchname{} Corpus and Quality Audit}
+\label{sec:corpus}
+% ============================================================================
+
+\benchname{} catalogues \textbf{1,165 official regulatory originals} across 11 financial and legal domains collected from 24 national and regional institutions: 1,153 PDFs, 7 HTML pages, 4 DOCX files, and 1 DOC file (48,639 total PDF pages).
+
+\input{tables/tab_corpus}
+
+\paragraph{Evidentiary metadata and legal force.}
+The catalogue separates the \emph{hosting source institution} (24 bodies, useful for provenance recovery) from the \emph{issuing legal authority} (e.g., an OHADA Uniform Act or UEMOA Council Directive hosted by a national ministry). Crucially, \textbf{1,133 of 1,165} documents carry the explicit legal status \texttt{non\_verifie} (only 15 \texttt{en\_vigueur}, 8 \texttt{modifie}, 9 \texttt{abroge}), and only \textbf{19 of 467} catalogued cross-document relations (\texttt{renvoi}, \texttt{modifie}, \texttt{abroge}) are human-verified. Rather than hiding this limitation, our benchmark treats archival faithfulness separately from present legal enforceability: a system can establish what an archived text states while abstaining on unverified legal force.
+
+\paragraph{SHA-256 integrity audit and restoration.}
+Direct cryptographic verification of our workspace snapshot initially uncovered \textbf{89 SHA-256 mismatches} concentrated exclusively on large foundational PDFs (4.25--81.37~MiB, including the 2017 OHADA SYSCOHADA Uniform Act and the Burkina Faso General Tax Code), which had suffered silent zero-byte truncation on exact MiB boundaries despite retaining nominal file sizes. All 89 originals were restored from intact archive backups and re-verified byte-for-byte against catalogue SHA-256 digests, yielding \textbf{0 remaining corrupted files} across all 1,165 catalogued entries. Moreover, we replaced legacy text extracts (282 of which were empty) with a versioned, manifest-tracked Poppler extraction cache over all 1,153 intact PDFs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_institutional_scans.pdf}
+\caption{Institutional digitization bias across major source bodies ($\ge 10$ valid PDFs). Skipping OCR renders executive decrees, insurance regulations, and regional securities rules largely invisible.}
+\label{fig:inst-scans}
+\end{figure}
+
+\paragraph{Institutional digitization bias.}
+As shown in Table~\ref{tab:corpus-coverage} and Figure~\ref{fig:inst-scans}, \textbf{622 of 1,153 valid PDFs (53.9\%)} contain no native Poppler text layer (pure page images). Critically, scan prevalence is not random noise: it follows sharp institutional boundaries. Purely scanned documents account for \textbf{100\%} of DC/BR circulars (10/10), \textbf{96.8\%} of Pr\'esidence du Faso decrees (90/93), \textbf{94.8\%} of SGG-CM executive acts (73/77), \textbf{86.6\%} of CIMA insurance texts (116/134), and \textbf{67.5\%} of AMF-UMOA market rules (81/120). By contrast, native digital PDFs dominate the Treasury (DGTCP, 0\% scanned), Budget Directorate (DGB, 8.0\%), BCEAO (11.1\%), and UEMOA (11.8\%). Any West African legal RAG system evaluated solely on born-digital PDFs therefore introduces a severe institutional blind spot, directly motivating our dedicated scanned-PDF OCR slice.
+
+% ============================================================================
+\section{Benchmark Design and Annotation Protocol}
+\label{sec:benchmark}
+% ============================================================================
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Composition of \benchname{} benchmark splits, strict anti-bias reference trigger rates, and planned Phase~3 inter-annotator agreement (IAA) prior to adjudication.}
+\label{tab:splits}
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Qs & PDFs & Dom. & Ref/Art Trig. & Validation / IAA \\
+\midrule
+\texttt{pilote-fr-v1} (dev) & 50 & 18 & 7 & 18 / 3 & Verified (dev) \\
+\texttt{test-v1} (native) & 100 & 50 & 11 & 11 / 18 & \TBD{$\kappa$, Jac., F1} \\
+\texttt{test-ocr-v1} (scan) & 25 & 16 & 11 & 6 / 4 & \TBD{$\kappa$, Jac., F1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Balanced five-family taxonomy.}
+Every split distributes questions evenly across five evidentiary tasks:
+(1)~\emph{References \& definitions} (exact statutory terms and scope),
+(2)~\emph{Everyday paraphrases} (practitioner queries in plain French without act or article numbers),
+(3)~\emph{Rules, exceptions \& cross-references} (requiring $\ge 2$ inseparable clauses such as a rule plus its exception, start trigger, or cross-article condition),
+(4)~\emph{Financial \& budgetary tables} (values coupled with row/column headers, units, signs, or notes), and
+(5)~\emph{Insufficient information / targeted abstention} (balanced across external cross-references to unprovided instruments, missing client-specific facts, and incompatible aggregates or unverified legal force).
+
+\paragraph{Anti-bias controls and zero-leakage splits.}
+An audit of our earlier exploratory 16-question mini-sets revealed strong heuristic selection bias: 14/16 queries triggered document-reference regexes and 10--12/16 triggered explicit article lookup, inflating lexical scores. To eliminate this bias in \benchname{} v2 (Table~\ref{tab:splits}), we enforce automated pre-freeze audits via \texttt{preparer\_grilles.py}:
+\begin{itemize}
+  \item \textbf{0\% reference/article triggers} on \emph{Everyday paraphrases} (0/20 in \texttt{test-v1}, 0/5 in \texttt{test-ocr-v1});
+  \item \textbf{$\le 50\%$ explicit article citations} on \emph{References \& definitions} (overall 11/100 document-reference triggers and 18/100 article triggers in \texttt{test-v1});
+  \item \textbf{Strict SHA-256 and version-group disjointness:} all 50 native PDFs in \texttt{test-v1} and 16 scanned PDFs in \texttt{test-ocr-v1} are strictly disjoint from \texttt{pilote-fr-v1} and earlier mini-sets across both file SHA-256 and \texttt{groupe\_versions}, while spanning all 11 domains;
+  \item \textbf{Character-exact span verification:} all 203 anchors in \texttt{test-v1} and 40 anchors in \texttt{test-ocr-v1} are verified byte-for-byte against source PDF page offsets (\texttt{verifier\_lots.py}).
+\end{itemize}
+
+\paragraph{Double annotation, adjudication, and freeze.}
+To prevent test-set leakage, no retrieval or reader model is evaluated on \texttt{test-v1} or \texttt{test-ocr-v1} prior to human validation and cryptographic freezing (\texttt{gel.sha256}). Under our Phase~3 protocol among the three co-authors, a stratified 50-question subset (40 \texttt{test-v1} = 8$\times$5 families + 10 \texttt{test-ocr-v1} = 2$\times$5 families, spanning 11/11 domains) undergoes independent blind double annotation (\texttt{lecteur-a.csv}, \texttt{lecteur-b.csv} with shuffled order and stripped family labels), while the remaining 75 questions undergo distributed human source-PDF verification (25 per co-author) so that 100\% of test questions are human-verified. Before adjudication, we compute Cohen's $\kappa$ \citep{cohen1960kappa} on answerability (\texttt{repondre} vs.\ \texttt{insuffisant}), exact document agreement, document-page Jaccard overlap, and span Token-F1: \TBD{Cohen's $\kappa = \dots$, Doc-Page Jaccard $= \dots$, Span Token-F1 $= \dots$}. Disagreements are resolved by the third co-author, legitimate alternative spans are recorded in \texttt{preuves\_alternatives}, and the validated gold files are sealed with SHA-256 lockfiles.
+
+% ============================================================================
+\section{Experimental Setup and Systems}
+\label{sec:setup}
+% ============================================================================
+
+\paragraph{Retrieval configurations (H1 and H2).}
+All lexical indices run over the exact same intact 1,153-PDF corpus (531 native-text PDFs yielding searchable passages) using SQLite FTS5 BM25 (\texttt{unicode61 remove\_diacritics 2}) with uniform title, reference, and source-institution metadata:
+\begin{itemize}
+  \item \textbf{R1 (\texttt{BM25-Fixed-100w}):} 104,128 disjoint 100-word windows.
+  \item \textbf{R2 (\texttt{BM25-Fixed-Matched}):} 273,593 disjoint 38-word windows calibrated so top-5 delivered length matches R3 (1,686 vs.\ 1,676 avg.\ chars), isolating boundary coherence from text volume (\textbf{H1 control}).
+  \item \textbf{R3 (\texttt{BM25-Layout}):} 498,712 page-local layout segments (headings, paragraphs, and numeric table rows paired with inferred column headers).
+  \item \textbf{R4 (\texttt{BM25-IoU-RRF}):} Multi-granularity fusion of R1 and R3. For each candidate unit $u$ with source character spans in document $d$, we generalize RRF \citep{cormack2009rrf} by weighting cross-list support by character-span intersection over union:
+  \begin{equation}
+    S_{\text{IoU-RRF}}(u) = \sum_{L \in \mathcal{L}} \frac{\max_{v \in L,\, d(v)=d(u)} \operatorname{IoU}(u, v)}{k_0 + r_L(v)},
+    \label{eq:iou-rrf}
+  \end{equation}
+  with $k_0 = 60$ and greedy near-duplicate suppression at $\operatorname{IoU} \ge 0.80$.
+  \item \textbf{R5 (\texttt{+Ref/Art}):} Adds deterministic regex routing prioritizing explicitly named instruments and uniquely located articles ($\le 2,000$ chars).
+  \item \textbf{R6--R8b (Dense, Hybrid \& Cross-Encoder — H2):} We encode all 104,128 \texttt{fixe\_100} passages in FP16 on an NVIDIA L4 GPU (full-corpus dot-product search, zero BM25 pre-filtering) using two independent multilingual bi-encoders: \texttt{BAAI/bge-m3} \citep{chen2024bgem3} and \texttt{intfloat/multilingual-e5-large} \citep{wang2024multilinguale5}. \textbf{R6} uses dense search alone; \textbf{R7} merges top-25 R4 and top-25 R6 via Eq.~\eqref{eq:iou-rrf}; \textbf{R8} reranks the top-40 hybrid pool with \texttt{BAAI/bge-reranker-v2-m3}; \textbf{R7b/R8b} append deterministic \texttt{Ref/Art} routing.
+\end{itemize}
+
+\paragraph{Retrieval metrics and statistical tests.}
+Our primary metric is \textbf{Complete Evidence Recall@$k$} ($k \in \{1,3,5,10\}$): a query succeeds at $k$ if the union of character spans in the top-$k$ retrieved passages covers \emph{every} annotated span of at least one accepted evidence set at its exact original location. We also report MRR@5, average delivered characters@5, 10,000-resample bootstrap 95\% confidence intervals, and exact two-sided McNemar tests \citep{mcnemar1947note} for paired system comparisons.
+
+\paragraph{OCR engines on the scanned slice.}
+We sample 18 scanned PDFs (115 pages across all 11 domains) and compare: (i)~\texttt{Tesseract 5.5.0} (\texttt{fra}, 200~DPI, \texttt{--psm 6}, CPU; \citealt{smith2007tesseract}), (ii)~\texttt{PaddleOCR-VL-1.8} (0.9B parameters, \texttt{bfloat16}, 180~DPI, \texttt{batch\_size=4}, prompt \texttt{"OCR:"}, greedy decoding up to 2,048 tokens on NVIDIA L4; \citealt{cui2025paddleocrvl}), and (iii)~a 7-document (42-page) qualitative reference run of \texttt{Qwen2.5-VL-7B-Instruct} \citep{bai2025qwen25vl}.
+
+\paragraph{Controlled multi-LLM readers (H3).}
+We evaluate two distinct open-weight instruction models served via Ollama on NVIDIA L4 at temperature 0, seed 17, and a generous \textbf{512-token generation cap} (eliminating the truncation confound of short budgets): \texttt{mistral-nemo:12b-instruct-2407-q4\_K\_M} and \texttt{qwen2.5:7b-instruct-q4\_K\_M} \citep{yang2024qwen25}. We cross two factors:
+(i)~\textbf{Context:} \texttt{oracle} (exact annotated proof pages) vs.\ \texttt{top5} (outputs of our best retriever R8, \texttt{BGE-M3 + bge-reranker-v2-m3}), separating reading failures from retrieval misses;
+(ii)~\textbf{Citation format:} \texttt{copie} (JSON with verbatim quoted substrings checked against source passages after whitespace/diacritic normalization) vs.\ \texttt{ids} (JSON referencing numbered clause identifiers \texttt{[id]} resolved deterministically to exact source spans).
+On the frozen \texttt{test-v1} suite, we will additionally evaluate a frontier API upper bound and human semantic grading \TBD{Phase 5 test-v1}.
+
+% ============================================================================
+\section{Empirical Results and Error Analysis}
+\label{sec:results}
+% ============================================================================
+
+\subsection{Controlled Retrieval on Dev (H1 and H2)}
+\label{sec:res-retrieval}
+
+Table~\ref{tab:retrieval-dev} and Figure~\ref{fig:ret-fam} present the complete controlled retrieval matrix across the 40 answerable development questions on the full 1,153-PDF intact corpus.
+
+\input{tables/tab_retrieval_dev}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_retrieval_families.pdf}
+\caption{Complete Evidence Recall@5 by question family across lexical, dense, hybrid, and cross-encoder systems on \texttt{pilote-fr-v1} ($n=40$). Dense bi-encoders alone collapse to 1/10 on financial tables.}
+\label{fig:ret-fam}
+\end{figure}
+
+\paragraph{H1 confirmed at matched character length.}
+Comparing \textbf{R2} (38-word fixed windows, 1,686 avg.\ chars@5) against \textbf{R3} (layout-based paragraphs and header-labelled table rows, 1,676 avg.\ chars@5) isolates boundary alignment from text volume. Layout segmentation more than doubles Complete Evidence Recall@5 from \textbf{20.0\% (8/40)} to \textbf{45.0\% (18/40)} (exact McNemar: 14 vs.\ 4 discordant pairs, $p = 0.0309$) and triples MRR@5 (0.108 $\to$ 0.319). The largest margin occurs on \emph{Financial tables}, where fixed 38-word windows recover \textbf{0/10} complete evidence sets whereas layout-labelled rows recover \textbf{6/10}. Merging R1 and R3 via IoU-RRF (\textbf{R4}) reaches 60.0\% (24/40) using 30\% fewer characters than R1 alone (2,998 vs.\ 4,274).
+
+\paragraph{H2 confirmed across two multilingual encoders, with a sharp tabular blind spot.}
+Dense retrieval alone (\textbf{R6}) matches or slightly exceeds fixed-window BM25 overall (47.5\% for \texttt{BGE-M3}, 52.5\% for \texttt{E5-large}) and improves \emph{Everyday paraphrases} (6--7/10 vs.\ 4/10 for R1). However, \textbf{both dense encoders collapse to 1/10 on financial tables}, because dense pooling conflates numerically similar budget lines across years and omits table header structure. Hybrid IoU-RRF (\textbf{R7}) bridges this complementarity cleanly, lifting \texttt{E5-large} to 70.0\% (28/40) and 8/10 on tables (75.0\% with \texttt{Ref/Art}). Adding \texttt{bge-reranker-v2-m3} (\textbf{R8}) produces a dramatic leap for both encoders to \textbf{85.0\%@5 (34/40)} and \textbf{95.0\%@10 (38/40)} (MRR@5 = 0.642--0.655; exact McNemar R7 vs.\ R8 for \texttt{BGE-M3}: 12 vs.\ 2, $p = 0.0129$), achieving 10/10 on References, 9/10 on Paraphrases, 8/10 on Rules/Exceptions, and 7/10 on Tables.
+
+\paragraph{Negative interaction of heuristics with strong cross-encoders.}
+While deterministic \texttt{Ref/Art} routing aids lexical BM25 (+2.5~pts, R4 $\to$ R5) and bi-encoder hybrids (+5.0 to +7.5~pts, R7 $\to$ R7b), it \emph{degrades} the cross-encoder consistently across both encoders (\textbf{34/40 $\to$ 32/40}, R8 $\to$ R8b; Reference family drops 10/10 $\to$ 8/10). Inspecting the two regressions shows that forcing a heuristic article span into rank~1 displaces a cross-encoder-ranked clause containing an exception or cross-reference.
+
+\subsection{Held-Out Frozen Test Retrieval}
+\label{sec:res-test-placeholder}
+
+Following our zero-leakage protocol, systems R1--R8b will be executed once on the cryptographically frozen \texttt{test-v1} (100 Q.) and \texttt{test-ocr-v1} (25 Q., comparing Tesseract vs.\ PaddleOCR-VL indices) immediately upon completion of Phase~3 human adjudication \TBD{Insert frozen \texttt{test-v1} and \texttt{test-ocr-v1} retrieval tables and McNemar tests}. Because full-corpus FP16 embeddings for both \texttt{BGE-M3} and \texttt{E5-large} are precomputed and cached, frozen evaluation requires zero parameter tuning.
+
+\subsection{Intrinsic OCR Benchmark and Failure Modes}
+\label{sec:res-ocr}
+
+Table~\ref{tab:ocr-engines} compares \texttt{Tesseract 5.5.0} against \texttt{PaddleOCR-VL-1.8} across all 18 scanned PDFs (115 pages). Overall, \texttt{PaddleOCR-VL-1.8} slashes symbol noise by \textbf{86.8\%} (8.82 $\to$ 1.16 per 1k chars) and isolated single-character noise by \textbf{44.3\%} (9.92 $\to$ 5.53 per 1k tokens, and a \textbf{10$\times$ reduction} from 6.3 to 0.6 on the dense two-column \emph{OHADA Official Gazette N\textsuperscript{o}~3}), while detecting the exact same 3 blank verso pages and running in 5.4~GB VRAM at 22.38~s/page median on an NVIDIA L4.
+
+\input{tables/tab_ocr}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Visually verified qualitative OCR trade-offs on three hard archival scans.}
+\label{tab:ocr-cases}
+\begin{tabularx}{\columnwidth}{@{}p{18mm}YYY@{}}
+\toprule
+Document & Tesseract 5.5.0 & PaddleOCR-VL-1.8 & Qwen2.5-VL-7B \\
+\midrule
+\textbf{OHADA JO N\textsuperscript{o}~3} (2-col.\ statute, p.~2) & Merges left/right columns across gutter, breaking Art.~5. & Clean column reading order, intact Art.~1\textsuperscript{er} \& accents. & Not run (stopped at doc~7). \\
+\textbf{ONECCA-BF} (8-col.\ table, p.~2) & Keeps rows horizontal; 44.4\% conf., garbled names/emails. & Clean Burkinab\`e names; reads col.-by-col.\ under \texttt{"OCR:"} prompt. & Aligned Markdown table; minor digit/letter slips. \\
+\textbf{CIMA Reg.\ 0006} (red stamp, p.~7) & Garbles stamp text (\texttt{Insei G te BA}); stops cleanly. & Clean body text; greedy repeat loop on red circular stamp. & Reads \emph{Gilles BAILLET} cleanly through stamp \& signature. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Direct visual verification of original PDF pages (Table~\ref{tab:ocr-cases}) reveals three concrete production failure modes of raw page-wide 0.9B VLM OCR that must be guarded in legal pipelines:
+(1)~\textbf{Greedy repetition loops on ink stamps and signature grids (2/115 pages = 1.7\%):} on \emph{CIMA R\`eglement 0006} p.~7 (overlapping red circular stamp) and \emph{OHADA JO} p.~17 (ministerial signature table), greedy decoding loops until \texttt{max\_new\_tokens=2048}, inflating page latency to 108--129~s/p (fixable via repetition penalty or layout cropping).
+(2)~\textbf{Wide multi-column tables under plain-text prompting:} on \emph{ONECCA-BF} p.~2 (53 rows $\times$ 8 columns), prompt \texttt{"OCR:"} reads vertically column-by-column and truncates mid-table, breaking row-to-matricule alignment (requiring a layout detector to route table crops to \texttt{"Table Recognition:"}), whereas \texttt{Qwen2.5-VL-7B} (16.5~GB VRAM) preserves horizontal Markdown table rows and reads stamped signatory names (\emph{Gilles BAILLET}) directly through red ink.
+(3)~\textbf{Rare out-of-script CJK leakage:} 8 CJK characters across 212,112 total characters (0.004\%), all occurring on degraded bold uppercase \emph{``S\^URET\'ES''} headers in \emph{OHADA JO}.
+
+\subsection{Controlled Multi-LLM Readers: Grounding and Abstention (H3)}
+\label{sec:res-readers}
+
+Table~\ref{tab:readers-dev} and Figure~\ref{fig:readers-dev} summarize all 8 controlled reader runs (400 generations) on \texttt{pilote-fr-v1} at a 512-token budget.
+
+\input{tables/tab_readers_dev}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_readers_dev.pdf}
+\caption{Controlled multi-LLM reader evaluation on \texttt{pilote-fr-v1} ($n=50$, 512-token budget, 0/400 length truncations). \textbf{(a)} Excerpt-identifier grounding (\texttt{ids}) dramatically improves verified provenance over verbatim copying (\texttt{copie}; McNemar $^{**}p=0.0018$, $^{***}p \le 0.0005$) while nearly halving output tokens. \textbf{(b)} Cross-family abstention divergence: \texttt{Mistral-Nemo-12B} achieves 100\% abstention precision (0/40 false abstentions), whereas \texttt{Qwen2.5-7B} over-abstains even in Oracle mode.}
+\label{fig:readers-dev}
+\end{figure*}
+
+\paragraph{Excerpt IDs decisively beat verbatim copying without truncation confounds.}
+Crucially, \textbf{zero length truncations occurred across all 400 generations} (\texttt{fin="length"} = 0). Even with ample output budget, verbatim quote copying (\texttt{copie}) fails automated provenance verification on \textbf{28--44\%} of queries (\texttt{Mistral-Nemo-12B}: 70--72\%; \texttt{Qwen2.5-7B}: 56--66\%) because models subtly paraphrase, normalize punctuation, or merge non-contiguous table cells inside quoted spans---even when the generated French answer itself is factually accurate (e.g., exact 12-digit FCFA budget figures on \texttt{DIRA-P018}). Switching to clause-level excerpt identifiers (\texttt{ids}) raises verified provenance to \textbf{96.0--100.0\%} across every model and context condition (all four exact McNemar tests $p \le 0.0018$: $p=0.0018$ and $p=0.0005$ for \texttt{Mistral-Nemo-12B}; $p<10^{-6}$ and $p=0.0001$ for \texttt{Qwen2.5-7B}) while cutting median output tokens by \textbf{43--48\%} (145--204 $\to$ 82--106 tokens).
+
+\paragraph{Stark cross-family divergence on selective abstention.}
+In \texttt{ids} mode, the two open-weight families occupy opposite regions of the abstention precision--recall curve:
+\begin{itemize}
+  \item \textbf{\texttt{Mistral-Nemo-12B}} exhibits surgical abstention precision: \textbf{0/40 false abstentions} in both \texttt{oracle} and \texttt{top5} (Precision = 1.000), detecting 7/10 (\texttt{oracle}) and 8/10 (\texttt{top5}) unanswerable questions for an \textbf{Abstention F1 of 0.889} and 94.0\% global decidability accuracy, with zero runtime decoding failures.
+  \item \textbf{\texttt{Qwen2.5-7B}} achieves higher raw unanswerable recall (9/10 caught, only 1/10 hallucination in \texttt{ids}), but over-abstains on \textbf{7--8/40 answerable queries (17.5--20.0\%) even in Oracle mode} when the exact gold page is supplied (Abstention Precision = 0.529--0.562, F1 = 0.667--0.692). It also encountered one greedy-decoding repeat-limit abort (\texttt{DIRA-P042} in \texttt{top5|ids}).
+\end{itemize}
+
+\paragraph{Diagnostic pitfall of naive lexical guardrails.}
+Applying a strict regex guardrail requiring every digit and article number in the answer to appear verbatim in the cited clause rejected 18/41 valid \texttt{Mistral-Nemo-12B} (\texttt{oracle|ids}) answers. Inspection revealed that $\sim$90\% of rejections were false positives caused by (i)~act identifiers repeated from the user's \emph{question} or document title (e.g., \texttt{06/2009}, \texttt{003-07-2019}, \texttt{2022}) that do not recur inside the cited sentence, and (ii)~French verbal-to-numeric normalization (\emph{``un million''} in the statute vs.\ \texttt{1 000 000} in the answer). Guardrails for legal RAG must therefore whitelist question-borne act references and normalize French number phrasing before blocking delivery.
+
+\paragraph{Held-out frozen reader evaluation and human grading.}
+Once \texttt{test-v1} is frozen, we will run the identical controlled matrix across \texttt{Mistral-Nemo-12B}, \texttt{Qwen2.5-7B}, and a frontier API upper bound, followed by structured human grading of accuracy, completeness, and semantic support \TBD{Insert frozen \texttt{test-v1} reader table, human grading, and error taxonomy}.
+
+% ============================================================================
+\section{Limitations, Ethics, and Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+\paragraph{Limitations and responsible use.}
+\benchname{} evaluates archival evidence retrieval and citation grounding, \emph{not} legal advice. Because 1,133 of 1,165 catalogued instruments carry status \texttt{non\_verifie} and only 19 of 467 cross-document amendment links are verified, answers generated from this archive describe what an archived document states and cannot certify whether a provision remains in force on a given date without external legal verification. Second, 53.9\% of valid PDFs are scans; our OCR benchmark quantifies trade-offs on a 115-page stratified slice, leaving full-corpus VLM-OCR indexing with layout-aware table routing and repetition-penalty decoding for future work. Third, automated provenance verification confirms that a cited clause exists in the source PDF, not that it semantically entails every nuance of the generated answer; human semantic grading remains indispensable \citep{rashkin2023ais}.
+
+\paragraph{Licensing and open release.}
+All source documents in \benchname{} are official public regulatory texts published by Burkinab\`e and West African regional authorities. Upon freeze completion, we will release the benchmark splits, SHA-256 manifests, extraction/evaluation code, and a complete Datasheet \citep{gebru2021datasheets} under an open research license, together with source URLs and integrity checksums for full reproducibility.
+
+\paragraph{Conclusion.}
+We introduced \benchname{}, an audited French-language financial and legal corpus and character-exact benchmark for Burkina Faso and West Africa. Our audit exposed a major institutional digitization bias (53.9\% scanned PDFs, up to 96.8\% at executive institutions). Controlled experiments demonstrated that layout boundaries significantly outperform length-matched fixed windows ($p=0.0309$), dense encoders alone fail on financial tables (1/10) until fused with layout-aware BM25 and cross-encoder reranking (85.0\%@5, $p=0.0129$), specialized VLM-OCR drastically cuts symbol noise while requiring guardrails against stamp-induced repetition loops, and excerpt-identifier grounding raises verified provenance to 96--100\% ($p \le 0.0018$) at nearly half the token cost without truncation confounds.
+
+\balance
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

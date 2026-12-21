@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Controlled multi-LLM reader evaluation on \texttt{pilote-fr-v1} ($n=50$: 40 answerable, 10 unanswerable; 512-token budget, temperature 0, 0/400 length truncations). Exact McNemar $p$-values compare \texttt{copie} vs.\ \texttt{ids} on verified provenance.}
+\label{tab:readers-dev}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+Model & Context & Format & Valid & Prov.\ OK & McNemar $p$ & Med.\ Tok & Dec.\ Acc. & Abst.\ F1 & False Abst. & Halluc. \\
+\midrule
+Mistral-Nemo-12B & oracle & \texttt{copie} & 36/50 & 72.0\% & --- & 144 & 64.0\% & 0.625 & 1/40 & 5/10 \\
+Mistral-Nemo-12B & oracle & \texttt{ids} & 48/50 & \textbf{96.0\%} & 0.0018 & 82 & 90.0\% & 0.824 & 0/40 & 3/10 \\
+Mistral-Nemo-12B & top5 & \texttt{copie} & 38/50 & 70.0\% & --- & 172 & 72.0\% & 0.889 & 0/40 & 2/10 \\
+Mistral-Nemo-12B & top5 & \texttt{ids} & 49/50 & \textbf{98.0\%} & 0.0005 & 90 & 94.0\% & 0.889 & 0/40 & 2/10 \\
+Qwen2.5-7B & oracle & \texttt{copie} & 34/50 & 56.0\% & --- & 184 & 56.0\% & 0.720 & 6/40 & 1/10 \\
+Qwen2.5-7B & oracle & \texttt{ids} & 50/50 & \textbf{100.0\%} & $<10^{-6}$ & 101 & 82.0\% & 0.667 & 8/40 & 1/10 \\
+Qwen2.5-7B & top5 & \texttt{copie} & 33/50 & 66.0\% & --- & 204 & 58.0\% & 0.700 & 3/40 & 3/10 \\
+Qwen2.5-7B & top5 & \texttt{ids} & 49/50$^*$ & \textbf{98.0\%} & 0.0001 & 106 & 82.0\% & 0.692 & 7/40 & 1/10 \\
+\bottomrule
+\multicolumn{11}{l}{\footnotesize $^*$One greedy-decoding repeat-limit abort (\texttt{DIRA-P042}); zero length truncations across all 400 runs.} \\
+\end{tabular}
+\end{table*}

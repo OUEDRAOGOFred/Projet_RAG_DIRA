@@ -1,0 +1,18 @@
+% Généré automatiquement par research/audit-corpus/generer_tables_tex.py
+\begin{table}[t]
+\centering
+\small
+\caption{Controlled lexical retrieval results on the 40 answerable questions (H1 length-matched control: R2 vs.\ R3, exact McNemar $p = 0.0309$).}
+\label{tab:h1-dev}
+\begin{tabular}{lrrrrrr}
+\toprule
+System & Avg.\ Chars@5 & C@1 & C@5 (\%) & 95\% CI & C@10 & MRR@5 \\
+\midrule
+BM25 Fixed (length-matched, 38w) & 1,686 & 2/40 & 8/40 (20.0\%) & [7.5, 32.5] & 11/40 & 0.108 \\
+BM25 Layout-based (paragraphs + tables) & 1,676 & 9/40 & 18/40 (45.0\%) & [30.0, 60.0] & 21/40 & 0.319 \\
+BM25 Fixed (100 words) & 4,274 & 10/40 & 19/40 (47.5\%) & [32.5, 62.5] & 24/40 & 0.334 \\
+BM25 IoU-RRF Fusion (Fixed + Layout) & 2,998 & 9/40 & 24/40 (60.0\%) & [45.0, 75.0] & 27/40 & 0.348 \\
+BM25 IoU-RRF + Explicit Ref/Article & 3,020 & 11/40 & 25/40 (62.5\%) & [47.5, 77.5] & 31/40 & 0.395 \\
+\bottomrule
+\end{tabular}
+\end{table}

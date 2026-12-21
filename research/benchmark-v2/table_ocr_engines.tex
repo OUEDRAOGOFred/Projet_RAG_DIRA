@@ -1,0 +1,22 @@
+% Généré automatiquement par research/audit-corpus/generer_tables_tex.py
+\begin{table}[t]
+\centering
+\small
+\caption{Intrinsic OCR quality comparison on the 18 scanned PDFs (115 pages across 11 domains): classical CPU OCR (Tesseract 5.5.0 \texttt{fra}) vs.\ specialized 0.9B VLM OCR (\texttt{PaddleOCR-VL-1.8}, NVIDIA L4).}
+\label{tab:ocr-engines}
+\begin{tabular}{lrr}
+\toprule
+Metric (18 PDFs, 115 pages) & Tesseract 5.5.0 & PaddleOCR-VL-1.8 \\
+\midrule
+Non-whitespace characters & 206,082 & 212,112 \\
+Recognized word tokens & 41,049 & 40,551 \\
+French diacritics (/1k alpha chars) & 36.97 & 37.02 \\
+Symbol noise (/1k non-space chars) $\downarrow$ & 8.82 & \textbf{1.16} \\
+Isolated 1-char noise (/1k tokens) $\downarrow$ & 9.92 & \textbf{5.53} \\
+Blank pages detected & 3 & 3 \\
+Repetition-loop pages (/115) $\downarrow$ & \textbf{0} & 2 \\
+Out-of-script CJK chars $\downarrow$ & \textbf{0} & 8 \\
+Median latency (s/page) & CPU (non-GPU) & 22.38 (L4 GPU) \\
+\bottomrule
+\end{tabular}
+\end{table}

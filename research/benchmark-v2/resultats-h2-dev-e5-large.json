@@ -1,0 +1,184 @@
+{
+  "modele": "intfloat/multilingual-e5-large",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "mode": "full",
+  "table_dense": "fixe_100",
+  "lot": "research/pilote-fr-v1",
+  "tailles_index": {
+    "fixe_100": 104128,
+    "fixe_apparie": 273593,
+    "structure": 498712,
+    "structure_mp": 498396
+  },
+  "resume": {
+    "R1_bm25_fixe": {
+      "n": 40,
+      "complete@1": 10,
+      "complete@3": 16,
+      "complete@5": 19,
+      "complete@5_pct": 47.5,
+      "complete@5_ci95": [0.325, 0.625],
+      "complete@10": 24,
+      "any@5": 25,
+      "doc@5": 36,
+      "mrr_doc@5": 0.7646,
+      "mrr_complete@5": 0.3342,
+      "chars_moy_top5": 4273.5,
+      "par_famille_complete@5": {
+        "question en langage courant": "4/10",
+        "règle, exception ou renvoi": "6/10",
+        "référence ou définition": "6/10",
+        "tableau financier": "3/10"
+      }
+    },
+    "R4_bm25_iou_rrf": {
+      "n": 40,
+      "complete@1": 9,
+      "complete@3": 17,
+      "complete@5": 24,
+      "complete@5_pct": 60.0,
+      "complete@5_ci95": [0.45, 0.75],
+      "complete@10": 29,
+      "any@5": 29,
+      "doc@5": 39,
+      "mrr_doc@5": 0.8046,
+      "mrr_complete@5": 0.3483,
+      "chars_moy_top5": 2997.9,
+      "par_famille_complete@5": {
+        "question en langage courant": "5/10",
+        "règle, exception ou renvoi": "6/10",
+        "référence ou définition": "7/10",
+        "tableau financier": "6/10"
+      }
+    },
+    "R5_bm25_ref_art": {
+      "n": 40,
+      "complete@1": 11,
+      "complete@3": 19,
+      "complete@5": 25,
+      "complete@5_pct": 62.5,
+      "complete@5_ci95": [0.475, 0.775],
+      "complete@10": 32,
+      "any@5": 31,
+      "doc@5": 39,
+      "mrr_doc@5": 0.8213,
+      "mrr_complete@5": 0.395,
+      "chars_moy_top5": 3020.0,
+      "par_famille_complete@5": {
+        "question en langage courant": "5/10",
+        "règle, exception ou renvoi": "6/10",
+        "référence ou définition": "8/10",
+        "tableau financier": "6/10"
+      }
+    },
+    "R6_dense": {
+      "n": 40,
+      "complete@1": 9,
+      "complete@3": 19,
+      "complete@5": 21,
+      "complete@5_pct": 52.5,
+      "complete@5_ci95": [0.375, 0.675],
+      "complete@10": 25,
+      "any@5": 23,
+      "doc@5": 31,
+      "mrr_doc@5": 0.7188,
+      "mrr_complete@5": 0.3529,
+      "chars_moy_top5": 4033.9,
+      "par_famille_complete@5": {
+        "question en langage courant": "6/10",
+        "règle, exception ou renvoi": "6/10",
+        "référence ou définition": "8/10",
+        "tableau financier": "1/10"
+      }
+    },
+    "R7_hybrid_rrf": {
+      "n": 40,
+      "complete@1": 12,
+      "complete@3": 21,
+      "complete@5": 28,
+      "complete@5_pct": 70.0,
+      "complete@5_ci95": [0.55, 0.825],
+      "complete@10": 32,
+      "any@5": 30,
+      "doc@5": 38,
+      "mrr_doc@5": 0.8425,
+      "mrr_complete@5": 0.4358,
+      "chars_moy_top5": 3914.7,
+      "par_famille_complete@5": {
+        "question en langage courant": "7/10",
+        "règle, exception ou renvoi": "7/10",
+        "référence ou définition": "6/10",
+        "tableau financier": "8/10"
+      }
+    },
+    "R7b_hybrid_ref_art": {
+      "n": 40,
+      "complete@1": 14,
+      "complete@3": 23,
+      "complete@5": 30,
+      "complete@5_pct": 75.0,
+      "complete@5_ci95": [0.625, 0.875],
+      "complete@10": 35,
+      "any@5": 33,
+      "doc@5": 39,
+      "mrr_doc@5": 0.8842,
+      "mrr_complete@5": 0.4833,
+      "chars_moy_top5": 3552.8,
+      "par_famille_complete@5": {
+        "question en langage courant": "7/10",
+        "règle, exception ou renvoi": "7/10",
+        "référence ou définition": "8/10",
+        "tableau financier": "8/10"
+      }
+    },
+    "R8_hybrid_reranker": {
+      "n": 40,
+      "complete@1": 21,
+      "complete@3": 31,
+      "complete@5": 34,
+      "complete@5_pct": 85.0,
+      "complete@5_ci95": [0.725, 0.95],
+      "complete@10": 38,
+      "any@5": 37,
+      "doc@5": 38,
+      "mrr_doc@5": 0.8875,
+      "mrr_complete@5": 0.655,
+      "chars_moy_top5": 3293.9,
+      "par_famille_complete@5": {
+        "question en langage courant": "9/10",
+        "règle, exception ou renvoi": "8/10",
+        "référence ou définition": "10/10",
+        "tableau financier": "7/10"
+      }
+    },
+    "R8b_hybrid_reranker_ref_art": {
+      "n": 40,
+      "complete@1": 20,
+      "complete@3": 27,
+      "complete@5": 32,
+      "complete@5_pct": 80.0,
+      "complete@5_ci95": [0.675, 0.925],
+      "complete@10": 37,
+      "any@5": 35,
+      "doc@5": 38,
+      "mrr_doc@5": 0.8875,
+      "mrr_complete@5": 0.6025,
+      "chars_moy_top5": 3113.8,
+      "par_famille_complete@5": {
+        "question en langage courant": "9/10",
+        "règle, exception ou renvoi": "8/10",
+        "référence ou définition": "8/10",
+        "tableau financier": "7/10"
+      }
+    }
+  },
+  "mcnemar_complete@5": {
+    "R1_bm25_fixe__vs__R6_dense": { "a_seul": 3, "b_seul": 5, "p_value": 0.7266 },
+    "R4_bm25_iou_rrf__vs__R6_dense": { "a_seul": 8, "b_seul": 5, "p_value": 0.5811 },
+    "R4_bm25_iou_rrf__vs__R7_hybrid_rrf": { "a_seul": 4, "b_seul": 8, "p_value": 0.3877 },
+    "R5_bm25_ref_art__vs__R7b_hybrid_ref_art": { "a_seul": 2, "b_seul": 7, "p_value": 0.1797 },
+    "R6_dense__vs__R7_hybrid_rrf": { "a_seul": 4, "b_seul": 11, "p_value": 0.1185 },
+    "R7_hybrid_rrf__vs__R8_hybrid_reranker": { "a_seul": 2, "b_seul": 8, "p_value": 0.1094 },
+    "R5_bm25_ref_art__vs__R8b_hybrid_reranker_ref_art": { "a_seul": 1, "b_seul": 8, "p_value": 0.0391 }
+  }
+}

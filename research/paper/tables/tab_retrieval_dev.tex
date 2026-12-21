@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\caption{Controlled retrieval evaluation on the development set (\texttt{pilote-fr-v1}, $n=40$ answerable questions, full 1,153-PDF corpus). H1 length-matched control (R2 vs.\ R3): exact McNemar $p=0.0309$. H2 Cross-Encoder over Hybrid RRF (R7 vs.\ R8, \texttt{BGE-M3}): exact McNemar $p=0.0129$. Family columns show Complete@5 (/10): Ref., Paraphrase, Rule/Exc., Tables.}
+\label{tab:retrieval-dev}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+ID & Retrieval Configuration & Chars@5 & C@1 & C@5 (\%) & 95\% CI & C@10 & MRR@5 & Ref & Para & Rule & Tab \\
+\midrule
+\multicolumn{12}{l}{\textit{Lexical Baselines \& H1 Length-Matched Control (SQLite FTS5 BM25)}} \\
+R2 & BM25 Fixed (length-matched, 38w) & 1,686 & 2/40 & 8/40 (20.0\%) & [8, 32] & 11/40 & 0.108 & 4/10 & 2/10 & 2/10 & 0/10 \\
+R3 & BM25 Layout (paragraphs + tables) & 1,676 & 9/40 & 18/40 (45.0\%) & [30, 60] & 21/40 & 0.319 & 4/10 & 5/10 & 3/10 & 6/10 \\
+R1 & BM25 Fixed (100 words) & 4,274 & 10/40 & 19/40 (47.5\%) & [32, 62] & 24/40 & 0.334 & 6/10 & 4/10 & 6/10 & 3/10 \\
+R4 & BM25 IoU-RRF Fusion (R1 + R3) & 2,998 & 9/40 & 24/40 (60.0\%) & [45, 75] & 27/40 & 0.348 & 7/10 & 5/10 & 6/10 & 6/10 \\
+R5 & BM25 IoU-RRF + Explicit Ref/Art & 3,020 & 11/40 & 25/40 (62.5\%) & [48, 78] & 31/40 & 0.395 & 8/10 & 5/10 & 6/10 & 6/10 \\
+\midrule
+\multicolumn{12}{l}{\textit{H2 Dense, Hybrid \& Cross-Encoder — \texttt{BAAI/bge-m3} + \texttt{bge-reranker-v2-m3}}} \\
+R6 & Dense only (BGE-M3) & 3,996 & 9/40 & 19/40 (47.5\%) & [32, 62] & 25/40 & 0.307 & 6/10 & 7/10 & 5/10 & 1/10 \\
+R7 & Hybrid RRF (R4 + BGE-M3) & 3,775 & 12/40 & 24/40 (60.0\%) & [45, 75] & 30/40 & 0.388 & 5/10 & 8/10 & 7/10 & 4/10 \\
+R7b & Hybrid RRF + Ref/Art & 3,388 & 14/40 & 27/40 (67.5\%) & [52, 82] & 35/40 & 0.448 & 8/10 & 8/10 & 7/10 & 4/10 \\
+R8 & Hybrid + Cross-Encoder & 3,300 & 20/40 & \textbf{34/40 (85.0\%)} & [72, 95] & 38/40 & 0.642 & 10/10 & 9/10 & 8/10 & 7/10 \\
+R8b & Hybrid + Cross-Encoder + Ref/Art & 3,120 & 19/40 & 32/40 (80.0\%) & [68, 92] & 37/40 & 0.590 & 8/10 & 9/10 & 8/10 & 7/10 \\
+\midrule
+\multicolumn{12}{l}{\textit{H2 Dense, Hybrid \& Cross-Encoder — \texttt{intfloat/multilingual-e5-large} + \texttt{bge-reranker-v2-m3}}} \\
+R6 & Dense only (E5-large) & 4,034 & 9/40 & 21/40 (52.5\%) & [38, 68] & 25/40 & 0.353 & 8/10 & 6/10 & 6/10 & 1/10 \\
+R7 & Hybrid RRF (R4 + E5-large) & 3,915 & 12/40 & 28/40 (70.0\%) & [55, 82] & 32/40 & 0.436 & 6/10 & 7/10 & 7/10 & 8/10 \\
+R7b & Hybrid RRF + Ref/Art & 3,553 & 14/40 & 30/40 (75.0\%) & [62, 88] & 35/40 & 0.483 & 8/10 & 7/10 & 7/10 & 8/10 \\
+R8 & Hybrid + Cross-Encoder & 3,294 & 21/40 & \textbf{34/40 (85.0\%)} & [72, 95] & 38/40 & 0.655 & 10/10 & 9/10 & 8/10 & 7/10 \\
+R8b & Hybrid + Cross-Encoder + Ref/Art & 3,114 & 20/40 & 32/40 (80.0\%) & [68, 92] & 37/40 & 0.603 & 8/10 & 9/10 & 8/10 & 7/10 \\
+\bottomrule
+\end{tabular}
+\end{table*}

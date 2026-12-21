@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Intrinsic OCR quality on the 18 scanned PDFs (115 pages, 11 domains): Tesseract 5.5.0 (\texttt{fra}, CPU) vs.\ \texttt{PaddleOCR-VL-1.8} (0.9B, NVIDIA L4).}
+\label{tab:ocr-engines}
+\begin{tabular}{lrr}
+\toprule
+Metric (18 PDFs, 115 pages) & Tesseract & PaddleOCR-VL \\
+\midrule
+Non-whitespace characters & 206,082 & 212,112 \\
+Word tokens recognized & 41,049 & 40,551 \\
+French diacritics (/1k alpha) & 36.97 & 37.02 \\
+Symbol noise (/1k chars) $\downarrow$ & 8.82 & \textbf{1.16} \\
+Isolated 1-char noise (/1k tok) $\downarrow$ & 9.92 & \textbf{5.53} \\
+Blank verso pages detected & 3 & 3 \\
+Repetition-loop pages (/115) $\downarrow$ & \textbf{0} & 2 \\
+Out-of-script CJK chars $\downarrow$ & \textbf{0} & 8 \\
+Median latency (s/page) & CPU (non-GPU) & 22.38 (L4) \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+% Généré automatiquement par research/benchmark-v2/analyser_lecteurs.py
+\begin{table*}[t]
+\centering
+\small
+\caption{Controlled multi-LLM reader evaluation on \texttt{pilote-fr-v1} ($n=50$: 40 answerable, 10 unanswerable; budget = 512 tokens, temperature = 0).}
+\label{tab:readers-dev}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Model & Context & Format & Valid (\%) & Trunc. & Prov.\ OK (\%) & Med.\ Tok & Abst.\ F1 & Halluc.\ /10 \\
+\midrule
+\texttt{mistral-nemo:12b-instruct-2407-q4\_K\_M} & oracle & copie & 36/50 (72.0\%) & 0 & 72.0\% & 144 & 0.625 & 5/10 \\
+\texttt{mistral-nemo:12b-instruct-2407-q4\_K\_M} & oracle & ids & 48/50 (96.0\%) & 0 & 96.0\% & 82 & 0.824 & 3/10 \\
+\texttt{mistral-nemo:12b-instruct-2407-q4\_K\_M} & top5 & copie & 38/50 (76.0\%) & 0 & 70.0\% & 172 & 0.889 & 2/10 \\
+\texttt{mistral-nemo:12b-instruct-2407-q4\_K\_M} & top5 & ids & 49/50 (98.0\%) & 0 & 98.0\% & 90 & 0.889 & 2/10 \\
+\texttt{qwen2.5:7b-instruct-q4\_K\_M} & oracle & copie & 34/50 (68.0\%) & 0 & 56.0\% & 184 & 0.720 & 1/10 \\
+\texttt{qwen2.5:7b-instruct-q4\_K\_M} & oracle & ids & 50/50 (100.0\%) & 0 & 100.0\% & 101 & 0.667 & 1/10 \\
+\texttt{qwen2.5:7b-instruct-q4\_K\_M} & top5 & copie & 33/50 (66.0\%) & 0 & 66.0\% & 204 & 0.700 & 3/10 \\
+\texttt{qwen2.5:7b-instruct-q4\_K\_M} & top5 & ids & 49/50 (98.0\%) & 0 & 98.0\% & 106 & 0.692 & 1/10 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,218 @@
+MINISTERE DE L’ECONOMIE, DES FINANCES ET DE LA PROSPECTIVE
+SECRETARIAT GENERAL
+
+BURKINA FASO
+Unité – Progrès - Justice
+
+DIRECTION GENERALE DES IMPÔTS
+
+ARRETE N°2023-...110...../MEFP/SG/DGI
+portant procédures d’attribution, de désactivation et de réactivation de l’identifiant financier unique.
+
+LE MINISTRE DE L’ECONOMIE, DES FINANCES ET DE LA PROSPECTIVE
+
+Vu la Constitution ;
+Vu la Charte de la Transition du 14 octobre 2022 ;
+Vu le Décret n°2022-0924/PRES-TRANS du 21 octobre 2022 portant nomination du Premier Ministre et son rectificatif le décret n°2023-0017/PRES-TRANS du 12 janvier 2023 ;
+Vu le Décret n°2023-0009/PRES-TRANS/PM du 10 janvier 2023 portant remaniement du Gouvernement ;
+Vu le Décret n°2022-0996/PRES-TRANS/PM du 02 décembre 2022 portant attributions des membres du Gouvernement ;
+Vu la Loi organique n°073-2015/CNT du 06 novembre 2015 relative aux lois de finances ;
+Vu la Loi n°058-2017/AN du 20 décembre 2017 portant Code général des impôts du Burkina Faso ;
+Vu le Décret n°2022-0055/PRES-TRANS/PM/SGG-CM du 20 avril 2022 portant organisation type des départements ministériels ;
+Vu le Décret n°2022-0767/PRES-TRANS/PM/MEFP du 14 septembre 2022 portant organisation du Ministère de l’économie, des finances et de la prospective ;
+Vu l’Arrêté n°2021-578/MINEFID/SG/DGI du 25 octobre 2021 portant attributions, organisation et fonctionnement de la Direction Générale des Impôts ;
+
+ARRETE
+
+1TITRE I : DISPOSITIONS GENERALES
+
+CHAPITRE 1 : OBJET
+
+Article 1 : Le présent arrêté fixe les règles d'attribution, de désactivation et de réactivation de l'Identifiant Financier Unique (IFU) des contribuables.
+
+Article 2 : L'IFU est attribué à tout usager de l'Administration financière du Burkina Faso, conformément aux dispositions de l'article 635 du code général des impôts.
+
+Article 3 : 1) La Direction générale des impôts (DGI), gestionnaire statutaire de l'IFU, est habilitée à effectuer les opérations d'attribution, de désactivation et de réactivation des numéros IFU.
+
+2) La Direction générale des douanes peut désactiver et réactiver le numéro IFU d'un contribuable dans son système d'exploitation.
+
+CHAPITRE 2 : DEFINITIONS
+
+Article 4 : Pour l'application du présent arrêté, il faut entendre par:
+
+Activité fictive : le fait de ne pas exercer une activité réelle et de se livrer à des facturations.
+
+Cessation d'activités : l'arrêt effectif de l'exercice des activités, déclaré conformément aux dispositions de l'article 185 du Code général des impôts.
+
+Cession d'entreprise : la transmission de l'exploitation par acte portant transfert de la propriété de l'entreprise.
+
+Contribuable introuvable : le contribuable avec lequel le service des impôts n'a aucun contact et dont le siège ou le lieu habituel d'exercice des activités principales et secondaires ne se trouve pas réellement au lieu indiqué lors de la déclaration d'activités alors qu'il n'a pas dûment tenu informé le service des impôts dont il relève d'un changement de siège ou de lieu d'exercice de ses activités.
+
+Défaillant notoire : le contribuable qui n'a souscrit aucune obligation déclarative durant :
+- six (06) mois consécutifs à compter de sa dernière déclaration ou du début de ses activités pour les contribuables relevant des régimes du réel d'imposition;
+- douze (12) mois consécutifs à compter de sa dernière déclaration ou du début de ses activités pour les contribuables des autres régimes.
+
+Désactivation : le processus au terme duquel l'administration confère le statut "inactif" à un contribuable dans le logiciel de gestion de l'IFU.
+
+Identifiant financier unique : numéro alpha numérique, de huit chiffres et une lettre, attribué à tout usager de l'administration financière du Burkina Faso. Il est invariable et personnel.
+
+Immatriculation : l'attribution d'un identifiant financier unique à un usager de l'administration financière.
+
+Obligations en souffrance : les obligations échues dont le contribuable reste toujours tenu.
+
+Réactivation : le processus au terme duquel l'administration confère à nouveau le statut "actif" à un contribuable dans le logiciel de gestion de l'IFU.
+
+Utilisation frauduleuse de l'IFU : toute utilisation d'un identifiant financier unique falsifié ou attribué à autrui, avec ou sans sa complicité.
+
+2TITRE II : ATTRIBUTION DE L’IDENTIFIANT FINANCIER UNIQUE (IFU)
+
+CHAPITRE 1 : IMMATRICULATION A LA DEMANDE
+
+Article 5 : Tout usager de l’administration financière doit, à sa demande, être immatriculé à l’IFU.
+
+Article 6 : L’immatriculation à l’IFU est conditionnée par la production d’une déclaration d’existence adressée aux Centres de Formalités des Entreprises (CEFORE) ou au service des impôts du ressort territorial de l’usager, le cas échéant.
+
+Article 7 : 1) Pour les déclarations d’existence effectuées auprès du CEFORE, les pièces à fournir sont celles exigées par ladite structure.
+
+2) Pour les déclarations d’existence effectuées auprès des services de la DGI, les pièces à fournir sont les suivantes :
+
+➢ Cas des services de l’administration publique :
+- une demande adressée au responsable du service des impôts territorialement compétent ;
+- un document administratif constatant son existence (loi, décret et arrêté) ;
+- une photocopie de la pièce d’identité du premier responsable ou de toute autre personne dûment mandatée de la structure.
+
+➢ Cas des organismes privés :
+- une demande adressée au responsable du service des impôts territorialement compétent ;
+- un document administratif constatant son existence (photocopie légalisée du récépissé, statuts et règlement intérieur) ;
+- une photocopie de la pièce d’identité du responsable habilité de la structure ;
+- un contrat de bail dûment enregistré ou un titre de jouissance ou de propriété ou une facture d’électricité ;
+- un justificatif de paiement ou un certificat d’exonération de la taxe de résidence du responsable habilité.
+
+➢ Cas des représentations diplomatiques et consulaires, des organismes régionaux et internationaux :
+- une demande adressée au responsable du service des impôts territorialement compétent ;
+- une note verbale ou l’accord de siège ;
+- une photocopie de la pièce d’identité d’un responsable habilité de la structure.
+
+➢ Cas de toute autre personne physique ayant une obligation fiscale :
+- une déclaration d’existence sur imprimé fourni par l’administration fiscale, le cas échéant ;
+- une photocopie légalisée de la pièce d’identité ;
+- un contrat de bail dûment enregistré ou un titre de jouissance ou de propriété ou une facture d’électricité ;
+- un justificatif de paiement ou un certificat d’exonération de la taxe de résidence ;
+- tout autre document motivant la demande d’immatriculation.
+
+3CHAPITRE 2 : IMMATRICULATION D'OFFICE
+
+Article 8 : Lorsque le contribuable n'a pas effectué sa déclaration d'existence dans le délai indiqué par les dispositions du code général des impôts, l'administration fiscale peut l'immatriculer uniquement sur la base des informations dont elle dispose.
+
+CHAPITRE 3 : EFFETS DE L'IMMATRICULATION A L'IFU
+
+Article 9 : l'immatriculation à l'IFU permet d'effectuer des opérations avec les services de l'administration financière, notamment :
+- effectuer des déclarations fiscales ;
+- se faire délivrer des attestations fiscales ;
+- faire certifier toute information extraite de ses états financiers ;
+- obtenir des paiements du Trésor public ;
+- soumissionner aux marchés publics ;
+- acheter des stickers de sécurisation des factures normalisées ;
+- effectuer des opérations préalables à l'importation de biens, des opérations de dédouanement de marchandises, des opérations de banque ou toutes autres opérations avec l'Etat et ses démembrements qui sont en relation avec ses activités économiques.
+
+TITRE III : DESACTIVATION DE L'IDENTIFIANT FINANCIER UNIQUE (IFU)
+
+CHAPITRE 1 : MOTIFS DE LA DESACTIVATION
+
+Article 10 : 1) Le numéro IFU d'un contribuable est désactivé lorsque celui-ci se trouve dans l'une des situations suivantes :
+a) le contribuable est en cessation d'activités ;
+b) le contribuable a cédé son entreprise ;
+c) le contribuable est un défaillant notoire vis-à-vis de l'administration fiscale et douanière ;
+d) le contribuable est introuvable ;
+e) le contribuable est auteur ou complice d'une utilisation frauduleuse d'un numéro IFU ;
+f) le contribuable a été reconnu avoir une activité fictive ;
+g) le contribuable est attributaire de plus d'un numéro IFU ;
+h) le contribuable ne se présente pas à une convocation de l'administration douanière.
+
+2) Toutefois, le Directeur général des impôts peut, sur la base d'un rapport circonstancié, autoriser la désactivation d'un numéro IFU pour tout autre cas de fraude.
+
+CHAPITRE 2 : PROCEDURE DE DESACTIVATION
+
+Article 11 : Lorsqu'un contribuable se trouve dans l'une des situations citées aux points a), b) et g) de l'article 10 ci-dessus, il peut demander la désactivation de son numéro IFU. A défaut, le responsable de l'unité de recouvrement procède immédiatement à la désactivation du numéro IFU.
+
+Article 12 : Lorsqu'un contribuable se trouve dans l'une des situations citées aux points c) et d) de l'article 10 ci-dessus, le responsable de l'unité de recouvrement procède immédiatement à la désactivation du numéro IFU.
+
+Article 13 : Lorsqu'un contribuable se trouve dans l'une des situations citées aux points f), g) et h) de l'article 10 ci-dessus, le responsable de l'unité de recouvrement, sur instruction
+
+4du Directeur général des impôts, procède immédiatement à la désactivation du numéro IFU et le Directeur général des douanes peut instruire la désactivation de l'IFU dudit contribuable dans le système douanier informatisé.
+
+Article 14 : 1) A l'issue de la désactivation, le responsable de l'unité de recouvrement établit une attestation de désactivation en deux (02) exemplaires dont l'un est destiné au contribuable et l'autre est classé dans son dossier individuel.
+
+2) L'exemplaire destiné au contribuable lui est transmis par les soins du service fiscal de rattachement. Le service est dispensé de cette obligation si le contribuable est introuvable.
+
+CHAPITRE 3 : EFFETS DE LA DESACTIVATION DE L'IFU
+
+Article 15 : Le contribuable dont le numéro IFU est désactivé perd les droits y relatifs notamment pour :
+- se faire délivrer des attestations fiscales ;
+- certifier toute information extraite de ses états financiers ;
+- obtenir des paiements du Trésor public ;
+- soumissionner aux marchés publics ;
+- acheter des stickers de sécurisation des factures normalisées ;
+- effectuer des opérations préalables à l'importation de biens, des opérations de dédouanement de marchandises, des opérations de banque ou toutes autres opérations avec l'Etat et ses démembrements qui sont en relation avec ses activités économiques.
+
+Article 16 : Le contribuable dont le numéro IFU a été désactivé est tenu de s'acquitter de toutes ses obligations en souffrance, notamment de paiement de ses arriérés d'impôts et/ou dettes douanières et peut faire l'objet de toutes les poursuites prévues par la réglementation en vigueur.
+
+Article 17 : Le contribuable dont le numéro IFU a été désactivé et qui s'est acquitté de toutes ses dettes envers le Trésor public, pourra, s'il y a lieu, obtenir paiement de ses créances sur l'Etat.
+
+TITRE IV : REACTIVATION DE L'IDENTIFIANT FINANCIER UNIQUE (IFU)
+
+CHAPITRE 1 : CONDITIONS DE LA REACTIVATION
+
+Article 18 : 1) Le contribuable dont le numéro IFU a été désactivé pourra demander sa réactivation après s'être acquitté de toutes ses obligations en souffrance, le cas échéant.
+
+2) La réactivation du numéro IFU peut être à l'initiative de l'administration fiscale et/ou douanière dès lors que les motifs de la désactivation ont été levés.
+
+CHAPITRE 2 : PROCEDURE DE REACTIVATION
+
+Article 19 : 1) Le contribuable qui souhaite la réactivation de son numéro IFU, saisit le responsable du service des impôts dont il relevait à la date de la désactivation d'une demande de réactivation.
+
+2) Sous peine de rejet, la demande de réactivation dûment signée doit contenir les mentions obligatoires suivantes :
+- les nom et prénom(s) ou la raison sociale du contribuable ;
+- le numéro d'Identifiant Financier Unique (IFU) désactivé ;
+- l'adresse complète (références cadastrale et postale, numéro de téléphone) ;
+- le motif de la réactivation.
+
+53) Si la demande de réactivation est régulière, le responsable d'unité de recouvrement saisit, par lettre accompagnée de la demande du contribuable, le Directeur des services fiscaux pour la réactivation du numéro IFU du contribuable.
+
+Article 20 : En cas de réactivation à l'initiative de l'administration, une lettre est adressée au Directeur des services fiscaux par le premier responsable de l'unité de recouvrement. Cette lettre doit contenir les mentions prévues à l'article 19-2 ci-dessus.
+
+Article 21 : A la réception de la lettre, le Directeur des services fiscaux procède immédiatement à la réactivation de l'IFU.
+
+La réactivation effective de l'IFU est sanctionnée par une attestation de réactivation dont une copie est transmise au contribuable.
+
+CHAPITRE 3 : EFFETS DE LA REACTIVATION
+
+Article 22 : La réactivation du numéro IFU a pour effet de rendre caduques les effets définis à l'article 15 ci-dessus.
+
+TITRE V : SANCTIONS
+
+Article 23 : Les contrevenants à la réglementation de l'IFU sont sanctionnés conformément aux textes en vigueur.
+
+TITRE VI : DISPOSITIONS FINALES
+
+Article 24 : Le présent arrêté abroge toute disposition antérieure contraire notamment l'arrêté n°2009-070/MEF/SG/DGI du 23 février 2009 portant procédure de désactivation et de réactivation de l'identifiant financier unique.
+
+Article 25 : Le Directeur général des impôts, le Directeur général des douanes, le Directeur général du trésor et de la comptabilité publique, le Directeur général du budget, le Directeur général du contrôle des marchés publics et des engagements financiers et le Coordonnateur national de lutte contre la fraude sont chargés, chacun en ce qui le concerne, de l'exécution du présent arrêté qui prend effet pour compter de sa date de signature et sera publié au Journal officiel du Faso.
+
+Ouagadougou, le ...10 mars 2023
+
+Ampliations :
+PM/Cab
+MEFP/Cab
+MDCB/Cab
+MEFP/SG
+Toutes Directions Générales et Centrales du MEFP
+CCI-BF
+Chrono
+JO
+
+Abbubakar NACANABO
+Chayeller de l'Ordre du Mérite
+Le Ministre de l'Economie et des Finances
+Burkina Faso
+Ministère de l'Economie, des Finances et de l'Economie

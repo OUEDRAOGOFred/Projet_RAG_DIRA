@@ -9,6 +9,7 @@ __pycache__/
 # Fichiers temporaires et état local de la collecte
 /logs/partiels/
 /logs/collecte.log
+/logs/.part-*
 /metadata/collecte*.sqlite*
 *.part
 *.sqlite-shm
@@ -16,9 +17,26 @@ __pycache__/
 
 # Sous-produits LaTeX
 *.aux
+*.bbl
+*.blg
 *.log
 *.out
 *.toc
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Corpus réglementaire brut (conservé en local, non versionné sur GitHub)
+/01_Comptabilite_Audit/
+/02_Fiscalite/
+/03_Gestion_Actifs_Marches_Financiers/
+/04_Gestion_Risques_Financiers/
+/05_Structuration_Produits_Financiers/
+/06_Banque_Institutions_Financieres/
+/07_Assurance_Actuariat/
+/08_Droit_Affaires/
+/09_Finances_Publiques/
+/10_Conformite_Financiere/
+/11_Textes_Transversaux/
+/metadata/textes/
+/dira-evidence-retrieval.pdf

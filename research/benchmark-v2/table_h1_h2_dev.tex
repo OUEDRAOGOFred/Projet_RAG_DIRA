@@ -1,0 +1,33 @@
+% Généré automatiquement par research/audit-corpus/generer_tables_tex.py
+\begin{table*}[t]
+\centering
+\small
+\caption{Controlled retrieval benchmark on the development set (\texttt{pilote-fr-v1}, $n=40$ answerable questions, full 1,153-PDF intact corpus). H1 length-matched control (R2 vs.\ R3): exact McNemar $p=0.0309$. H2 Cross-Encoder reranking over Hybrid RRF (R7 vs.\ R8, BGE-M3): exact McNemar $p=0.0129$.}
+\label{tab:h1-h2-dev}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ID & Retrieval System & Chars@5 & C@1 & C@5 (\%) & 95\% CI & C@10 & MRR@5 & Tab@5 \\
+\midrule
+\multicolumn{9}{l}{\textit{Lexical Baselines \& H1 Length-Matched Control (BM25 / SQLite FTS5)}} \\
+R2 & BM25 Fixed (length-matched, 38w) & 1,686 & 2/40 & 8/40 (20.0\%) & [7.5, 32.5] & 11/40 & 0.108 & 0/10 \\
+R3 & BM25 Layout-based (paragraphs + tables) & 1,676 & 9/40 & 18/40 (45.0\%) & [30.0, 60.0] & 21/40 & 0.319 & 6/10 \\
+R1 & BM25 Fixed (100 words) & 4,274 & 10/40 & 19/40 (47.5\%) & [32.5, 62.5] & 24/40 & 0.334 & 3/10 \\
+R4 & BM25 IoU-RRF Fusion (Fixed + Layout) & 2,998 & 9/40 & 24/40 (60.0\%) & [45.0, 75.0] & 27/40 & 0.348 & 6/10 \\
+R5 & BM25 IoU-RRF + Explicit Ref/Art & 3,020 & 11/40 & 25/40 (62.5\%) & [47.5, 77.5] & 31/40 & 0.395 & 6/10 \\
+\midrule
+\multicolumn{9}{l}{\textit{H2 Dense, Hybrid \& Cross-Encoder — \texttt{BAAI/bge-m3} + \texttt{bge-reranker-v2-m3}}} \\
+R6 & Dense only (BGE-M3) & 3,996 & 9/40 & 19/40 (47.5\%) & [32.5, 62.5] & 25/40 & 0.307 & 1/10 \\
+R7 & Hybrid RRF (R4 + BGE-M3) & 3,775 & 12/40 & 24/40 (60.0\%) & [45.0, 75.0] & 30/40 & 0.388 & 4/10 \\
+R7b & Hybrid RRF + Ref/Art (R5 + BGE-M3) & 3,388 & 14/40 & 27/40 (67.5\%) & [52.5, 82.5] & 35/40 & 0.448 & 4/10 \\
+R8 & Hybrid + Cross-Encoder (bge-reranker-v2-m3) & 3,300 & 20/40 & 34/40 (85.0\%) & [72.5, 95.0] & 38/40 & 0.642 & 7/10 \\
+R8b & Hybrid + Cross-Encoder + Ref/Art & 3,120 & 19/40 & 32/40 (80.0\%) & [67.5, 92.5] & 37/40 & 0.590 & 7/10 \\
+\midrule
+\multicolumn{9}{l}{\textit{H2 Dense, Hybrid \& Cross-Encoder — \texttt{intfloat/multilingual-e5-large} + \texttt{bge-reranker-v2-m3}}} \\
+R6 & Dense only (E5-large) & 4,034 & 9/40 & 21/40 (52.5\%) & [37.5, 67.5] & 25/40 & 0.353 & 1/10 \\
+R7 & Hybrid RRF (R4 + E5-large) & 3,915 & 12/40 & 28/40 (70.0\%) & [55.0, 82.5] & 32/40 & 0.436 & 8/10 \\
+R7b & Hybrid RRF + Ref/Art (R5 + E5-large) & 3,553 & 14/40 & 30/40 (75.0\%) & [62.5, 87.5] & 35/40 & 0.483 & 8/10 \\
+R8 & Hybrid + Cross-Encoder (bge-reranker-v2-m3) & 3,294 & 21/40 & 34/40 (85.0\%) & [72.5, 95.0] & 38/40 & 0.655 & 7/10 \\
+R8b & Hybrid + Cross-Encoder + Ref/Art & 3,114 & 20/40 & 32/40 (80.0\%) & [67.5, 92.5] & 37/40 & 0.603 & 7/10 \\
+\bottomrule
+\end{tabular}
+\end{table*}

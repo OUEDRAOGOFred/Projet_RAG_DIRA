@@ -1,0 +1,89 @@
+{
+  "seed": 17,
+  "iaa_aveugle": {
+    "total": 50,
+    "par_split": {
+      "test-v1": 40,
+      "test-ocr-v1": 10
+    },
+    "par_famille": {
+      "information_insuffisante": 10,
+      "langage_courant": 10,
+      "reference_definition": 10,
+      "regle_exception_renvoi": 10,
+      "tableau_financier": 10
+    },
+    "domaines_couverts": 11,
+    "ids": [
+      "DIRA-T057",
+      "DIRA-T064",
+      "DIRA-T051",
+      "DIRA-T088",
+      "DIRA-T084",
+      "DIRA-T085",
+      "DIRA-OCR22",
+      "DIRA-OCR07",
+      "DIRA-T024",
+      "DIRA-T068",
+      "DIRA-T087",
+      "DIRA-T006",
+      "DIRA-T017",
+      "DIRA-T025",
+      "DIRA-OCR12",
+      "DIRA-T081",
+      "DIRA-T033",
+      "DIRA-T055",
+      "DIRA-T020",
+      "DIRA-T082",
+      "DIRA-T015",
+      "DIRA-T037",
+      "DIRA-T040",
+      "DIRA-OCR09",
+      "DIRA-T053",
+      "DIRA-T071",
+      "DIRA-T001",
+      "DIRA-T061",
+      "DIRA-T073",
+      "DIRA-T048",
+      "DIRA-OCR05",
+      "DIRA-T100",
+      "DIRA-T028",
+      "DIRA-OCR01",
+      "DIRA-T014",
+      "DIRA-OCR18",
+      "DIRA-OCR21",
+      "DIRA-T038",
+      "DIRA-T007",
+      "DIRA-T018",
+      "DIRA-T096",
+      "DIRA-OCR15",
+      "DIRA-T041",
+      "DIRA-T080",
+      "DIRA-T062",
+      "DIRA-T029",
+      "DIRA-T065",
+      "DIRA-OCR17",
+      "DIRA-T060",
+      "DIRA-T058"
+    ]
+  },
+  "verification_simple_75": {
+    "total": 75,
+    "par_coauteur": [
+      25,
+      25,
+      25
+    ],
+    "par_split": {
+      "test-v1": 60,
+      "test-ocr-v1": 15
+    },
+    "par_famille": {
+      "reference_definition": 15,
+      "langage_courant": 15,
+      "regle_exception_renvoi": 15,
+      "tableau_financier": 15,
+      "information_insuffisante": 15
+    }
+  }
+}

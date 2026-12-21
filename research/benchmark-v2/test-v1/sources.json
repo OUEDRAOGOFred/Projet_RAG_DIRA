@@ -1,0 +1,502 @@
+{
+  "S001": {
+    "empreinte_sha256": "a0c84d799163e42d371e388a6e857c128bd80bafa4e0345fe8ad8d843269fb2e",
+    "chemin_local": "01_Comptabilite_Audit/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_28_01_2022_INSTRUCTION_N_033_11_2016_RELATIVE_AUX_ETATS_FINANCIERS_SOUS_UNE_FORME_CONSOLIDEE_TELECHARGER.pdf",
+    "domaine_principal": "01",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/reglementation_comptable_des_etablissements",
+    "ocr": false
+  },
+  "S002": {
+    "empreinte_sha256": "2f565ad771ae8ce7af5e327c17387bb773c1b96e63b3d120439d1fda20f2f2e1",
+    "chemin_local": "01_Comptabilite_Audit/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_1996_LOI_022_96_ADP_LOI_N_022_96_ADP_PORTANT_CREATION_D_UN_ORDRE_NATIONAL_DES_EXPERTS_COMPTABLES_ET_DES_COMPTABLES_AGREES_ET_.pdf",
+    "domaine_principal": "01",
+    "titre_officiel": "Loi n°022/96/ADP portant création d'un ordre national des experts comptables et des comptables agréés et règlementant les professions d'expert comptable et de comptable agréé",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/807",
+    "ocr": false
+  },
+  "S003": {
+    "empreinte_sha256": "d6c16c85109c0b1ca6fcfb80a2aba7f740ccd9373ce8c30a85465a051921eeb3",
+    "chemin_local": "02_Fiscalite/DIRECTION_GENERALE_DES_IMPOTS_DU_BURKINA_FASO/DIRECTION_GENERALE_DES_IMPOTS_DU_BU_CONVENTION_MULTILATERALE_CONCERNANT_ASSISTANCE_ADMINISTRATIVE_MUTUELLE_EN_MATIERE_FISCALE.pdf",
+    "domaine_principal": "02",
+    "titre_officiel": "CONVENTION MULTILATERALE CONCERNANT ASSISTANCE ADMINISTRATIVE MUTUELLE EN MATIERE FISCALE",
+    "institution_source": "Direction générale des impôts du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgi.bf/autres-documents/",
+    "ocr": false
+  },
+  "S004": {
+    "empreinte_sha256": "e19724067448c5ec075bf01e3fb87ddb27be23af0cb39cae69c17069b9c7d7c7",
+    "chemin_local": "02_Fiscalite/DIRECTION_GENERALE_DES_IMPOTS_DU_BURKINA_FASO/DIRECTION_GENERALE_DES_IMPOTS_DU_BU_CONVENTION_MULTILATERALE_MISE_EN_OEUVRE_DES_MESURES_POUR_PREVENIR_L_EROSION_DE_LA_BASE_D_IMPOSITION.pdf",
+    "domaine_principal": "02",
+    "titre_officiel": "CONVENTION MULTILATERALE MISE EN OEUVRE DES MESURES POUR PREVENIR L’EROSION DE LA BASE D’IMPOSITION",
+    "institution_source": "Direction générale des impôts du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgi.bf/autres-documents/",
+    "ocr": false
+  },
+  "S005": {
+    "empreinte_sha256": "74d72deb539c3ec35cd83eb5f2ab9b1fec712a87d0c30113b794f95c240e9f83",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/CONSEIL_DES_MINISTRES_DE_L_UMOA/CONSEIL_DES_MINISTRES_DE_L_UMOA_DECISION_CM_07_09_2021_DECISION_N_CM_07_09_2021_PORTANT_ADOPTION_DE_LA_LOI_UNIFORME_RELATIVE_AUX_INFRACTIONS_BOURSIERES_SUR_LE_M.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "DECISION N°CM/07/09/2021 PORTANT ADOPTION DE LA LOI UNIFORME RELATIVE AUX INFRACTIONS BOURSIÈRES SUR LE MARCHÉ FINANCIER RÉGIONAL",
+    "institution_source": "AMF-UMOA",
+    "institution_emettrice": "Conseil des ministres de l’UMOA",
+    "url_source": "https://www.amf-umoa.org/reglementation/decision",
+    "ocr": false
+  },
+  "S006": {
+    "empreinte_sha256": "daa11b1a805f5823ebd8fb7b422468d5c26c21019eda9ba43c130ecea504cca4",
+    "chemin_local": "05_Structuration_Produits_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_JANVIER_2022_INSTRUCTION_N_011_09_2015_RELATIVE_AUX_PROCEDURES_DE_VENTE_AUX_ENCHERES_DES_BONS_ET_OBLIG.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "Instruction relative aux procédures de vente aux enchères des bons et obligations du Trésor avec le concours de l’Agence UMOA-Titres dans les États membres de l’UEMOA",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "BCEAO",
+    "url_source": "https://cb-umoa.org/fr/marche-des-titres-publics",
+    "ocr": false
+  },
+  "S007": {
+    "empreinte_sha256": "3c2a7266a7a41f707b7d91a63a7eaeef4cce6cd23cf83159918885e06340cf14",
+    "chemin_local": "04_Gestion_Risques_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_15_12_2021_CIRCULAIRE_04_2017_RELATIVE_A_LA_GESTION_DES_RISQUES_DANS_LES_ETABLISSEMENTS_DE_CREDIT_ET_LES_.pdf",
+    "domaine_principal": "04",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/circulaires",
+    "ocr": false
+  },
+  "S008": {
+    "empreinte_sha256": "47d5011df37b8a7e6e860dd390a6bbec0f230b1b01f2525d068073310abd458f",
+    "chemin_local": "04_Gestion_Risques_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_15_12_2021_CIRCULAIRE_03_2017_RELATIVE_AU_CONTROLE_INTERNE_DES_ETABLISSEMENTS_DE_CREDIT_ET_DES_COMPAGNIES.pdf",
+    "domaine_principal": "04",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/circulaires?title=&field_date_value=&field_type_de_circulaire_target_id=All&page=1",
+    "ocr": false
+  },
+  "S009": {
+    "empreinte_sha256": "f34a82d7ad9003b4e9df181bc5ce5d92bea2288e9a15c8baf3c94a6764ba8690",
+    "chemin_local": "05_Structuration_Produits_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_004_05_2018_RELATIVE_AUX_CARACTERISTIQUES_TECHNIQUES_DES_OPERATIONS_DE_FINANCE_I.pdf",
+    "domaine_principal": "05",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/finance-islamique",
+    "ocr": false
+  },
+  "S010": {
+    "empreinte_sha256": "a601950397f460d5ee9be7f351466d5a158cffc2df46dcff9e3db7cea4ed2bcc",
+    "chemin_local": "05_Structuration_Produits_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_002_03_2018_RELATIVE_AUX_DISPOSITIONS_PARTICULIERES_APPLICABLES_AUX_ETABLISSEMEN.pdf",
+    "domaine_principal": "05",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/finance-islamique",
+    "ocr": false
+  },
+  "S011": {
+    "empreinte_sha256": "53f649834fadc9c93798525d6bb846693072bce11dec878dd3749a4025ac10a9",
+    "chemin_local": "06_Banque_Institutions_Financieres/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_10_08_2026_LOI_UNIFORME_PORTANT_REGLEMENTATION_BANCAIRE_DANS_L_UNION_MONETAIRE_OUEST_AFRICAINE_NOUVELLE_L.pdf",
+    "domaine_principal": "06",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/cadre-institutionnel",
+    "ocr": false
+  },
+  "S012": {
+    "empreinte_sha256": "8c4e3b6229111f54fd119e843b41bc61a15968f0da2504c6ea7f7583dde9802d",
+    "chemin_local": "06_Banque_Institutions_Financieres/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_TELECHARGER_LA_LOI_N_022_2017_AN_PORTANT_CREDIT_BAIL_AU_BURKINA_FASO.pdf",
+    "domaine_principal": "06",
+    "titre_officiel": "",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/1761",
+    "ocr": false
+  },
+  "S013": {
+    "empreinte_sha256": "68069a4596c8cf2d48eb9991e3dec30e62a5de5008fab0ed7b1741ed864a9b52",
+    "chemin_local": "07_Assurance_Actuariat/CIMA/CIMA_BULLETIN_OFFICIEL_12E_EDITION.pdf",
+    "domaine_principal": "07",
+    "titre_officiel": "",
+    "institution_source": "CIMA",
+    "institution_emettrice": "",
+    "url_source": "https://cima-afrique.org/les-bulletins-officiels-de-la-cima/",
+    "ocr": false
+  },
+  "S014": {
+    "empreinte_sha256": "edf1a19830496f608bbc757738c909333c94983619a5058fa5685fedaebc5657",
+    "chemin_local": "07_Assurance_Actuariat/CIMA/CIMA_BULLETIN_OFFICIEL_14E_EDITION.pdf",
+    "domaine_principal": "07",
+    "titre_officiel": "",
+    "institution_source": "CIMA",
+    "institution_emettrice": "",
+    "url_source": "https://cima-afrique.org/les-bulletins-officiels-de-la-cima/",
+    "ocr": false
+  },
+  "S015": {
+    "empreinte_sha256": "9c5648a34994140a8487dfd3257733d1799bd44384fccbb315a8d332aed0f092",
+    "chemin_local": "08_Droit_Affaires/OHADA/OHADA_2010_ACTE_UNIFORME_ACTE_UNIFORME_PORTANT_SUR_LE_DROIT_COMMERCIAL_GENERAL.pdf",
+    "domaine_principal": "08",
+    "titre_officiel": "Acte uniforme portant sur le droit commercial général",
+    "institution_source": "OHADA",
+    "institution_emettrice": "OHADA",
+    "url_source": "https://justice.sec.gouv.sn/publications/textes/organisation-harmonisation-afrique-droit-affaires-ohada/",
+    "ocr": false
+  },
+  "S016": {
+    "empreinte_sha256": "73fb1f1649f6e8bd082f6165cfe99838ef45ebb46c5b912bec3b8f1f75fb8ca8",
+    "chemin_local": "08_Droit_Affaires/ASSEMBLEE_LEGISLATIVE_DE_TRANSITION_DU_BURKINA_FASO/ASSEMBLEE_LEGISLATIVE_DE_TRANSITION_2023_LOI_039_2023_ALT_LOI_N_039_2023_ALT_DU_05_OCTOBRE_2023_PORTANT_CREATION_ORGANISATION_ATTRIBUTIONS_ET_FONCTIONNEMENT_DE_LA_.pdf",
+    "domaine_principal": "08",
+    "titre_officiel": "Loi n°039-2023/ALT du 05 octobre 2023 portant création, organisation, attributions et fonctionnement de la Caisse des dépôts et d’investissements",
+    "institution_source": "Assemblée législative de transition du Burkina Faso",
+    "institution_emettrice": "Assemblée législative de transition du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/65",
+    "ocr": false
+  },
+  "S017": {
+    "empreinte_sha256": "516206acac0fab1658845dff7ce2c17a485639bce3a58b7fd4f7078c3cc3a755",
+    "chemin_local": "09_Finances_Publiques/CONSEIL_NATIONAL_DE_LA_TRANSITION_DU_BURKINA_FASO/CONSEIL_NATIONAL_DE_LA_TRANSITION_D_2015_LOI_073_2015_CNT_LOI_N_073_2015_CNT_RELATIVE_AUX_LOIS_DE_FINANCES.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "Loi n°073-2015/CNT relative aux lois de finances",
+    "institution_source": "Conseil national de la transition du Burkina Faso",
+    "institution_emettrice": "Conseil national de la transition du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/1804",
+    "ocr": false
+  },
+  "S018": {
+    "empreinte_sha256": "87d42c6090f0c7a29a3af61cdb44fa3c10cae6fc45089ac057ae5bdd1b987def",
+    "chemin_local": "10_Conformite_Financiere/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_13_08_2025_LOI_UNIFORME_RELATIVE_A_LA_LUTTE_CONTRE_LE_BLANCHIMENT_DE_CAPITAUX_LE_FINANCEMENT_DU_TERRORISM.pdf",
+    "domaine_principal": "10",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/lbc-ft",
+    "ocr": false
+  },
+  "S019": {
+    "empreinte_sha256": "9814baa712ad95eb7900b21a15bb4d2cdc53ede4718535ac042adfeb9a9cb93d",
+    "chemin_local": "10_Conformite_Financiere/CONSEIL_NATIONAL_DE_LA_TRANSITION_DU_BURKINA_FASO/CONSEIL_NATIONAL_DE_LA_TRANSITION_D_LOI_LOI_N_004_2015_CNT_PORTANT_PREVENTION_ET_REPRESSION_DE_LA_CORRUPTION_AU_BURKINA_FASO.pdf",
+    "domaine_principal": "10",
+    "titre_officiel": "Loi N°004-2015 CNT Portant prévention et répression de la corruption au Burkina Faso",
+    "institution_source": "Conseil national de la transition du Burkina Faso",
+    "institution_emettrice": "Conseil national de la transition du Burkina Faso",
+    "url_source": "https://arcop.bf/lois/loi-n004-2015-cnt-portant-prevention-et-repression-de-la-corruption-au-burkina-faso/",
+    "ocr": false
+  },
+  "S020": {
+    "empreinte_sha256": "c680f95adedce7fb625d9d7b8e74358c7bad668f83ff483075c7305cf856903b",
+    "chemin_local": "11_Textes_Transversaux/UEMOA/UEMOA_TRAITE_TRAITE_MODIFIE_DE_L_UNION_ECONOMIQUE_ET_MONETAIRE_OUEST_AFRICAINE.pdf",
+    "domaine_principal": "11",
+    "titre_officiel": "Traité modifié de l’Union économique et monétaire ouest africaine",
+    "institution_source": "UEMOA",
+    "institution_emettrice": "",
+    "url_source": "https://www.uemoa.int/index.php/traite-modifie",
+    "ocr": false
+  },
+  "S021": {
+    "empreinte_sha256": "8419b05098892c3bf23a38551a0b105bdfe5a9d7a0006d4ac90992d8e4ff74fb",
+    "chemin_local": "01_Comptabilite_Audit/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_026_11_2016_RELATIVE_A_LA_COMPTABILISATION_ET_A_L_EVALUATION_DES_ENGAGEMENTS_EN_.pdf",
+    "domaine_principal": "01",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/reglementation_comptable_des_etablissements",
+    "ocr": false
+  },
+  "S022": {
+    "empreinte_sha256": "72fd7333f192ace2f32ecaf1ceaf50830cf75f6cad2650a6bb99a688c9d0e331",
+    "chemin_local": "01_Comptabilite_Audit/ONECCA_BF/ONECCA_BF_CODE_DE_DEONTOLOGIE_CODE_DES_DEVOIRS_PROFESSIONNELS.pdf",
+    "domaine_principal": "01",
+    "titre_officiel": "Code des devoirs professionnels",
+    "institution_source": "ONECCA-BF",
+    "institution_emettrice": "",
+    "url_source": "https://www.oneccabf.org/ordre/textes-fondamentaux/",
+    "ocr": false
+  },
+  "S023": {
+    "empreinte_sha256": "66a74405832daa54a82ae10df0de3cd258e936a8f8ec52fec3bd14f370a10e45",
+    "chemin_local": "02_Fiscalite/DIRECTION_GENERALE_DES_IMPOTS_DU_BURKINA_FASO/DIRECTION_GENERALE_DES_IMPOTS_DU_BU_LIVRET_SUR_LES_MESURES_FISCALES_NOUVELLES_2023.pdf",
+    "domaine_principal": "02",
+    "titre_officiel": "LIVRET SUR LES MESURES FISCALES NOUVELLES 2023",
+    "institution_source": "Direction générale des impôts du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgi.bf/autres-textes-fiscaux/",
+    "ocr": false
+  },
+  "S024": {
+    "empreinte_sha256": "5201fa7e9388d73bdd99504f05457e207db6863d8d8a09266d0fa2c01be4bfca",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/BRVM/BRVM_2022_REGLEMENT_REGLEMENT_GENERAL_DE_LA_BRVM.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "Règlement Général de la BRVM",
+    "institution_source": "BRVM",
+    "institution_emettrice": "",
+    "url_source": "https://www.brvm.org/fr/reglement-general-de-la-brvm",
+    "ocr": false
+  },
+  "S025": {
+    "empreinte_sha256": "08915f3179a0596cbbe7b099d104a73125c6d5edfdb40ed7a7dc4948985f3768",
+    "chemin_local": "04_Gestion_Risques_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_005_08_2017_RELATIVE_AUX_MODALITES_DE_DECLARATION_DES_ETATS_PRUDENTIELS_TELECHAR.pdf",
+    "domaine_principal": "04",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/reglementation_prudentielle",
+    "ocr": false
+  },
+  "S026": {
+    "empreinte_sha256": "c6c352e874b1d2cc8ee8b8567ef6efcb254ec9bb1d7c911459c872e8f78abe8b",
+    "chemin_local": "04_Gestion_Risques_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_INSTRUCTION_N_002_06_2016_RELATIVE_AUX_MODALITES_DE_MISE_EN_PLACE_D_UN_DISPOSITIF_DE_CONTROLE_.pdf",
+    "domaine_principal": "04",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/partage_d_information",
+    "ocr": false
+  },
+  "S027": {
+    "empreinte_sha256": "82fdf34939cd95820968de18de9d1eb5e47d1ee842e9df6b4359c6645fab09fa",
+    "chemin_local": "05_Structuration_Produits_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_29_2001_RELATIVE_AUX_INFORMATIONS_A_DIFFUSER_PAR_LES_SOCIETES_FAISANT_APPEL_PUBLIC_A_L_EPARGNE_SUR_LE_MARCHE_FINA.pdf",
+    "domaine_principal": "05",
+    "titre_officiel": "RELATIVE AUX INFORMATIONS A DIFFUSER PAR LES SOCIETES FAISANT APPEL PUBLIC A L’EPARGNE SUR LE MARCHE FINANCIER DE L’UMOA",
+    "institution_source": "AMF-UMOA",
+    "institution_emettrice": "AMF-UMOA",
+    "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+    "ocr": false
+  },
+  "S028": {
+    "empreinte_sha256": "971b31e0a493e8974e2c7829df3a90c889a5f3a4a2a329cdf273b29044276927",
+    "chemin_local": "07_Assurance_Actuariat/CIMA/CIMA_BULLETIN_OFFICIEL_15E_EDITION.pdf",
+    "domaine_principal": "07",
+    "titre_officiel": "",
+    "institution_source": "CIMA",
+    "institution_emettrice": "",
+    "url_source": "https://cima-afrique.org/les-bulletins-officiels-de-la-cima/",
+    "ocr": false
+  },
+  "S029": {
+    "empreinte_sha256": "dd80164164ea9a8fbd7ef10f1008c46fccaaa96731237ca414ecd06cd0c2150d",
+    "chemin_local": "08_Droit_Affaires/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_2018_LOI_017_2018_AN_LOI_N_017_2018_AN_PORTANT_CODE_DES_INVESTISSEMENTS_AGRO_SYLVO_PASTORAL_HALIEUTIQUE_ET_FAUNIQUE_AU_BURKINA.pdf",
+    "domaine_principal": "08",
+    "titre_officiel": "Loi n°017-2018/AN portant code des investissements agro-sylvo-pastoral, halieutique et faunique au Burkina Faso",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/348",
+    "ocr": false
+  },
+  "S030": {
+    "empreinte_sha256": "614800a12b21c46ee039f49aed37b6f0bb40e3e071f7ae8e3d1391f0d031689b",
+    "chemin_local": "02_Fiscalite/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_LOI_LOI_N_009_2023_PORTANT_CONTRIBUTION_SPECIALE_SUR_LA_CONSOMMATION_DE_CERTAINS_PRODUITS_ET_SERVICES.pdf",
+    "domaine_principal": "02",
+    "titre_officiel": "LOI N°009 2023 PORTANT CONTRIBUTION SPECIALE SUR LA CONSOMMATION DE CERTAINS PRODUITS ET SERVICES",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée législative de transition du Burkina Faso",
+    "url_source": "https://dgi.bf/lois/",
+    "ocr": false
+  },
+  "S031": {
+    "empreinte_sha256": "d77c078e8559b9bc9800b7077a45a19a77bf847a308ea7528de1bdf2cfb0968d",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/CREPMF/CREPMF_REGLEMENT_REGLEMENT_GENERAL_RELATIF_A_L_ORGANISATION_AU_FONCTIONNEMENT_ET_AU_CONTROLE_DU_MARCHE_FINANCIER_REGIONAL_.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "Règlement général relatif à l’organisation, au fonctionnement et au contrôle du marché financier régional de l’UMOA",
+    "institution_source": "BRVM",
+    "institution_emettrice": "CREPMF",
+    "url_source": "https://www.brvm.org/fr/textes-reglementaires/textes-de-base",
+    "ocr": false
+  },
+  "S032": {
+    "empreinte_sha256": "62ff574e5c2bffdaea2d6716a377fe40d27c34e4b5d0e06c5c0ea6cb02e3cdae",
+    "chemin_local": "07_Assurance_Actuariat/CIMA/CIMA_BULLETIN_OFFICIEL_13E_EDITION.pdf",
+    "domaine_principal": "07",
+    "titre_officiel": "",
+    "institution_source": "CIMA",
+    "institution_emettrice": "",
+    "url_source": "https://cima-afrique.org/les-bulletins-officiels-de-la-cima/",
+    "ocr": false
+  },
+  "S033": {
+    "empreinte_sha256": "6a2a580eb5f95e473d85b3f70685e13b5c5d6ab513f9d74262c660bd062769d8",
+    "chemin_local": "08_Droit_Affaires/OHADA/OHADA_2010_ACTE_UNIFORME_ACTE_UNIFORME_PORTANT_ORGANISATION_DES_SURETES.pdf",
+    "domaine_principal": "08",
+    "titre_officiel": "Acte uniforme portant organisation des sûretés",
+    "institution_source": "OHADA",
+    "institution_emettrice": "OHADA",
+    "url_source": "https://justice.sec.gouv.sn/publications/textes/organisation-harmonisation-afrique-droit-affaires-ohada/",
+    "ocr": false
+  },
+  "S034": {
+    "empreinte_sha256": "adf444e9b44efe87461944c5de85c1175d02d859be37629a523c212ec4d4bbdb",
+    "chemin_local": "08_Droit_Affaires/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_2018_LOI_038_2018_AN_LOI_N_038_2018_AN_PORTANT_CODE_DES_INVESTISSEMENTS_AU_BURKINA_FASO.pdf",
+    "domaine_principal": "08",
+    "titre_officiel": "Loi n°038-2018/AN portant code des Investissements au Burkina Faso",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/368",
+    "ocr": false
+  },
+  "S035": {
+    "empreinte_sha256": "9d2284a2c18b0ba327e7eb0cbbc619552a0e8634d8ffa2827873dfc4ce689218",
+    "chemin_local": "09_Finances_Publiques/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_LOI_LOI_PORTANT_LOI_DE_FINANCES_EXECUTION_DU_BUDGET_2019.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "LOI PORTANT LOI DE FINANCES EXECUTION DU BUDGET 2019",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://dgi.bf/lois/",
+    "ocr": false
+  },
+  "S036": {
+    "empreinte_sha256": "013975b1695ad5553e342d7b9050de0e2d4ab74dd2817b4f5744b8aace240b7c",
+    "chemin_local": "01_Comptabilite_Audit/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_PLAN_COMPTABLE_BANCAIRE_REVISE_GUIDE_D_APPLICATION_TELECHARGER.pdf",
+    "domaine_principal": "01",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/reglementation_comptable_des_etablissements",
+    "ocr": false
+  },
+  "S037": {
+    "empreinte_sha256": "d62ac59cc8b9183c40811f183ac70252017d0e99487b7e9421f531d3213f637f",
+    "chemin_local": "02_Fiscalite/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO/ASSEMBLEE_NATIONALE_DU_BURKINA_FASO_2017_LOI_058_2017_AN_LOI_N_058_2017_AN_DU_20_DECEMBRE_2017_PORTANT_CODE_GENERAL_DES_IMPOTS_DU_BURKINA_FASO.pdf",
+    "domaine_principal": "02",
+    "titre_officiel": "Loi n°058-2017/AN du 20 décembre 2017 portant Code général des impôts du Burkina Faso",
+    "institution_source": "Assemblée nationale du Burkina Faso",
+    "institution_emettrice": "Assemblée nationale du Burkina Faso",
+    "url_source": "https://www.assembleenationale.bf/loip/search?intitule=code+g%C3%A9n%C3%A9ral+des+imp%C3%B4ts",
+    "ocr": false
+  },
+  "S038": {
+    "empreinte_sha256": "9852318c88e97c642dd339c469dcf3ac2a7cec3da49bcb8dcd954c35b3400dfe",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/BCEAO/BCEAO_BULLETIN_MENSUEL_DES_STATISTIQUES_OCTOBRE_2026.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "",
+    "institution_source": "BCEAO",
+    "institution_emettrice": "",
+    "url_source": "https://www.bceao.int/fr",
+    "ocr": false
+  },
+  "S039": {
+    "empreinte_sha256": "fa936919c3871267c7953ec9303a20c40b0f4980bef461092c034b454b94aa15",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/BCEAO/BCEAO_BULLETIN_MENSUEL_DES_STATISTIQUES_SEPTEMBRE_2026.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "",
+    "institution_source": "BCEAO",
+    "institution_emettrice": "",
+    "url_source": "https://www.bceao.int/fr",
+    "ocr": false
+  },
+  "S040": {
+    "empreinte_sha256": "f6aa77ea170bee747ce9dfd8b7448aed298df68c6291f9e126dcf9972dd27e7b",
+    "chemin_local": "03_Gestion_Actifs_Marches_Financiers/BCEAO/BCEAO_NOTE_MENSUELLE_DE_CONJONCTURE_ECONOMIQUE_DANS_LES_PAYS_DE_L_UEMOA_OCTOBRE_2026.pdf",
+    "domaine_principal": "03",
+    "titre_officiel": "",
+    "institution_source": "BCEAO",
+    "institution_emettrice": "",
+    "url_source": "https://www.bceao.int/fr",
+    "ocr": false
+  },
+  "S041": {
+    "empreinte_sha256": "237814829e4af4b2ef4bc6004764e134819fc94924492eb37fee46fd07f3b12b",
+    "chemin_local": "04_Gestion_Risques_Financiers/COMMISSION_BANCAIRE_DE_L_UMOA/COMMISSION_BANCAIRE_DE_L_UMOA_20_01_2022_DISPOSITIF_PRUDENTIEL_APPLICABLE_AUX_ETABLISSEMENTS_DE_CREDIT_ET_AUX_COMPAGNIES_FINANCIERES_DE.pdf",
+    "domaine_principal": "04",
+    "titre_officiel": "",
+    "institution_source": "Commission bancaire de l’UMOA",
+    "institution_emettrice": "",
+    "url_source": "https://cb-umoa.org/fr/reglementation_prudentielle",
+    "ocr": false
+  },
+  "S042": {
+    "empreinte_sha256": "43dff0cbd7142bf58a7c466b8ce3fe05d4ba8701904e0f9f01c3834690709908",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_2012_43dff0cbd714.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/programmation-budgetaire/#26-264-annexes",
+    "ocr": false
+  },
+  "S043": {
+    "empreinte_sha256": "6b7bd985a4f2804f8852ea978e39aacc63fdba830b7bc6463206f4e119427524",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_RAPPORTS_D_EXECUTION_DU_BUDGET_DU_PROJET_DE_LOI_DE_REGLEMENT_2009.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-187-2009-2008",
+    "ocr": false
+  },
+  "S044": {
+    "empreinte_sha256": "9807b7fef20aef1d65cd6b859d4fd685013b88f66620d55d89a8cffb35b9eeb6",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_RAPPORT_D_EXECUTION_DU_BUDGET_DE_L_ETAT_2011.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-405-2011-lois-de-reglement-2",
+    "ocr": false
+  },
+  "S045": {
+    "empreinte_sha256": "dbd4c1e710831761d6c5909ddc1521621653dc320759c28578ad6a8ed1ba2407",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_RAPPORT_D_EXECUTION_DU_BUDGET_DE_L_ETAT_2013.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-406-2013-lois-de-reglement-2",
+    "ocr": false
+  },
+  "S046": {
+    "empreinte_sha256": "364c2f53f06af01985710b1bf4838da5cfde2ec3bc531745bb7a65d1f0d54bc9",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_RAPPORT_D_EXECUTION_DU_BUDGET_DE_L_ETAT_2015VF.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-407-2015-lois-de-reglement-2",
+    "ocr": false
+  },
+  "S047": {
+    "empreinte_sha256": "a64d86ea4948c9569bd9629009b2ccfa2ebf934c180994b64fe887e666fed595",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_RAPPORT_D_EXECUTION_DU_BUDGET_DE_L_ETAT_2016.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/lois-de-reglement/#109-481-2016-lois-de-reglement-2",
+    "ocr": false
+  },
+  "S048": {
+    "empreinte_sha256": "4809114ef2552c80be9720e18979f62a9c22b049f3ac405c67ce0a3c603ff246",
+    "chemin_local": "09_Finances_Publiques/DIRECTION_GENERALE_DU_BUDGET_DU_BURKINA_FASO/DIRECTION_GENERALE_DU_BUDGET_DU_BUR_CAST_BUD_2019.pdf",
+    "domaine_principal": "09",
+    "titre_officiel": "",
+    "institution_source": "Direction générale du Budget du Burkina Faso",
+    "institution_emettrice": "",
+    "url_source": "https://dgb.gov.bf/programmation-budgetaire/#26-56-2019",
+    "ocr": false
+  },
+  "S049": {
+    "empreinte_sha256": "d1061b158b56fdd93fd694fa08f13b481b2159040650b31ff92ee3c2ca0263ca",
+    "chemin_local": "10_Conformite_Financiere/GIABA/GIABA_RAPPORT_DEUXIEME_RAPPORT_D_EVALUATION_MUTUELLE_BURKINA_FASO.pdf",
+    "domaine_principal": "10",
+    "titre_officiel": "Deuxième rapport d’évaluation mutuelle – Burkina Faso",
+    "institution_source": "GIABA",
+    "institution_emettrice": "",
+    "url_source": "https://www.giaba.org/publications/publication_2923.html",
+    "ocr": false
+  },
+  "S050": {
+    "empreinte_sha256": "14bb0282a228cc44c19cb9cb94a8d1d3a440903279779be32dc96917114880a2",
+    "chemin_local": "05_Structuration_Produits_Financiers/AMF_UMOA/AMF_UMOA_INSTRUCTION_30_2001_RELATIVE_AUX_CONDITIONS_D_ENREGISTREMENT_DES_EMPRUNTS_OBLIGATAIRES_PAR_PLACEMENT_PRIVE_SUR_LE_MARCHE_FINA.pdf",
+    "domaine_principal": "05",
+    "titre_officiel": "RELATIVE AUX CONDITIONS D'ENREGISTREMENT DES EMPRUNTS OBLIGATAIRES PAR PLACEMENT PRIVE SUR LE MARCHE FINANCIER REGIONAL DE L'UMOA.",
+    "institution_source": "AMF-UMOA",
+    "institution_emettrice": "AMF-UMOA",
+    "url_source": "https://www.amf-umoa.org/reglementation/instruction",
+    "ocr": false
+  }
+}
