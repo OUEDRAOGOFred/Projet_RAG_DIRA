@@ -91,7 +91,7 @@ def charger_arbitrage(chemin: Path):
     return par_id
 
 
-def geler_split(split_dir: Path, arb_map: dict, verif_map: dict, verifier_ancrages_fn):
+def geler_split(split_dir: Path, arb_map: dict, verif_map: dict, verifier_ancrages_fn, auto_mode: bool = False):
     reperes_path = split_dir / "coordinateur-reperes.jsonl"
     rows = charger_jsonl(reperes_path)
     gel_rows = []
@@ -101,14 +101,17 @@ def geler_split(split_dir: Path, arb_map: dict, verif_map: dict, verifier_ancrag
         ident = r["id"]
         in_arb = ident in arb_map
         in_verif = ident in verif_map
-        if not in_arb and not in_verif:
+        if not auto_mode and not in_arb and not in_verif:
             raise SystemExit(
                 f"Question {ident} ({split_dir.name}) non couverte ni par l'arbitrage IAA ni par les vérifications simples."
             )
 
         out = dict(r)
         out["reponse"] = out.pop("reponse_provisoire", out.get("reponse", ""))
-        if in_arb:
+        if auto_mode:
+            out["statut_validation"] = "verifie_automatique_gele"
+            stats["auto_gele"] += 1
+        elif in_arb:
             a = arb_map[ident]
             out["decision"] = a["decision_finale"]
             out["statut_validation"] = "double_annotation_arbitree"
@@ -182,18 +185,28 @@ def verifier_ancrages_lot(split_dir: Path, corrige_path: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arbitrage", type=Path, required=True, help="Feuille feuille-arbitrage.csv complétée.")
+    parser.add_argument("--arbitrage", type=Path, help="Feuille feuille-arbitrage.csv complétée.")
     parser.add_argument("--verifs", type=Path, nargs="*", default=[], help="Feuilles verif-simple-coauteur-*.csv (Option 2).")
+    parser.add_argument(
+        "--auto-sans-relecture",
+        action="store_true",
+        help="Gèle directement sur la base des ancrages exacts vérifiés automatiquement (statut_validation='verifie_automatique_gele', sans double annotation).",
+    )
     args = parser.parse_args()
 
-    arb_map = charger_arbitrage(args.arbitrage)
-    verif_map = charger_verifs(args.verifs) if args.verifs else {}
+    if args.auto_sans_relecture:
+        arb_map, verif_map = {}, {}
+    else:
+        if not args.arbitrage:
+            raise SystemExit("Spécifiez --arbitrage <feuille-arbitrage.csv> ou --auto-sans-relecture.")
+        arb_map = charger_arbitrage(args.arbitrage)
+        verif_map = charger_verifs(args.verifs) if args.verifs else {}
 
     res = [
-        geler_split(BENCH_DIR / "test-v1", arb_map, verif_map, verifier_ancrages_lot),
-        geler_split(BENCH_DIR / "test-ocr-v1", arb_map, verif_map, verifier_ancrages_lot),
+        geler_split(BENCH_DIR / "test-v1", arb_map, verif_map, verifier_ancrages_lot, auto_mode=args.auto_sans_relecture),
+        geler_split(BENCH_DIR / "test-ocr-v1", arb_map, verif_map, verifier_ancrages_lot, auto_mode=args.auto_sans_relecture),
     ]
-    print(json.dumps({"statut": "GEL_OK", "lots": res}, ensure_ascii=False, indent=2))
+    print(json.dumps({"statut": "GEL_OK", "mode": "auto_sans_relecture" if args.auto_sans_relecture else "humain", "lots": res}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

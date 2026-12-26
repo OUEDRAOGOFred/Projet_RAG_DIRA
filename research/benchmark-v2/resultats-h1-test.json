@@ -1,0 +1,187 @@
+{
+  "lot": "research/benchmark-v2/test-v1",
+  "mots_apparies": 38,
+  "tailles_index": {
+    "fixe_100": 104128,
+    "fixe_apparie": 273593,
+    "structure": 498712,
+    "structure_mp": 498396
+  },
+  "resume": {
+    "R1_fixe_100w": {
+      "n": 80,
+      "complete@1": 3,
+      "complete@3": 12,
+      "complete@5": 23,
+      "complete@5_pct": 28.8,
+      "complete@5_ci95": [
+        0.1875,
+        0.3875
+      ],
+      "complete@10": 26,
+      "any@5": 51,
+      "doc@5": 71,
+      "mrr_doc@5": 0.7681,
+      "mrr_complete@5": 0.1125,
+      "chars_moy_top5": 4428.1,
+      "par_famille_complete@5": {
+        "langage_courant": "9/20",
+        "reference_definition": "4/20",
+        "regle_exception_renvoi": "6/20",
+        "tableau_financier": "4/20"
+      }
+    },
+    "R2_fixe_apparie": {
+      "n": 80,
+      "complete@1": 1,
+      "complete@3": 3,
+      "complete@5": 6,
+      "complete@5_pct": 7.5,
+      "complete@5_ci95": [
+        0.025,
+        0.1375
+      ],
+      "complete@10": 8,
+      "any@5": 20,
+      "doc@5": 72,
+      "mrr_doc@5": 0.8129,
+      "mrr_complete@5": 0.029,
+      "chars_moy_top5": 1691.6,
+      "par_famille_complete@5": {
+        "langage_courant": "3/20",
+        "reference_definition": "2/20",
+        "regle_exception_renvoi": "1/20",
+        "tableau_financier": "0/20"
+      }
+    },
+    "R3_structure": {
+      "n": 80,
+      "complete@1": 4,
+      "complete@3": 11,
+      "complete@5": 18,
+      "complete@5_pct": 22.5,
+      "complete@5_ci95": [
+        0.1375,
+        0.325
+      ],
+      "complete@10": 26,
+      "any@5": 39,
+      "doc@5": 75,
+      "mrr_doc@5": 0.8581,
+      "mrr_complete@5": 0.106,
+      "chars_moy_top5": 1622.4,
+      "par_famille_complete@5": {
+        "langage_courant": "6/20",
+        "reference_definition": "3/20",
+        "regle_exception_renvoi": "4/20",
+        "tableau_financier": "5/20"
+      }
+    },
+    "R3b_structure_mp": {
+      "n": 80,
+      "complete@1": 4,
+      "complete@3": 12,
+      "complete@5": 18,
+      "complete@5_pct": 22.5,
+      "complete@5_ci95": [
+        0.1375,
+        0.325
+      ],
+      "complete@10": 26,
+      "any@5": 39,
+      "doc@5": 75,
+      "mrr_doc@5": 0.8581,
+      "mrr_complete@5": 0.1071,
+      "chars_moy_top5": 1623.5,
+      "par_famille_complete@5": {
+        "langage_courant": "6/20",
+        "reference_definition": "3/20",
+        "regle_exception_renvoi": "4/20",
+        "tableau_financier": "5/20"
+      }
+    },
+    "R4_iou_rrf": {
+      "n": 80,
+      "complete@1": 4,
+      "complete@3": 15,
+      "complete@5": 26,
+      "complete@5_pct": 32.5,
+      "complete@5_ci95": [
+        0.225,
+        0.425
+      ],
+      "complete@10": 30,
+      "any@5": 46,
+      "doc@5": 70,
+      "mrr_doc@5": 0.6975,
+      "mrr_complete@5": 0.1398,
+      "chars_moy_top5": 3142.5,
+      "par_famille_complete@5": {
+        "langage_courant": "8/20",
+        "reference_definition": "4/20",
+        "regle_exception_renvoi": "7/20",
+        "tableau_financier": "7/20"
+      }
+    },
+    "R5_iou_rrf_ref_art": {
+      "n": 80,
+      "complete@1": 6,
+      "complete@3": 17,
+      "complete@5": 28,
+      "complete@5_pct": 35.0,
+      "complete@5_ci95": [
+        0.25,
+        0.45
+      ],
+      "complete@10": 36,
+      "any@5": 49,
+      "doc@5": 70,
+      "mrr_doc@5": 0.734,
+      "mrr_complete@5": 0.1648,
+      "chars_moy_top5": 3063.9,
+      "par_famille_complete@5": {
+        "langage_courant": "8/20",
+        "reference_definition": "5/20",
+        "regle_exception_renvoi": "8/20",
+        "tableau_financier": "7/20"
+      }
+    }
+  },
+  "mcnemar_complete@5": {
+    "R2_fixe_apparie__vs__R3_structure": {
+      "a_seul": 2,
+      "b_seul": 14,
+      "p_value": 0.0042
+    },
+    "R2_fixe_apparie__vs__R3b_structure_mp": {
+      "a_seul": 2,
+      "b_seul": 14,
+      "p_value": 0.0042
+    },
+    "R1_fixe_100w__vs__R3_structure": {
+      "a_seul": 15,
+      "b_seul": 10,
+      "p_value": 0.4244
+    },
+    "R1_fixe_100w__vs__R4_iou_rrf": {
+      "a_seul": 6,
+      "b_seul": 9,
+      "p_value": 0.6072
+    },
+    "R1_fixe_100w__vs__R5_iou_rrf_ref_art": {
+      "a_seul": 5,
+      "b_seul": 10,
+      "p_value": 0.3018
+    },
+    "R3_structure__vs__R4_iou_rrf": {
+      "a_seul": 2,
+      "b_seul": 10,
+      "p_value": 0.0386
+    },
+    "R3_structure__vs__R3b_structure_mp": {
+      "a_seul": 0,
+      "b_seul": 0,
+      "p_value": 1.0
+    }
+  }
+}
