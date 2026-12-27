@@ -162,22 +162,25 @@ def fig_retrieval_test(h1: dict, bge: dict, e5: dict):
 
 
 def fig_readers_test(rd: dict):
-    """Figure 4: Frozen test-v1 (n=100, 800 gens) — (a) Provenance & Tokens; (b) Cross-family trade-off."""
+    """Figure 4: Frozen test-v1 (n=100, 1,200 gens across 3 families) — (a) Provenance & Tokens; (b) Oracle cross-family trade-off."""
     by_key = {(r["modele"], r["contexte"], r["format"]): r for r in rd["runs"]}
     m_mis = "mistral-nemo:12b-instruct-2407-q4_K_M"
     m_qwe = "qwen2.5:7b-instruct-q4_K_M"
+    m_cla = "claude-sonnet-5"
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.8, 3.15), gridspec_kw={"width_ratios": [1.18, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.0, 3.25), gridspec_kw={"width_ratios": [1.38, 1.0]})
 
-    # Panel A: Provenance OK (%) copie vs ids + token count badge
+    # Panel A: Provenance OK (%) copie vs ids across all 6 conditions (3 families x 2 contexts)
     groups = [
-        ("Mistral-12B\nOracle", m_mis, "oracle", "***"),
-        ("Mistral-12B\nTop-5 (R8)", m_mis, "top5", "***"),
-        ("Qwen2.5-7B\nOracle", m_qwe, "oracle", "***"),
-        ("Qwen2.5-7B\nTop-5 (R8)", m_qwe, "top5", "***"),
+        ("Mistral\nOracle", m_mis, "oracle", "***"),
+        ("Mistral\nTop-5", m_mis, "top5", "***"),
+        ("Qwen-7B\nOracle", m_qwe, "oracle", "***"),
+        ("Qwen-7B\nTop-5", m_qwe, "top5", "***"),
+        ("Claude-5\nOracle", m_cla, "oracle", "***"),
+        ("Claude-5\nTop-5", m_cla, "top5", "***"),
     ]
     x = np.arange(len(groups))
-    w = 0.35
+    w = 0.37
     copie_vals = [by_key[(m, c, "copie")]["provenance_ok_pct"] for _, m, c, _ in groups]
     ids_vals = [by_key[(m, c, "ids")]["provenance_ok_pct"] for _, m, c, _ in groups]
     copie_toks = [by_key[(m, c, "copie")]["tokens_sortie_med"] for _, m, c, _ in groups]
@@ -187,51 +190,51 @@ def fig_readers_test(rd: dict):
     ax1.bar(x + w/2, ids_vals, w, color="#2B6CB0", label="Excerpt IDs (ids)")
 
     for i in range(len(groups)):
-        ax1.text(x[i] - w/2, copie_vals[i] + 1.8, f"{copie_vals[i]:.0f}%\n({copie_toks[i]:.0f}t)", ha="center", va="bottom", fontsize=6.4, color="#8B3A1E")
-        ax1.text(x[i] + w/2, ids_vals[i] + 1.8, f"{ids_vals[i]:.0f}%\n({ids_toks[i]:.0f}t)", ha="center", va="bottom", fontsize=6.4, color="#1A4971", fontweight="bold")
-        ax1.text(x[i], 121.5, groups[i][3], ha="center", va="center", fontsize=8.0, fontweight="bold", color="#222222")
+        ct = int(copie_toks[i] + 0.5)
+        it = int(ids_toks[i] + 0.5)
+        ax1.text(x[i] - w/2, copie_vals[i] + 1.6, f"{copie_vals[i]:.0f}%\n({ct}t)", ha="center", va="bottom", fontsize=5.6, color="#8B3A1E")
+        ax1.text(x[i] + w/2, ids_vals[i] + 1.6, f"{ids_vals[i]:.0f}%\n({it}t)", ha="center", va="bottom", fontsize=5.6, color="#1A4971", fontweight="bold")
+        ax1.text(x[i], 122.0, groups[i][3], ha="center", va="center", fontsize=7.6, fontweight="bold", color="#222222")
 
-    ax1.set_ylim(0, 130)
+    ax1.axvline(3.5, color="#4A5568", linestyle="--", linewidth=0.8, alpha=0.7)
+    ax1.set_ylim(0, 132)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([g[0] for g in groups], fontsize=7.2)
+    ax1.set_xticklabels([g[0] for g in groups], fontsize=6.6)
     ax1.set_ylabel("Verified Provenance (%)")
-    ax1.set_title("(a) Provenance & Med. Tokens (test-v1, n=100)", fontsize=8.2, fontweight="bold", pad=28)
-    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, fontsize=6.9, columnspacing=0.9)
+    ax1.set_title("(a) Provenance & Med. Tokens (test-v1, n=100)", fontsize=8.1, fontweight="bold", pad=26)
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False, fontsize=6.8, columnspacing=0.9)
     ax1.grid(axis="y", linestyle=":", alpha=0.45)
     ax1.set_axisbelow(True)
 
-    # Panel B: Cross-family crossover in `ids` mode on frozen test-v1:
-    # Unanswerables Caught (/20), Financial Tables Valid (/20), Prose Valid (/60), Abstention F1
+    # Panel B: Cross-family specialization vs frontier upper bound in Oracle `ids` mode (isolates reader from R8 misses)
     cats = ["Unansw.\nCaught (/20)", "Financial\nTables (/20)", "Prose Qs\nValid (/60)", "Abstention\nF1"]
-    # Exact verified counts from frozen test-v1 per-family breakdown:
-    # Mistral Oracle: abst=9/20 (45%), tab=20/20 (100%), prose=59/60 (98.3%), F1=62.1%
-    # Mistral Top-5:  abst=7/20 (35%), tab=19/20 (95%),  prose=60/60 (100%),  F1=51.9%
-    # Qwen Oracle:    abst=17/20 (85%), tab=8/20 (40%),  prose=56/60 (93.3%), F1=73.9%
-    # Qwen Top-5:     abst=14/20 (70%), tab=9/20 (45%),  prose=56/60 (93.3%), F1=65.1%
+    # Exact verified Oracle|ids counts on frozen test-v1:
+    # Mistral-Nemo-12B: abst=9/20 (45%), tab=20/20 (100%), prose=59/60 (98.3%), F1=62.1%
+    # Qwen2.5-7B:       abst=17/20 (85%), tab=8/20 (40%),  prose=56/60 (93.3%), F1=73.9%
+    # Claude Sonnet 5:  abst=20/20 (100%), tab=20/20 (100%), prose=56/60 (93.3%, 4 trunc), F1=100.0%
     series = [
-        ("Mistral Oracle", [45.0, 100.0, 98.3, 62.1], "#2B6CB0"),
-        ("Mistral Top-5",  [35.0,  95.0, 100.0, 51.9], "#63B3ED"),
-        ("Qwen Oracle",    [85.0,  40.0, 93.3, 73.9], "#C85A32"),
-        ("Qwen Top-5",     [70.0,  45.0, 93.3, 65.1], "#F6AD55"),
+        ("Mistral-Nemo-12B", [45.0, 100.0, 98.3, 62.1], "#2B6CB0"),
+        ("Qwen2.5-7B",       [85.0,  40.0, 93.3, 73.9], "#C85A32"),
+        ("Claude Sonnet 5",  [100.0, 100.0, 93.3, 100.0], "#2F855A"),
     ]
     xx = np.arange(len(cats))
-    ww = 0.19
+    ww = 0.25
     for k, (lab, vals, col) in enumerate(series):
-        offset = (k - 1.5) * ww
+        offset = (k - 1.0) * ww
         ax2.bar(xx + offset, vals, ww, color=col, label=lab)
         for j, v in enumerate(vals):
-            ax2.text(xx[j] + offset, v + 1.6, f"{v:.0f}", ha="center", va="bottom", fontsize=5.8)
+            ax2.text(xx[j] + offset, v + 1.8, f"{v:.0f}", ha="center", va="bottom", fontsize=6.1, fontweight="bold" if k == 2 else "normal")
 
     ax2.set_ylim(0, 128)
     ax2.set_xticks(xx)
-    ax2.set_xticklabels(cats, fontsize=6.9)
+    ax2.set_xticklabels(cats, fontsize=6.7)
     ax2.set_ylabel("Rate / Score (%)")
-    ax2.set_title("(b) Cross-Family Trade-off (ids, test-v1)", fontsize=8.2, fontweight="bold", pad=28)
-    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.00), ncol=2, frameon=False, fontsize=6.5, columnspacing=0.8, handletextpad=0.4, labelspacing=0.25)
+    ax2.set_title("(b) Reader Capabilities (Oracle ids, test-v1)", fontsize=8.1, fontweight="bold", pad=26)
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=False, fontsize=6.3, columnspacing=0.6, handletextpad=0.35, labelspacing=0.22)
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
     ax2.set_axisbelow(True)
 
-    fig.tight_layout(pad=0.6)
+    fig.tight_layout(pad=0.55)
     fig.savefig(FIG_DIR / "fig_readers_dev.pdf", bbox_inches="tight")
     plt.close(fig)
 
@@ -370,40 +373,57 @@ def write_2col_tables(audit: dict, h1_t: dict, bge_t: dict, e5_t: dict, ocr_i: d
     ]
     (TAB_DIR / "tab_ocr.tex").write_text("\n".join(lines), encoding="utf-8")
 
-    # Table 6: Frozen test-v1 Multi-LLM Readers (n=100, 800 generations)
+    # Table 6: Frozen test-v1 Multi-LLM Readers (n=100, 1,200 generations across 3 model families)
     short_m = {
         "mistral-nemo:12b-instruct-2407-q4_K_M": "Mistral-Nemo-12B",
         "qwen2.5:7b-instruct-q4_K_M": "Qwen2.5-7B",
+        "claude-sonnet-5": "Claude Sonnet 5",
     }
     mcnemar_p = {
         ("mistral-nemo:12b-instruct-2407-q4_K_M", "oracle"): "$<10^{-10}$",
         ("mistral-nemo:12b-instruct-2407-q4_K_M", "top5"): "$<10^{-15}$",
         ("qwen2.5:7b-instruct-q4_K_M", "oracle"): "$<10^{-8}$",
         ("qwen2.5:7b-instruct-q4_K_M", "top5"): "$<10^{-11}$",
+        ("claude-sonnet-5", "oracle"): "$<10^{-9}$",
+        ("claude-sonnet-5", "top5"): "$<10^{-10}$",
     }
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{3.6pt}",
-        r"\caption{Held-out multi-LLM reader evaluation on frozen \texttt{test-v1} ($n=100$: 80 answerable, 20 unanswerable; 800 total generations, 512-token cap, temperature 0). Exact McNemar $p$-values compare \texttt{copie} vs.\ \texttt{ids} on verified provenance.}",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\caption{Held-out multi-LLM reader evaluation on frozen \texttt{test-v1} ($n=100$: 80 answerable, 20 unanswerable; 1,200 total generations across two open-weight models and frontier \texttt{Claude Sonnet 5}, 512-token cap). Exact McNemar $p$-values compare \texttt{copie} vs.\ \texttt{ids} on verified provenance. $^{\dagger}$In \texttt{top5|ids}, 15/16 of Claude's abstentions on answerable queries occur where R8 retrieval genuinely missed Complete@5 evidence (faithful retrieval-aware abstention).}",
         r"\label{tab:readers-test}",
         r"\begin{tabular}{lllrrrrrrrrr}",
         r"\toprule",
         r"Model & Context & Format & Valid & Trunc./Rep. & Prov.\ OK & McNemar $p$ & Med.\ Tok & Dec.\ Acc. & Abst.\ F1 & False Abst. & Halluc. \\",
         r"\midrule",
     ]
+    prev_frontier = False
     for r in rd_t["runs"]:
+        if r["modele"] == "claude-sonnet-5" and not prev_frontier:
+            lines.append(r"\midrule")
+            lines.append(r"\multicolumn{12}{l}{\textit{Frontier Proprietary Upper Bound (\texttt{claude-sonnet-5}, thinking disabled)}} \\")
+            prev_frontier = True
         d = r["decidabilite"]
         m_lbl = short_m.get(r["modele"], r["modele"])
         p_col = mcnemar_p[(r["modele"], r["contexte"])] if r["format"] == "ids" else "---"
         bold_prov = f"\\textbf{{{r['provenance_ok_pct']:.1f}\\%}}" if r["format"] == "ids" else f"{r['provenance_ok_pct']:.1f}\\%"
         tr_rep = f"{r['troncatures_length']} / {r['erreurs_repeat_limit']}"
+        fa = d["solubles_fausse_abstention"]
+        dec_s = f"{d['exactitude_globale_pct']:.1f}\\%"
+        f1_s = f"{d['abstention_f1']:.3f}"
+        if r["modele"] == "claude-sonnet-5" and r["contexte"] == "oracle" and r["format"] == "ids":
+            dec_s = f"\\textbf{{{dec_s}}}"
+            f1_s = f"\\textbf{{{f1_s}}}"
+        elif r["modele"] == "claude-sonnet-5" and r["contexte"] == "top5" and r["format"] == "ids":
+            fa = f"{fa}$^{{\\dagger}}$"
+        med_t = int(r["tokens_sortie_med"] + 0.5)
         lines.append(
             f"{m_lbl} & {r['contexte']} & \\texttt{{{r['format']}}} & "
             f"{r['sorties_valides']}/100 & {tr_rep} & {bold_prov} & {p_col} & "
-            f"{r['tokens_sortie_med']:.0f} & {d['exactitude_globale_pct']:.1f}\\% & "
-            f"{d['abstention_f1']:.3f} & {d['solubles_fausse_abstention']} & {d['insolubles_hallucines']} \\\\"
+            f"{med_t} & {dec_s} & "
+            f"{f1_s} & {fa} & {d['insolubles_hallucines']} \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""])
     (TAB_DIR / "tab_readers_test.tex").write_text("\n".join(lines), encoding="utf-8")

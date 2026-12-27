@@ -15,8 +15,11 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import requests
@@ -229,6 +232,37 @@ def appeler_modele(session, backend: str, api_base: str, modele: str, prompt_sys
         d = r.json()
         return d["message"]["content"], d.get("done_reason", ""), d.get("prompt_eval_count"), d.get("eval_count")
 
+    if backend == "ant":
+        payload = {
+            "model": modele,
+            "max_tokens": max_tokens,
+            "thinking": {"type": "disabled"},
+            "system": prompt_sys + "\nRéponds uniquement par un objet JSON valide, sans bloc markdown ni texte autour.",
+            "messages": [{"role": "user", "content": msg_user}],
+        }
+        last_err = ""
+        for attempt in range(5):
+            proc = subprocess.run(
+                ["ant", "--format", "json", "--no-color", "messages", "create"],
+                input=json.dumps(payload, ensure_ascii=False),
+                text=True,
+                capture_output=True,
+                timeout=300,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                d = json.loads(proc.stdout)
+                texte = "".join(b.get("text", "") for b in d.get("content", []) if b.get("type") == "text").strip()
+                if texte.startswith("```"):
+                    texte = re.sub(r"^```(?:json)?\s*|\s*```$", "", texte, flags=re.S).strip()
+                usage = d.get("usage") or {}
+                return texte, d.get("stop_reason", ""), usage.get("input_tokens"), usage.get("output_tokens")
+            last_err = (proc.stderr or proc.stdout or f"rc={proc.returncode}").strip()
+            if any(code in last_err for code in ("429", "529", "500", "502", "503", "overloaded", "rate_limit")):
+                time.sleep(min(30, 2 ** (attempt + 1)))
+                continue
+            raise RuntimeError(f"ant CLI error: {last_err}")
+        raise RuntimeError(f"ant CLI failed after retries: {last_err}")
+
     if backend == "anthropic":
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
         r = session.post(
@@ -290,11 +324,13 @@ def main():
     parser.add_argument("--cache", type=Path, default=Path.home() / ".cache/dira/recherche")
     parser.add_argument("--contexte", choices=("top5", "oracle"), default="top5")
     parser.add_argument("--format", dest="fmt", choices=("ids", "copie"), default="ids")
-    parser.add_argument("--backend", choices=("ollama", "openai", "anthropic"), default="ollama")
+    parser.add_argument("--backend", choices=("ollama", "openai", "anthropic", "ant"), default="ollama")
     parser.add_argument("--api-base", default="http://127.0.0.1:11434")
     parser.add_argument("--modele", required=True)
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--seed", type=int, default=17)
+    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--limite", type=int, default=0, help="Limiter aux N premières questions (0 = toutes).")
     parser.add_argument("--reprendre", action="store_true")
     parser.add_argument("--sortie", type=Path, required=True)
     args = parser.parse_args()
@@ -323,55 +359,70 @@ def main():
                 raise SystemExit("Journal incompatible avec ce protocole.")
             faits.add(row["id"])
 
-    with requests.Session() as session, args.sortie.open("a" if args.reprendre else "x", encoding="utf-8") as out:
-        for q in questions:
-            ident = q["id"]
-            if ident in faits:
-                continue
-            passages = (
-                construire_passages_oracle(corrige[ident], sources, args.cache)
-                if args.contexte == "oracle"
-                else classements[q["question"]]
-            )
-            if args.fmt == "ids":
-                extraits = etiqueter_extraits(passages)
-                ctx = "\n".join(f"[{e['id']}] {e['texte']}" for e in extraits)
-                prompt_sys = PROMPT_IDS
-            else:
-                extraits = None
-                blocs = []
-                for p in passages:
-                    corps = "\n".join(fr["texte"].strip() for fr in p["fragments"])
-                    blocs.append(f"=== PASSAGE {p['rang']} ({p.get('titre','')}) ===\n{corps}")
-                ctx = "\n\n".join(blocs)
-                prompt_sys = PROMPT_COPIE
+    todo = [q for q in questions if q["id"] not in faits]
+    if args.limite > 0:
+        todo = todo[: args.limite]
 
+    def traiter_question(q):
+        ident = q["id"]
+        passages = (
+            construire_passages_oracle(corrige[ident], sources, args.cache)
+            if args.contexte == "oracle"
+            else classements[q["question"]]
+        )
+        if args.fmt == "ids":
+            extraits = etiqueter_extraits(passages)
+            ctx = "\n".join(f"[{e['id']}] {e['texte']}" for e in extraits)
+            prompt_sys = PROMPT_IDS
+        else:
+            extraits = None
+            blocs = []
+            for p in passages:
+                corps = "\n".join(fr["texte"].strip() for fr in p["fragments"])
+                blocs.append(f"=== PASSAGE {p['rang']} ({p.get('titre','')}) ===\n{corps}")
+            ctx = "\n\n".join(blocs)
+            prompt_sys = PROMPT_COPIE
+
+        with requests.Session() as sess:
             brut, fin, tok_in, tok_out = appeler_modele(
-                session, args.backend, args.api_base, args.modele,
+                sess, args.backend, args.api_base, args.modele,
                 prompt_sys, q["question"] + "\n\n" + ctx, args.max_tokens, args.seed,
             )
-            try:
-                objet = json.loads(brut)
-            except json.JSONDecodeError:
-                objet = None
-            controle = valider_ids(objet, extraits, fin) if args.fmt == "ids" else valider_copie(objet, passages, fin)
-            row = {
-                "id": ident,
-                "question": q["question"],
-                "modele": args.modele,
-                "contexte": args.contexte,
-                "format": args.fmt,
-                "max_tokens": args.max_tokens,
-                "protocole": protocole,
-                "fin": fin,
-                "tokens_entree": tok_in,
-                "tokens_sortie": tok_out,
-                "brut": brut,
-                "controle": controle,
-            }
-            out.write(json.dumps(row, ensure_ascii=False) + "\n")
-            out.flush()
-            print(f"[{ident}] fin={fin} statut={controle['statut']} tok_out={tok_out}")
+        try:
+            objet = json.loads(brut)
+        except json.JSONDecodeError:
+            objet = None
+        controle = valider_ids(objet, extraits, fin) if args.fmt == "ids" else valider_copie(objet, passages, fin)
+        return {
+            "id": ident,
+            "question": q["question"],
+            "modele": args.modele,
+            "contexte": args.contexte,
+            "format": args.fmt,
+            "max_tokens": args.max_tokens,
+            "protocole": protocole,
+            "fin": fin,
+            "tokens_entree": tok_in,
+            "tokens_sortie": tok_out,
+            "brut": brut,
+            "controle": controle,
+        }
+
+    with args.sortie.open("a" if args.reprendre else "x", encoding="utf-8") as out:
+        if args.workers <= 1:
+            for q in todo:
+                row = traiter_question(q)
+                out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                out.flush()
+                print(f"[{row['id']}] fin={row['fin']} statut={row['controle']['statut']} tok_in={row['tokens_entree']} tok_out={row['tokens_sortie']}", flush=True)
+        else:
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                futs = {pool.submit(traiter_question, q): q["id"] for q in todo}
+                for fut in as_completed(futs):
+                    row = fut.result()
+                    out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    out.flush()
+                    print(f"[{row['id']}] fin={row['fin']} statut={row['controle']['statut']} tok_in={row['tokens_entree']} tok_out={row['tokens_sortie']}", flush=True)
 
 
 if __name__ == "__main__":

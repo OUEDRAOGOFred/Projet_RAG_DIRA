@@ -66,7 +66,7 @@ def analyser_run(jsonl_path: Path, gold_by_id: dict):
         if r.get("tokens_entree") is not None:
             toks_in.append(r["tokens_entree"])
 
-        if fin == "length":
+        if fin in ("length", "max_tokens"):
             tronques += 1
         elif fin == "error_repeat_limit":
             repeat_aborts += 1
