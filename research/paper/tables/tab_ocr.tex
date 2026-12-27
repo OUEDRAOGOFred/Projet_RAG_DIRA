@@ -1,22 +1,25 @@
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\caption{Intrinsic OCR quality on the 18 scanned PDFs (115 pages, 11 domains): Tesseract 5.5.0 (\texttt{fra}, CPU) vs.\ \texttt{PaddleOCR-VL-1.8} (0.9B, NVIDIA L4).}
+\setlength{\tabcolsep}{3.2pt}
+\caption{OCR benchmark on the 18 scanned PDFs (115 pages, 11 domains) and end-to-end retrieval on frozen \texttt{test-ocr-v1} ($n=20$ answerable, 549 indexed PDFs).}
 \label{tab:ocr-engines}
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \toprule
-Metric (18 PDFs, 115 pages) & Tesseract & PaddleOCR-VL \\
+Metric & No OCR & Tesseract & Paddle-VL \\
 \midrule
-Non-whitespace characters & 206,082 & 212,112 \\
-Word tokens recognized & 41,049 & 40,551 \\
-French diacritics (/1k alpha) & 36.97 & 37.02 \\
-Symbol noise (/1k chars) $\downarrow$ & 8.82 & \textbf{1.16} \\
-Isolated 1-char noise (/1k tok) $\downarrow$ & 9.92 & \textbf{5.53} \\
-Blank verso pages detected & 3 & 3 \\
-Repetition-loop pages (/115) $\downarrow$ & \textbf{0} & 2 \\
-Out-of-script CJK chars $\downarrow$ & \textbf{0} & 8 \\
-Median latency (s/page) & CPU (non-GPU) & 22.38 (L4) \\
+\multicolumn{4}{l}{\textit{Intrinsic OCR Quality (18 PDFs, 115 pages)}} \\
+Non-space chars & 0 & 206,082 & 212,112 \\
+Symbol noise (/1k) $\downarrow$ & --- & 8.82 & \textbf{1.16} \\
+1-char noise (/1k) $\downarrow$ & --- & 9.92 & \textbf{5.53} \\
+Loop pages / CJK $\downarrow$ & --- & \textbf{0 / 0} & 2 / 8 \\
+\midrule
+\multicolumn{4}{l}{\textit{Frozen \texttt{test-ocr-v1} Retrieval ($n=20$, Page-Complete@5)}} \\
+R1 Fixed (100w) & 0/20 & 18/20 (90\%) & \textbf{18/20} (90\%) \\
+R3 Layout & 0/20 & 14/20 (70\%) & \textbf{17/20} (85\%) \\
+R4/R5 IoU-RRF & 0/20 & 14/20 (70\%) & \textbf{17/20} (85\%) \\
+R4 Tables (/5) & 0/5 & 3/5 & \textbf{5/5} \\
+R4 Token Rec.@5 & 46.5\% & 83.1\% & \textbf{87.8\%} \\
 \bottomrule
 \end{tabular}
 \end{table}

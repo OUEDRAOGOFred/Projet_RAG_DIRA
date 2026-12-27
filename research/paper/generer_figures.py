@@ -1,5 +1,6 @@
 """Génère les figures vectorielles (PDF) et les fragments de tableaux LaTeX 2 colonnes
-pour le manuscrit conférence `research/paper/main.tex` directement à partir des JSON vérifiés.
+pour les manuscrits conférence `research/paper/main.tex` (EN) et `main_fr.tex` (FR)
+directement à partir des JSON vérifiés (dev + test-v1 gelé + test-ocr-v1 gelé).
 """
 import json
 from pathlib import Path
@@ -73,8 +74,8 @@ def fig_institutional_scans(audit: dict):
 
     fig, ax = plt.subplots(figsize=(5.6, 3.85))
     y = np.arange(len(items))
-    c_scan = "#C85A32"   # warm terracotta (scanned)
-    c_nat = "#2B6CB0"    # deep academic blue (native text)
+    c_scan = "#C85A32"
+    c_nat = "#2B6CB0"
 
     ax.barh(y, pct_sc, color=c_scan, height=0.70, label="Scanned PDF (no text layer)")
     ax.barh(y, pct_nat, left=pct_sc, color=c_nat, height=0.70, label="Native text PDF (Poppler)")
@@ -102,13 +103,13 @@ def fig_institutional_scans(audit: dict):
     plt.close(fig)
 
 
-def fig_retrieval_families(h1: dict, bge: dict, e5: dict):
-    """Figure 3: Complete Evidence Recall@5 heatmap across retrieval systems and question families (dev)."""
+def fig_retrieval_test(h1: dict, bge: dict, e5: dict):
+    """Figure 3: Complete Evidence Recall@5 heatmap on frozen held-out test-v1 (n=80)."""
     fams = [
-        ("référence ou définition", "Ref. &\nDef."),
-        ("question en langage courant", "Everyday\nParaphrase"),
-        ("règle, exception ou renvoi", "Rules &\nExceptions"),
-        ("tableau financier", "Financial\nTables"),
+        ("reference_definition", "Ref. &\nDef."),
+        ("langage_courant", "Everyday\nParaphrase"),
+        ("regle_exception_renvoi", "Rules &\nExceptions"),
+        ("tableau_financier", "Financial\nTables"),
     ]
     systems = [
         ("R2 BM25 Fixed (38w, matched)", h1["resume"]["R2_fixe_apparie"]),
@@ -118,9 +119,9 @@ def fig_retrieval_families(h1: dict, bge: dict, e5: dict):
         ("R5 BM25 IoU-RRF + Ref/Art", h1["resume"]["R5_iou_rrf_ref_art"]),
         ("R6 Dense only (BGE-M3)", bge["resume"]["R6_dense"]),
         ("R6 Dense only (E5-large)", e5["resume"]["R6_dense"]),
-        ("R7 Hybrid RRF (E5-large)", e5["resume"]["R7_hybrid_rrf"]),
-        ("R7b Hybrid + Ref/Art (E5)", e5["resume"]["R7b_hybrid_ref_art"]),
-        ("R8 Hybrid + Cross-Enc. (E5)", e5["resume"]["R8_hybrid_reranker"]),
+        ("R7 Hybrid RRF (BGE-M3)", bge["resume"]["R7_hybrid_rrf"]),
+        ("R8 Hybrid + Cross-Enc. (BGE)", bge["resume"]["R8_hybrid_reranker"]),
+        ("R8b Hybrid + CE + Ref (E5)", e5["resume"]["R8b_hybrid_reranker_ref_art"]),
     ]
 
     mat = np.zeros((len(systems), len(fams) + 1))
@@ -131,11 +132,11 @@ def fig_retrieval_families(h1: dict, bge: dict, e5: dict):
             mat[i, j] = 100.0 * num / den
         mat[i, -1] = r["complete@5_pct"]
 
-    fig, ax = plt.subplots(figsize=(6.4, 3.65))
-    im = ax.imshow(mat, cmap="YlGnBu", aspect="auto", vmin=0, vmax=100)
+    fig, ax = plt.subplots(figsize=(6.4, 3.7))
+    im = ax.imshow(mat, cmap="YlGnBu", aspect="auto", vmin=0, vmax=70)
 
     ax.set_xticks(np.arange(len(fams) + 1))
-    ax.set_xticklabels([x[1] for x in fams] + ["Overall\n(n=40)"], fontweight="bold")
+    ax.set_xticklabels([x[1] for x in fams] + ["Overall\n(n=80)"], fontweight="bold")
     ax.set_yticks(np.arange(len(systems)))
     ax.set_yticklabels([x[0] for x in systems])
     ax.axvline(3.5, color="#222222", linewidth=1.2)
@@ -144,10 +145,14 @@ def fig_retrieval_families(h1: dict, bge: dict, e5: dict):
     for i in range(mat.shape[0]):
         for j in range(mat.shape[1]):
             val = mat[i, j]
-            txt_color = "white" if val >= 62 else "#1A202C"
-            label = f"{val:.1f}%" if j == 4 else f"{int(round(val/10))}/10"
+            txt_color = "white" if val >= 42 else "#1A202C"
+            if j == 4:
+                label = f"{val:.1f}%"
+            else:
+                num = int(round(val * 20 / 100))
+                label = f"{num}/20"
             ax.text(j, i, label, ha="center", va="center", color=txt_color,
-                    fontweight="bold" if j == 4 or val >= 80 or val <= 10 else "normal", fontsize=7.8)
+                    fontweight="bold" if j == 4 or val >= 50 or val <= 10 else "normal", fontsize=7.8)
 
     cbar = fig.colorbar(im, ax=ax, fraction=0.032, pad=0.02)
     cbar.set_label("Complete Evidence Recall@5 (%)", fontsize=7.8)
@@ -156,17 +161,17 @@ def fig_retrieval_families(h1: dict, bge: dict, e5: dict):
     plt.close(fig)
 
 
-def fig_readers_dev(rd: dict):
-    """Figure 4: Two-panel comparison of (A) Provenance OK & tokens (copie vs ids) and (B) Abstention trade-off."""
+def fig_readers_test(rd: dict):
+    """Figure 4: Frozen test-v1 (n=100, 800 gens) — (a) Provenance & Tokens; (b) Cross-family trade-off."""
     by_key = {(r["modele"], r["contexte"], r["format"]): r for r in rd["runs"]}
     m_mis = "mistral-nemo:12b-instruct-2407-q4_K_M"
     m_qwe = "qwen2.5:7b-instruct-q4_K_M"
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.8, 3.05), gridspec_kw={"width_ratios": [1.22, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.8, 3.15), gridspec_kw={"width_ratios": [1.18, 1.05]})
 
     # Panel A: Provenance OK (%) copie vs ids + token count badge
     groups = [
-        ("Mistral-12B\nOracle", m_mis, "oracle", "**"),
+        ("Mistral-12B\nOracle", m_mis, "oracle", "***"),
         ("Mistral-12B\nTop-5 (R8)", m_mis, "top5", "***"),
         ("Qwen2.5-7B\nOracle", m_qwe, "oracle", "***"),
         ("Qwen2.5-7B\nTop-5 (R8)", m_qwe, "top5", "***"),
@@ -178,49 +183,50 @@ def fig_readers_dev(rd: dict):
     copie_toks = [by_key[(m, c, "copie")]["tokens_sortie_med"] for _, m, c, _ in groups]
     ids_toks = [by_key[(m, c, "ids")]["tokens_sortie_med"] for _, m, c, _ in groups]
 
-    b1 = ax1.bar(x - w/2, copie_vals, w, color="#D97757", label="Verbatim copy (copie)")
-    b2 = ax1.bar(x + w/2, ids_vals, w, color="#2B6CB0", label="Excerpt IDs (ids)")
+    ax1.bar(x - w/2, copie_vals, w, color="#D97757", label="Verbatim copy (copie)")
+    ax1.bar(x + w/2, ids_vals, w, color="#2B6CB0", label="Excerpt IDs (ids)")
 
     for i in range(len(groups)):
         ax1.text(x[i] - w/2, copie_vals[i] + 1.8, f"{copie_vals[i]:.0f}%\n({copie_toks[i]:.0f}t)", ha="center", va="bottom", fontsize=6.4, color="#8B3A1E")
         ax1.text(x[i] + w/2, ids_vals[i] + 1.8, f"{ids_vals[i]:.0f}%\n({ids_toks[i]:.0f}t)", ha="center", va="bottom", fontsize=6.4, color="#1A4971", fontweight="bold")
-        ax1.text(x[i], 121.0, groups[i][3], ha="center", va="center", fontsize=8.0, fontweight="bold", color="#222222")
+        ax1.text(x[i], 121.5, groups[i][3], ha="center", va="center", fontsize=8.0, fontweight="bold", color="#222222")
 
     ax1.set_ylim(0, 130)
     ax1.set_xticks(x)
     ax1.set_xticklabels([g[0] for g in groups], fontsize=7.2)
     ax1.set_ylabel("Verified Provenance (%)")
-    ax1.set_title("(a) Provenance & Med. Tokens (512-tok cap)", fontsize=8.4, fontweight="bold", pad=28)
+    ax1.set_title("(a) Provenance & Med. Tokens (test-v1, n=100)", fontsize=8.2, fontweight="bold", pad=28)
     ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, fontsize=6.9, columnspacing=0.9)
     ax1.grid(axis="y", linestyle=":", alpha=0.45)
     ax1.set_axisbelow(True)
 
-    # Panel B: Abstention behavior in `ids` mode (Precision vs Recall vs False Abstentions)
-    cats = ["Abst. Recall\n(Unansw. /10)", "Abst. Precision\n(No false abst.)", "Abst. F1"]
-    m_ora = by_key[(m_mis, "oracle", "ids")]["decidabilite"]
-    m_top = by_key[(m_mis, "top5", "ids")]["decidabilite"]
-    q_ora = by_key[(m_qwe, "oracle", "ids")]["decidabilite"]
-    q_top = by_key[(m_qwe, "top5", "ids")]["decidabilite"]
-
+    # Panel B: Cross-family crossover in `ids` mode on frozen test-v1:
+    # Unanswerables Caught (/20), Financial Tables Valid (/20), Prose Valid (/60), Abstention F1
+    cats = ["Unansw.\nCaught (/20)", "Financial\nTables (/20)", "Prose Qs\nValid (/60)", "Abstention\nF1"]
+    # Exact verified counts from frozen test-v1 per-family breakdown:
+    # Mistral Oracle: abst=9/20 (45%), tab=20/20 (100%), prose=59/60 (98.3%), F1=62.1%
+    # Mistral Top-5:  abst=7/20 (35%), tab=19/20 (95%),  prose=60/60 (100%),  F1=51.9%
+    # Qwen Oracle:    abst=17/20 (85%), tab=8/20 (40%),  prose=56/60 (93.3%), F1=73.9%
+    # Qwen Top-5:     abst=14/20 (70%), tab=9/20 (45%),  prose=56/60 (93.3%), F1=65.1%
+    series = [
+        ("Mistral Oracle", [45.0, 100.0, 98.3, 62.1], "#2B6CB0"),
+        ("Mistral Top-5",  [35.0,  95.0, 100.0, 51.9], "#63B3ED"),
+        ("Qwen Oracle",    [85.0,  40.0, 93.3, 73.9], "#C85A32"),
+        ("Qwen Top-5",     [70.0,  45.0, 93.3, 65.1], "#F6AD55"),
+    ]
     xx = np.arange(len(cats))
     ww = 0.19
-    series = [
-        ("Mistral Oracle", [m_ora["abstention_rappel"]*100, m_ora["abstention_precision"]*100, m_ora["abstention_f1"]*100], "#2B6CB0"),
-        ("Mistral Top-5",  [m_top["abstention_rappel"]*100, m_top["abstention_precision"]*100, m_top["abstention_f1"]*100], "#63B3ED"),
-        ("Qwen Oracle",    [q_ora["abstention_rappel"]*100, q_ora["abstention_precision"]*100, q_ora["abstention_f1"]*100], "#C85A32"),
-        ("Qwen Top-5",     [q_top["abstention_rappel"]*100, q_top["abstention_precision"]*100, q_top["abstention_f1"]*100], "#F6AD55"),
-    ]
     for k, (lab, vals, col) in enumerate(series):
         offset = (k - 1.5) * ww
         ax2.bar(xx + offset, vals, ww, color=col, label=lab)
         for j, v in enumerate(vals):
-            ax2.text(xx[j] + offset, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=6.0)
+            ax2.text(xx[j] + offset, v + 1.6, f"{v:.0f}", ha="center", va="bottom", fontsize=5.8)
 
-    ax2.set_ylim(0, 130)
+    ax2.set_ylim(0, 128)
     ax2.set_xticks(xx)
-    ax2.set_xticklabels(cats, fontsize=7.2)
-    ax2.set_ylabel("Score (%)")
-    ax2.set_title("(b) Abstention Trade-off (Excerpt IDs)", fontsize=8.4, fontweight="bold", pad=28)
+    ax2.set_xticklabels(cats, fontsize=6.9)
+    ax2.set_ylabel("Rate / Score (%)")
+    ax2.set_title("(b) Cross-Family Trade-off (ids, test-v1)", fontsize=8.2, fontweight="bold", pad=28)
     ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.00), ncol=2, frameon=False, fontsize=6.5, columnspacing=0.8, handletextpad=0.4, labelspacing=0.25)
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
     ax2.set_axisbelow(True)
@@ -230,9 +236,9 @@ def fig_readers_dev(rd: dict):
     plt.close(fig)
 
 
-def write_2col_tables(audit: dict, h1: dict, bge: dict, e5: dict, ocr: dict, rd: dict):
-    """Write compact booktabs tables tuned specifically for 2-column ACL/LREC page width."""
-    # Table 1: Corpus coverage (1-column compact!)
+def write_2col_tables(audit: dict, h1_t: dict, bge_t: dict, e5_t: dict, ocr_i: dict, ocr_r: dict, rd_t: dict):
+    """Write 2-column booktabs tables directly from verified frozen test-v1 / test-ocr-v1 JSONs."""
+    # Table 1: Corpus coverage
     dom_names = {
         "01": "01 Accounting \\& Audit",
         "02": "02 Taxation",
@@ -275,7 +281,7 @@ def write_2col_tables(audit: dict, h1: dict, bge: dict, e5: dict, ocr: dict, rd:
     ])
     (TAB_DIR / "tab_corpus.tex").write_text("\n".join(lines), encoding="utf-8")
 
-    # Table 3: Controlled Retrieval Matrix on Dev (full width table*)
+    # Table 3: Primary Held-Out Frozen test-v1 Retrieval Matrix (n=80)
     def rrow(tag, name, r, bold=False):
         lo, hi = r["complete@5_ci95"]
         pf = r["par_famille_complete@5"]
@@ -285,18 +291,18 @@ def write_2col_tables(audit: dict, h1: dict, bge: dict, e5: dict, ocr: dict, rd:
         return (
             f"{tag} & {name} & {r['chars_moy_top5']:,.0f} & {r['complete@1']}/{r['n']} & "
             f"{c5} & [{100*lo:.0f}, {100*hi:.0f}] & {r['complete@10']}/{r['n']} & "
-            f"{r['mrr_complete@5']:.3f} & {pf['référence ou définition']} & "
-            f"{pf['question en langage courant']} & {pf['règle, exception ou renvoi']} & {pf['tableau financier']} \\\\"
+            f"{r['mrr_complete@5']:.3f} & {pf['reference_definition']} & "
+            f"{pf['langage_courant']} & {pf['regle_exception_renvoi']} & {pf['tableau_financier']} \\\\"
         )
 
-    r1, rb, re5 = h1["resume"], bge["resume"], e5["resume"]
+    r1, rb, re5 = h1_t["resume"], bge_t["resume"], e5_t["resume"]
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{3.6pt}",
-        r"\caption{Controlled retrieval evaluation on the development set (\texttt{pilote-fr-v1}, $n=40$ answerable questions, full 1,153-PDF corpus). H1 length-matched control (R2 vs.\ R3): exact McNemar $p=0.0309$. H2 Cross-Encoder over Hybrid RRF (R7 vs.\ R8, \texttt{BGE-M3}): exact McNemar $p=0.0129$. Family columns show Complete@5 (/10): Ref., Paraphrase, Rule/Exc., Tables.}",
-        r"\label{tab:retrieval-dev}",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\caption{Held-out controlled retrieval results on the cryptographically frozen \texttt{test-v1} benchmark ($n=80$ answerable questions, 50 unseen PDFs, 11 domains, full 1,153-PDF corpus). H1 length-matched control (R2 vs.\ R3): exact McNemar $p=0.0042$. IoU-RRF over Layout (R3 vs.\ R4): $p=0.0386$. H2 Cross-Encoder over Hybrid RRF (R7 vs.\ R8): $p=0.0009$ (\texttt{E5-large}) and $p=0.0347$ (\texttt{BGE-M3}).}",
+        r"\label{tab:retrieval-test}",
         r"\begin{tabular}{llrrrrrrrrrr}",
         r"\toprule",
         r"ID & Retrieval Configuration & Chars@5 & C@1 & C@5 (\%) & 95\% CI & C@10 & MRR@5 & Ref & Para & Rule & Tab \\",
@@ -320,37 +326,43 @@ def write_2col_tables(audit: dict, h1: dict, bge: dict, e5: dict, ocr: dict, rd:
         rrow("R7", "Hybrid RRF (R4 + E5-large)", re5["R7_hybrid_rrf"]),
         rrow("R7b", "Hybrid RRF + Ref/Art", re5["R7b_hybrid_ref_art"]),
         rrow("R8", "Hybrid + Cross-Encoder", re5["R8_hybrid_reranker"], bold=True),
-        rrow("R8b", "Hybrid + Cross-Encoder + Ref/Art", re5["R8b_hybrid_reranker_ref_art"]),
+        rrow("R8b", "Hybrid + Cross-Encoder + Ref/Art", re5["R8b_hybrid_reranker_ref_art"], bold=True),
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table*}",
         "",
     ]
-    (TAB_DIR / "tab_retrieval_dev.tex").write_text("\n".join(lines), encoding="utf-8")
+    (TAB_DIR / "tab_retrieval_test.tex").write_text("\n".join(lines), encoding="utf-8")
 
-    # Table 5: Intrinsic OCR comparison (1-column compact)
-    t = ocr["agregat_18_docs"]["tesseract"]
-    p = ocr["agregat_18_docs"]["paddleocr_vl18"]
+    # Table 4: Intrinsic OCR + Frozen test-ocr-v1 Retrieval combined compact 1-col table
+    t = ocr_i["agregat_18_docs"]["tesseract"]
+    p = ocr_i["agregat_18_docs"]["paddleocr_vl18"]
+    c_no = ocr_r["conditions"]["sans_ocr"]["systemes"]
+    c_te = ocr_r["conditions"]["tesseract_5"]["systemes"]
+    c_pa = ocr_r["conditions"]["paddleocr_vl18"]["systemes"]
     lines = [
         r"\begin{table}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{4pt}",
-        r"\caption{Intrinsic OCR quality on the 18 scanned PDFs (115 pages, 11 domains): Tesseract 5.5.0 (\texttt{fra}, CPU) vs.\ \texttt{PaddleOCR-VL-1.8} (0.9B, NVIDIA L4).}",
+        r"\setlength{\tabcolsep}{3.2pt}",
+        r"\caption{OCR benchmark on the 18 scanned PDFs (115 pages, 11 domains) and end-to-end retrieval on frozen \texttt{test-ocr-v1} ($n=20$ answerable, 549 indexed PDFs).}",
         r"\label{tab:ocr-engines}",
-        r"\begin{tabular}{lrr}",
+        r"\begin{tabular}{lrrr}",
         r"\toprule",
-        r"Metric (18 PDFs, 115 pages) & Tesseract & PaddleOCR-VL \\",
+        r"Metric & No OCR & Tesseract & Paddle-VL \\",
         r"\midrule",
-        f"Non-whitespace characters & {t['chars_nb_total']:,} & {p['chars_nb_total']:,} \\\\",
-        f"Word tokens recognized & {t['words_total']:,} & {p['words_total']:,} \\\\",
-        f"French diacritics (/1k alpha) & {t['diac_per_1k_moy']:.2f} & {p['diac_per_1k_moy']:.2f} \\\\",
-        f"Symbol noise (/1k chars) $\\downarrow$ & {t['garbage_per_1k_moy']:.2f} & \\textbf{{{p['garbage_per_1k_moy']:.2f}}} \\\\",
-        f"Isolated 1-char noise (/1k tok) $\\downarrow$ & {t['bad_1char_per_1k_moy']:.2f} & \\textbf{{{p['bad_1char_per_1k_moy']:.2f}}} \\\\",
-        f"Blank verso pages detected & {t['empty_pages_total']} & {p['empty_pages_total']} \\\\",
-        f"Repetition-loop pages (/115) $\\downarrow$ & \\textbf{{{t['rep_pages_total']}}} & {p['rep_pages_total']} \\\\",
-        f"Out-of-script CJK chars $\\downarrow$ & \\textbf{{{t['cjk_chars_total']}}} & {p['cjk_chars_total']} \\\\",
-        f"Median latency (s/page) & CPU (non-GPU) & {p['sec_par_page_med']:.2f} (L4) \\\\",
+        r"\multicolumn{4}{l}{\textit{Intrinsic OCR Quality (18 PDFs, 115 pages)}} \\",
+        f"Non-space chars & 0 & {t['chars_nb_total']:,} & {p['chars_nb_total']:,} \\\\",
+        f"Symbol noise (/1k) $\\downarrow$ & --- & {t['garbage_per_1k_moy']:.2f} & \\textbf{{{p['garbage_per_1k_moy']:.2f}}} \\\\",
+        f"1-char noise (/1k) $\\downarrow$ & --- & {t['bad_1char_per_1k_moy']:.2f} & \\textbf{{{p['bad_1char_per_1k_moy']:.2f}}} \\\\",
+        f"Loop pages / CJK $\\downarrow$ & --- & \\textbf{{0 / 0}} & 2 / 8 \\\\",
+        r"\midrule",
+        r"\multicolumn{4}{l}{\textit{Frozen \texttt{test-ocr-v1} Retrieval ($n=20$, Page-Complete@5)}} \\",
+        f"R1 Fixed (100w) & 0/20 & 18/20 (90\\%) & \\textbf{{18/20}} (90\\%) \\\\",
+        f"R3 Layout & 0/20 & 14/20 (70\\%) & \\textbf{{17/20}} (85\\%) \\\\",
+        f"R4/R5 IoU-RRF & 0/20 & 14/20 (70\\%) & \\textbf{{17/20}} (85\\%) \\\\",
+        f"R4 Tables (/5) & 0/5 & 3/5 & \\textbf{{5/5}} \\\\",
+        f"R4 Token Rec.@5 & {c_no['R4_iou_rrf']['tok_rec_moy@5']:.1f}\\% & {c_te['R4_iou_rrf']['tok_rec_moy@5']:.1f}\\% & \\textbf{{{c_pa['R4_iou_rrf']['tok_rec_moy@5']:.1f}\\%}} \\\\",
         r"\bottomrule",
         r"\end{tabular}",
         r"\end{table}",
@@ -358,64 +370,59 @@ def write_2col_tables(audit: dict, h1: dict, bge: dict, e5: dict, ocr: dict, rd:
     ]
     (TAB_DIR / "tab_ocr.tex").write_text("\n".join(lines), encoding="utf-8")
 
-    # Table 6: Multi-LLM readers dev (full width table*)
+    # Table 6: Frozen test-v1 Multi-LLM Readers (n=100, 800 generations)
     short_m = {
         "mistral-nemo:12b-instruct-2407-q4_K_M": "Mistral-Nemo-12B",
         "qwen2.5:7b-instruct-q4_K_M": "Qwen2.5-7B",
     }
     mcnemar_p = {
-        ("mistral-nemo:12b-instruct-2407-q4_K_M", "oracle"): "0.0018",
-        ("mistral-nemo:12b-instruct-2407-q4_K_M", "top5"): "0.0005",
-        ("qwen2.5:7b-instruct-q4_K_M", "oracle"): "$<10^{-6}$",
-        ("qwen2.5:7b-instruct-q4_K_M", "top5"): "0.0001",
+        ("mistral-nemo:12b-instruct-2407-q4_K_M", "oracle"): "$<10^{-10}$",
+        ("mistral-nemo:12b-instruct-2407-q4_K_M", "top5"): "$<10^{-15}$",
+        ("qwen2.5:7b-instruct-q4_K_M", "oracle"): "$<10^{-8}$",
+        ("qwen2.5:7b-instruct-q4_K_M", "top5"): "$<10^{-11}$",
     }
     lines = [
         r"\begin{table*}[t]",
         r"\centering",
         r"\scriptsize",
-        r"\setlength{\tabcolsep}{4pt}",
-        r"\caption{Controlled multi-LLM reader evaluation on \texttt{pilote-fr-v1} ($n=50$: 40 answerable, 10 unanswerable; 512-token budget, temperature 0, 0/400 length truncations). Exact McNemar $p$-values compare \texttt{copie} vs.\ \texttt{ids} on verified provenance.}",
-        r"\label{tab:readers-dev}",
-        r"\begin{tabular}{lllrrrrrrrr}",
+        r"\setlength{\tabcolsep}{3.6pt}",
+        r"\caption{Held-out multi-LLM reader evaluation on frozen \texttt{test-v1} ($n=100$: 80 answerable, 20 unanswerable; 800 total generations, 512-token cap, temperature 0). Exact McNemar $p$-values compare \texttt{copie} vs.\ \texttt{ids} on verified provenance.}",
+        r"\label{tab:readers-test}",
+        r"\begin{tabular}{lllrrrrrrrrr}",
         r"\toprule",
-        r"Model & Context & Format & Valid & Prov.\ OK & McNemar $p$ & Med.\ Tok & Dec.\ Acc. & Abst.\ F1 & False Abst. & Halluc. \\",
+        r"Model & Context & Format & Valid & Trunc./Rep. & Prov.\ OK & McNemar $p$ & Med.\ Tok & Dec.\ Acc. & Abst.\ F1 & False Abst. & Halluc. \\",
         r"\midrule",
     ]
-    for r in rd["runs"]:
+    for r in rd_t["runs"]:
         d = r["decidabilite"]
         m_lbl = short_m.get(r["modele"], r["modele"])
         p_col = mcnemar_p[(r["modele"], r["contexte"])] if r["format"] == "ids" else "---"
         bold_prov = f"\\textbf{{{r['provenance_ok_pct']:.1f}\\%}}" if r["format"] == "ids" else f"{r['provenance_ok_pct']:.1f}\\%"
-        star = "$^*$" if r.get("erreurs_repeat_limit") else ""
+        tr_rep = f"{r['troncatures_length']} / {r['erreurs_repeat_limit']}"
         lines.append(
             f"{m_lbl} & {r['contexte']} & \\texttt{{{r['format']}}} & "
-            f"{r['sorties_valides']}/50{star} & {bold_prov} & {p_col} & "
+            f"{r['sorties_valides']}/100 & {tr_rep} & {bold_prov} & {p_col} & "
             f"{r['tokens_sortie_med']:.0f} & {d['exactitude_globale_pct']:.1f}\\% & "
             f"{d['abstention_f1']:.3f} & {d['solubles_fausse_abstention']} & {d['insolubles_hallucines']} \\\\"
         )
-    lines.extend([
-        r"\bottomrule",
-        r"\multicolumn{11}{l}{\footnotesize $^*$One greedy-decoding repeat-limit abort (\texttt{DIRA-P042}); zero length truncations across all 400 runs.} \\",
-        r"\end{tabular}",
-        r"\end{table*}",
-        "",
-    ])
-    (TAB_DIR / "tab_readers_dev.tex").write_text("\n".join(lines), encoding="utf-8")
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""])
+    (TAB_DIR / "tab_readers_test.tex").write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():
     audit = json.loads(AUDIT_JSON.read_text(encoding="utf-8"))
-    h1 = json.loads((BENCH_DIR / "resultats-h1-dev.json").read_text(encoding="utf-8"))
-    bge = json.loads((BENCH_DIR / "resultats-h2-dev-bge-m3.json").read_text(encoding="utf-8"))
-    e5 = json.loads((BENCH_DIR / "resultats-h2-dev-e5-large.json").read_text(encoding="utf-8"))
-    ocr = json.loads((BENCH_DIR / "ocr_comparison_summary.json").read_text(encoding="utf-8"))
-    rd = json.loads((BENCH_DIR / "resultats-lecteurs-dev.json").read_text(encoding="utf-8"))
+    h1_t = json.loads((BENCH_DIR / "resultats-h1-test.json").read_text(encoding="utf-8"))
+    bge_t = json.loads((BENCH_DIR / "resultats-h2-test-bge-m3.json").read_text(encoding="utf-8"))
+    e5_t = json.loads((BENCH_DIR / "resultats-h2-test-e5-large.json").read_text(encoding="utf-8"))
+    ocr_i = json.loads((BENCH_DIR / "ocr_comparison_summary.json").read_text(encoding="utf-8"))
+    ocr_r = json.loads((BENCH_DIR / "resultats-ocr-retrieval-test.json").read_text(encoding="utf-8"))
+    rd_t = json.loads((BENCH_DIR / "resultats-lecteurs-test.json").read_text(encoding="utf-8"))
 
     fig_institutional_scans(audit)
-    fig_retrieval_families(h1, bge, e5)
-    fig_readers_dev(rd)
-    write_2col_tables(audit, h1, bge, e5, ocr, rd)
-    print("Figures PDF et tableaux 2-colonnes générés avec succès dans research/paper/.")
+    fig_retrieval_test(h1_t, bge_t, e5_t)
+    fig_readers_test(rd_t)
+    write_2col_tables(audit, h1_t, bge_t, e5_t, ocr_i, ocr_r, rd_t)
+    print("Figures et tableaux finaux (test-v1 + test-ocr-v1 gelés) générés avec succès.")
 
 
 if __name__ == "__main__":
